@@ -315,7 +315,7 @@ body.prk .lh,body.sv .lh{display:none}
 /* чистий вигляд: без текстових лічильників у бічній панелі */
 .pc{display:none}#side .pb{margin-top:2px}
 /* ---------- мапа курсу (mind map) ---------- */
-.mods.mmap{display:grid;grid-template-columns:1fr minmax(230px,280px) 1fr;grid-template-areas:"html core css" "js js js";gap:40px 64px;position:relative;align-items:center;padding:12px 0}
+.mods.mmap{display:grid;grid-template-columns:1fr minmax(230px,280px) 1fr;grid-template-areas:"games games games" "html core css" "js js js";gap:40px 64px;position:relative;align-items:center;padding:12px 0}
 .mm-ln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
 .mm-ln path{fill:none;stroke-width:2;opacity:.45;stroke-linecap:round}
 .mm-ln path.mm-main{stroke-width:3;opacity:.7}.mm-ln path.on{opacity:.95}
@@ -342,7 +342,7 @@ body.prk .lh,body.sv .lh{display:none}
 .ml.mmn.nx{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
 @media(max-width:1100px){.mods.mmap{gap:32px 36px}.mm-br{gap:36px}}
 @media(max-width:860px){
- .mods.mmap{grid-template-columns:1fr;grid-template-areas:"core" "html" "css" "js";gap:22px;padding:0}
+ .mods.mmap{grid-template-columns:1fr;grid-template-areas:"core" "html" "css" "js" "games";gap:22px;padding:0}
  .mm-ln{display:none}
  .mm-core{text-align:left}.mm-lv{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:4px 16px}
  .mm-br,.mm-html,.mm-js{flex-direction:column;align-items:flex-start;gap:10px}
@@ -351,3 +351,28 @@ body.prk .lh,body.sv .lh{display:none}
 }
 .ml.mm-go{display:inline-flex;width:auto;margin:12px 0 0;padding:8px 20px;border-radius:10px;font-size:15px;font-weight:600;justify-content:center}
 .ml.mm-go:hover{color:#fff;filter:brightness(1.08)}
+/* гілка «Ігри» і наступний курс */
+.mm-games{grid-area:games;--c:#8fd1bd;stroke:#8fd1bd;flex-direction:column-reverse;gap:36px}
+.mm-ln .mm-games{stroke:#8fd1bd}
+.mm-games .mm-ls{flex-direction:row;gap:14px}
+a.mmn{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--bd);background:var(--sf2);border-radius:999px;color:var(--tx);text-decoration:none;font-size:14px;line-height:1.35;white-space:nowrap;transition:.2s}
+a.mmn:hover{border-color:var(--c,var(--ac))}
+a.mmn i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--bg2)}
+a.mmn i svg{width:18px;height:18px;stroke:none}
+.mm-py{--c:#6f8ad6;position:absolute;right:0;top:12px;z-index:1;border-style:dashed!important}
+.mm-py em{font-style:normal;color:var(--mu)}
+.mm-ln .mm-py-ln{fill:none;stroke:#6f8ad6;stroke-width:2;stroke-dasharray:5 6;opacity:.6}
+@media(max-width:860px){
+ .mm-games{flex-direction:column;align-items:flex-start;gap:10px}
+ .mm-games .mm-ls{flex-direction:column}
+ .mm-py{position:static;grid-row:6;justify-self:start}
+ a.mmn{white-space:normal}
+}
+/* плавне збільшення вузла мапи під курсором */
+.mmn,.mm-hub,.mm-core{transition:transform .22s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .2s}
+@media(hover:hover){
+ .ml.mmn:hover,a.mmn:hover{transform:scale(1.1);box-shadow:0 6px 18px color-mix(in srgb,var(--c,var(--ac)) 30%,transparent);z-index:2}
+ .mm-br:has(.mmn:hover) .mm-hub,.mm-hub:hover{transform:scale(1.08)}
+ .mm-core:hover{transform:scale(1.03)}
+}
+@media(prefers-reduced-motion:reduce){.mmn,.mm-hub,.mm-core{transition:none}}

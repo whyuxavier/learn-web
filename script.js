@@ -800,7 +800,7 @@ const QUESTS=[
  {u:'https://whyuxavier.github.io/it-maysternia/apps/ghost-in-html/',t:'Ghost in HTML',d:'Квест: виправ код сайту й визволи привида',i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.3-1.6-2.4 1.6-2.3-1.6-2.3 1.6-2.4-1.6z" fill="#a9b8ec"/><circle cx="9.5" cy="11" r="1.4" fill="#2b3150"/><circle cx="14.5" cy="11" r="1.4" fill="#2b3150"/><path d="M10.5 14.5h3" stroke="#2b3150" stroke-width="1.4" stroke-linecap="round"/><path d="M1.5 6.5 3.5 5 1.5 3.5M22.5 3.5 20.5 5l2 1.5" stroke="#f0c75e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'},
  {u:'https://whyuxavier.github.io/it-maysternia/apps/bug-storm/',t:'Баг-шторм',d:'Гра й тест: виправ помилки в HTML і CSS',i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5a3 3 0 0 1 6 0z" fill="#f0c75e"/><rect x="6.5" y="7.5" width="11" height="13" rx="5.5" fill="#6f8ad6"/><path d="M12 8.5v11" stroke="#fff" stroke-width="1.4"/><path d="M6.5 11H3.5M6.5 15H3M7.5 19l-2.5 2M17.5 11h3M17.5 15h3.5M16.5 19l2.5 2M10 4.5 8.5 2.5M14 4.5l1.5-2" stroke="#6f8ad6" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="12" r="1" fill="#fff"/><circle cx="14.5" cy="16" r="1" fill="#fff"/></svg>'}];
 const qcard=q=>'<a class="card qc" href="'+q.u+'" target="_blank" rel="noopener noreferrer"><span class="qi">'+q.i+'</span><span><b>'+esc(q.t)+'</b></span><span class="go">'+QGO+'</span></a>';
-const PROMO='<a class="card promo" href="https://whyuxavier.github.io/learn-python/" target="_blank" rel="noopener noreferrer"><span class="pi"><svg viewBox="361 102 24 24" aria-hidden="true"><path d="M373 103c-4 0-5 1.4-5 3.2v2.6h5.3v1.3h-7.5c-2.2 0-3.6 1.8-3.6 4.4s1.4 4.4 3.6 4.4h2.2v-3.1c0-2.2 1.3-3.5 3.5-3.5h4.8c1.8 0 3.1-1.3 3.1-3.1v-3c0-1.8-1.8-3.2-6.4-3.2z" fill="#6f8ad6"/><path d="M373 125c4 0 5-1.4 5-3.2v-2.6h-5.3v-1.3h7.5c2.2 0 3.6-1.8 3.6-4.4s-1.4-4.4-3.6-4.4H378v3.1c0 2.2-1.3 3.5-3.5 3.5h-4.8c-1.8 0-3.1 1.3-3.1 3.1v3c0 1.8 1.8 3.2 6.4 3.2z" fill="#f0c75e"/></svg></span><span class="pt"><b>Python з нуля</b></span><span class="btn">Відкрити курс →</span></a>';
+const PROMO='<a class="card promo" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><span class="pi"><svg viewBox="361 102 24 24" aria-hidden="true"><path d="M373 103c-4 0-5 1.4-5 3.2v2.6h5.3v1.3h-7.5c-2.2 0-3.6 1.8-3.6 4.4s1.4 4.4 3.6 4.4h2.2v-3.1c0-2.2 1.3-3.5 3.5-3.5h4.8c1.8 0 3.1-1.3 3.1-3.1v-3c0-1.8-1.8-3.2-6.4-3.2z" fill="#6f8ad6"/><path d="M373 125c4 0 5-1.4 5-3.2v-2.6h-5.3v-1.3h7.5c2.2 0 3.6-1.8 3.6-4.4s-1.4-4.4-3.6-4.4H378v3.1c0 2.2-1.3 3.5-3.5 3.5h-4.8c-1.8 0-3.1 1.3-3.1 3.1v3c0 1.8 1.8 3.2 6.4 3.2z" fill="#f0c75e"/></svg></span><span class="pt"><b>Python з нуля</b></span><span class="btn">Відкрити курс →</span></a>';
 
 /* ---------- бонус ---------- */
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg>';
@@ -1145,8 +1145,6 @@ $('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(b&&b.dataset.t!==lta
 $('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th');$('#t-'+ltab).focus()}};
 
 /* ---------- головна сторінка ---------- */
-$('#promoHome').outerHTML=PROMO;
-$('#qlist').innerHTML=QUESTS.map(qcard).join('');
 function renderHome(){
  const started=done.length>0||cur>0;
  $('#startTx').textContent=started?'Продовжити: урок '+(cur+1):'Почати навчання';
@@ -1158,7 +1156,10 @@ function renderHome(){
  $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
   '<div class="mm-core card"><b>Створи власний сайт</b><button class="ml btn pr mm-go" data-i="'+P+'">Обрати тему</button></div>'+
   MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
-   LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('');
+   LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('')+
+  '<div class="mm-br mm-games" data-k="games"><span class="mm-hub">Ігри</span><div class="mm-ls">'+
+   QUESTS.map(q=>'<a class="mmn mmq" href="'+q.u+'" target="_blank" rel="noopener noreferrer" title="'+esc(q.d)+'"><i>'+q.i+'</i><span>'+esc(q.t)+'</span></a>').join('')+'</div></div>'+
+  '<a class="mmn mm-py" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><i>'+(PROMO.match(/<svg[\s\S]*?<\/svg>/)||[''])[0]+'</i><span>Python з нуля</span><em>→</em></a>';
  requestAnimationFrame(mmDraw);
 }
 const MM_SHORT=['Вебсередовище','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Змінні','Події й DOM','Умови','Масиви й цикли','Гра «Швидкий клік»'];
@@ -1174,16 +1175,21 @@ function mmDraw(){
  box.querySelectorAll('.mm-br').forEach(br=>{
   const k=br.dataset.k,hub=rc(br.querySelector('.mm-hub'));
   let d;
-  if(k==='html')d=cv(core.l,core.cy,hub.r,hub.cy,1);
+  if(k==='games')d=cv(core.cx,core.t,hub.cx,hub.b,0);
+  else if(k==='html')d=cv(core.l,core.cy,hub.r,hub.cy,1);
   else if(k==='css')d=cv(core.r,core.cy,hub.l,hub.cy,1);
   else d=cv(core.cx,core.b,hub.cx,hub.t,0);
   h+='<path class="mm-'+k+' mm-main" d="'+d+'"/>';
   br.querySelectorAll('.mmn').forEach(n=>{const o=rc(n);
-   if(k==='html')d=cv(hub.l,hub.cy,o.r,o.cy,1);
+   if(k==='games')d=cv(hub.cx,hub.t,o.cx,o.b,0);
+   else if(k==='html')d=cv(hub.l,hub.cy,o.r,o.cy,1);
    else if(k==='css')d=cv(hub.r,hub.cy,o.l,o.cy,1);
    else d=cv(hub.cx,hub.b,o.cx,o.t,0);
    h+='<path class="mm-'+k+(n.classList.contains('d')?' on':'')+'" d="'+d+'"/>';});
  });
+ /* наступний курс — пунктиром від гілки CSS */
+ const py=box.querySelector('.mm-py'),ch=box.querySelector('.mm-css .mm-hub');
+ if(py&&ch){const a=rc(ch),o=rc(py);h+='<path class="mm-py-ln" d="'+cv(a.cx,a.t,o.cx,o.b,0)+'"/>'}
  svg.innerHTML=h;
 }
 new ResizeObserver(()=>mmDraw()).observe($('#mods'));
