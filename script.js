@@ -1152,15 +1152,42 @@ function renderHome(){
  $('#startTx').textContent=started?'Продовжити: урок '+(cur+1):'Почати навчання';
  const p=Math.round(done.length/12*100);
  $('#hpr').hidden=!done.length;$('#hprTx').textContent='Пройдено '+done.length+' з 12 уроків';$('#hprBar').style.width=p+'%';
- $('#mods').innerHTML=MODS.map((m,k)=>{
-  const ls=LESSONS.map((l,i)=>[l,i]).filter(x=>MOD_OF[x[1]]===k);
-  const [t,s]=m.split(' — ');
-  return '<div class="card mds"><h4>'+esc(t)+' — '+esc(s)+'</h4>'+
-   ls.map(([l,i])=>'<button class="ml'+(done.includes(i)?' d':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(l.t.split('.')[0])+'</span></button>').join('')+'</div>';
- }).join('')+
-  '<div class="card mds prkh"><h4>Створи власний сайт на випадкову тему</h4><div class="prl">'+
-  PLV.map((n,i)=>'<button class="ml'+(pdone.includes(i)?' d':'')+'" data-lv="'+i+'"><b>'+(pdone.includes(i)?CHECK:(i+1))+'</b><span>'+n+'</span></button>').join('')+'</div></div>';
+ /* мапа курсу: у центрі — практичні роботи, довкола три гілки-модулі з уроками */
+ const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
+ const node=i=>'<button class="ml mmn'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'" title="'+esc(LESSONS[i].t.split('.')[0])+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
+ $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
+  '<div class="mm-core card"><b>Створи власний сайт</b><div class="mm-lv">'+
+   PLV.map((n,i)=>'<button class="ml'+(pdone.includes(i)?' d':'')+'" data-lv="'+i+'"><b>'+(pdone.includes(i)?CHECK:(i+1))+'</b><span>'+n+'</span></button>').join('')+'</div></div>'+
+  MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
+   LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('');
+ requestAnimationFrame(mmDraw);
 }
+const MM_SHORT=['Вебсередовище','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Змінні','Події й DOM','Умови','Масиви й цикли','Гра «Швидкий клік»'];
+const MM_BR=[['html','HTML'],['css','CSS'],['js','JavaScript']];
+/* лінії мапи: центр → назва модуля → кожен урок (на телефоні — вертикальне дерево без SVG) */
+function mmDraw(){
+ const box=$('#mods'),svg=box&&box.querySelector('.mm-ln');if(!svg)return;
+ const R=box.getBoundingClientRect();if(!R.width||getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
+ svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+ const rc=e=>{const r=e.getBoundingClientRect();return {l:r.left-R.left,r:r.right-R.left,t:r.top-R.top,b:r.bottom-R.top,cx:(r.left+r.right)/2-R.left,cy:(r.top+r.bottom)/2-R.top}};
+ const core=rc(box.querySelector('.mm-core'));let h='';
+ const cv=(x1,y1,x2,y2,hor)=>hor?'M'+x1+' '+y1+'C'+(x1+x2)/2+' '+y1+' '+(x1+x2)/2+' '+y2+' '+x2+' '+y2:'M'+x1+' '+y1+'C'+x1+' '+(y1+y2)/2+' '+x2+' '+(y1+y2)/2+' '+x2+' '+y2;
+ box.querySelectorAll('.mm-br').forEach(br=>{
+  const k=br.dataset.k,hub=rc(br.querySelector('.mm-hub'));
+  let d;
+  if(k==='html')d=cv(core.l,core.cy,hub.r,hub.cy,1);
+  else if(k==='css')d=cv(core.r,core.cy,hub.l,hub.cy,1);
+  else d=cv(core.cx,core.b,hub.cx,hub.t,0);
+  h+='<path class="mm-'+k+' mm-main" d="'+d+'"/>';
+  br.querySelectorAll('.mmn').forEach(n=>{const o=rc(n);
+   if(k==='html')d=cv(hub.l,hub.cy,o.r,o.cy,1);
+   else if(k==='css')d=cv(hub.r,hub.cy,o.l,o.cy,1);
+   else d=cv(hub.cx,hub.b,o.cx,o.t,0);
+   h+='<path class="mm-'+k+(n.classList.contains('d')?' on':'')+'" d="'+d+'"/>';});
+ });
+ svg.innerHTML=h;
+}
+new ResizeObserver(()=>mmDraw()).observe($('#mods'));
 /* окреме посилання на кожен урок: …/learn-web/#urok-3 */
 const LH=i=>i===12?'#praktyka':'#urok-'+(i+1);
 const hashLesson=()=>{if(location.hash==='#praktyka')return 12;const m=/^#urok-(\d+)$/.exec(location.hash);return m?+m[1]-1:-1};
