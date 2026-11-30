@@ -371,9 +371,9 @@ a.mmn i svg{width:18px;height:18px;stroke:none}
 /* плавне збільшення вузла мапи під курсором */
 .mmn,.mm-hub,.mm-core{transition:transform .22s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .2s}
 @media(hover:hover){
- .ml.mmn:hover,a.mmn:hover{transform:scale(1.1);box-shadow:0 6px 18px color-mix(in srgb,var(--c,var(--ac)) 30%,transparent);z-index:2}
- .mm-br:has(.mmn:hover) .mm-hub,.mm-hub:hover{transform:scale(1.08)}
- .mm-core:hover{transform:scale(1.03)}
+ .ml.mmn:hover,a.mmn:hover{transform:scale(1.18);box-shadow:0 6px 18px color-mix(in srgb,var(--c,var(--ac)) 30%,transparent);z-index:2}
+ .mm-br:has(.mmn:hover) .mm-hub,.mm-hub:hover{transform:scale(1.12)}
+ .mm-core:hover{transform:scale(1.05)}
 }
 @media(prefers-reduced-motion:reduce){.mmn,.mm-hub,.mm-core{transition:none}}
 /* головна = мапа курсу на один екран */
