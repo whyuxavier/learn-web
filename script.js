@@ -1152,7 +1152,7 @@ function renderHome(){
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
  const node=i=>'<button class="ml mmn'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'" title="'+esc(LESSONS[i].t.split('.')[0])+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
  $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
-  '<div class="mm-core card"><h2>Веб-програмування</h2><button class="btn pr mm-start" id="start">'+startTx+' →</button><button class="ml mm-go" data-i="'+P+'">Створи власний сайт</button></div>'+
+  '<div class="mm-core card"><div class="mmc-bar"><i></i><i></i><i></i><span>index.html</span></div><div class="mmc-body"><code class="mmc-tag">&lt;h1&gt;</code><h2>Веб-<br>програмування</h2><code class="mmc-tag">&lt;/h1&gt;</code><button class="btn pr mm-start" id="start">'+startTx+' →</button><button class="ml mm-go" data-i="'+P+'">Створи власний сайт</button></div></div>'+
   MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
    LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('')+
   '<div class="mm-br mm-games" data-k="games"><span class="mm-hub">Ігри</span><div class="mm-ls">'+
