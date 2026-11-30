@@ -1156,8 +1156,7 @@ function renderHome(){
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
  const node=i=>'<button class="ml mmn'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'" title="'+esc(LESSONS[i].t.split('.')[0])+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
  $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
-  '<div class="mm-core card"><b>Створи власний сайт</b><div class="mm-lv">'+
-   PLV.map((n,i)=>'<button class="ml'+(pdone.includes(i)?' d':'')+'" data-lv="'+i+'"><b>'+(pdone.includes(i)?CHECK:(i+1))+'</b><span>'+n+'</span></button>').join('')+'</div></div>'+
+  '<div class="mm-core card"><b>Створи власний сайт</b><button class="ml btn pr mm-go" data-i="'+P+'">Обрати тему</button></div>'+
   MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
    LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('');
  requestAnimationFrame(mmDraw);

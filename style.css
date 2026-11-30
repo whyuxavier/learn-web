@@ -349,3 +349,5 @@ body.prk .lh,body.sv .lh{display:none}
  .mm-ls,.mm-html .mm-ls,.mm-js .mm-ls{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:8px;margin-left:18px;padding-left:16px;border-left:2px solid var(--c)}
  .ml.mmn{white-space:normal}
 }
+.ml.mm-go{display:inline-flex;width:auto;margin:12px 0 0;padding:8px 20px;border-radius:10px;font-size:15px;font-weight:600;justify-content:center}
+.ml.mm-go:hover{color:#fff;filter:brightness(1.08)}
