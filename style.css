@@ -376,3 +376,24 @@ a.mmn i svg{width:18px;height:18px;stroke:none}
  .mm-core:hover{transform:scale(1.03)}
 }
 @media(prefers-reduced-motion:reduce){.mmn,.mm-hub,.mm-core{transition:none}}
+/* головна = мапа курсу на один екран */
+.mm-home{margin-top:0;min-height:calc(100vh - 56px);min-height:calc(100dvh - 56px);display:flex;align-items:center;padding:clamp(12px,3vh,32px) 0}
+.mm-home .mods.mmap{width:100%;row-gap:clamp(14px,3.6vh,40px)}
+.mm-home .mm-games,.mm-home .mm-js{gap:clamp(16px,3.4vh,40px)}
+.mm-core{padding:22px 22px 16px}
+.mm-core h2{margin:0 0 14px;font-size:24px;line-height:1.2}
+.mm-core .mm-start{font-size:16px;font-weight:600;padding:10px 22px;min-height:44px}
+.ml.mm-go{display:inline-flex;width:auto;margin:12px auto 0;padding:4px 10px;background:none;border:0;border-radius:8px;color:var(--ac);font-weight:600;font-size:14.5px;justify-content:center;min-height:0}
+.ml.mm-go:hover{color:var(--ac);background:var(--sf2);filter:none}
+@media(max-width:860px){.mm-home{min-height:0;display:block}.mm-core .ml.mm-go{margin-left:0}}
+.mm-core h2{white-space:nowrap;font-size:22px}
+.mods.mmap{grid-template-columns:1fr minmax(260px,300px) 1fr}
+@media(max-width:860px){.mods.mmap{grid-template-columns:1fr}.mm-home .mm-games,.mm-home .mm-js{gap:10px}.mm-core h2{white-space:normal}}
+@media(min-width:1500px) and (min-height:860px){
+ .hm:has(.mm-home){max-width:1400px}
+ .mods.mmap{grid-template-columns:1fr minmax(300px,340px) 1fr;column-gap:90px}
+ .mm-br{gap:70px}
+ .ml.mmn,a.mmn{font-size:16px;padding-top:8px;padding-bottom:8px}
+ .mm-hub{font-size:17px;padding:8px 20px}
+ .mm-core h2{font-size:27px}
+}

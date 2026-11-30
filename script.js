@@ -1147,14 +1147,12 @@ $('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preven
 /* ---------- головна сторінка ---------- */
 function renderHome(){
  const started=done.length>0||cur>0;
- $('#startTx').textContent=started?'Продовжити: урок '+(cur+1):'Почати навчання';
- const p=Math.round(done.length/12*100);
- $('#hpr').hidden=!done.length;$('#hprTx').textContent='Пройдено '+done.length+' з 12 уроків';$('#hprBar').style.width=p+'%';
+ const startTx=!started?'Почати навчання':cur===P?'Продовжити практику':'Продовжити: урок '+(cur+1);
  /* мапа курсу: у центрі — практичні роботи, довкола три гілки-модулі з уроками */
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
  const node=i=>'<button class="ml mmn'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'" title="'+esc(LESSONS[i].t.split('.')[0])+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
  $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
-  '<div class="mm-core card"><b>Створи власний сайт</b><button class="ml btn pr mm-go" data-i="'+P+'">Обрати тему</button></div>'+
+  '<div class="mm-core card"><h2>Веб-програмування</h2><button class="btn pr mm-start" id="start">'+startTx+' →</button><button class="ml mm-go" data-i="'+P+'">Створи власний сайт</button></div>'+
   MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
    LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('')+
   '<div class="mm-br mm-games" data-k="games"><span class="mm-hub">Ігри</span><div class="mm-ls">'+
@@ -1210,14 +1208,12 @@ function route(){
  /* після переходу з головної сторінки перегляд малюємо щойно панель стала видимою */
  if(c)requestAnimationFrame(()=>{if(isCourse())preview()});
  snowSync();
- if(!c){renderHome();if(!homeSeen){homeSeen=true;setTimeout(()=>$('.art').classList.add('done'),3800)}}
+ if(!c)renderHome();
  window.scrollTo(0,0);
 }
 function openCourse(i){if(i!==undefined&&i!==cur)go(i);if(isCourse())route();else location.hash=LH(cur).slice(1)}
 function showHome(){if(isCourse()||shared)history.pushState(null,'',location.pathname+location.search);route()}
-$('#start').onclick=()=>openCourse();
-$('#mods').onclick=e=>{const b=e.target.closest('.ml');if(!b)return;if(b.dataset.lv){plv=+b.dataset.lv;store.set('plv',plv);if(cur===P){lang='h';renderLesson();loadEditor()}openCourse(P)}else openCourse(+b.dataset.i)};
-$('#toProg').onclick=e=>{e.preventDefault();$('#program').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#mods').onclick=e=>{if(e.target.closest('.mm-start'))return openCourse();const b=e.target.closest('.ml');if(!b)return;if(b.dataset.lv){plv=+b.dataset.lv;store.set('plv',plv);if(cur===P){lang='h';renderLesson();loadEditor()}openCourse(P)}else openCourse(+b.dataset.i)};
 $('#logo').onclick=showHome;$('#homeBtn').onclick=showHome;
 addEventListener('popstate',route);addEventListener('hashchange',route);
 $('#bonus').innerHTML=bonusHtml();bonusGame();
