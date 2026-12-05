@@ -1034,27 +1034,6 @@ function pStarter(l){
  if(l==='c')return plv?'/* Стилі твого сайту */\n':'';
  return plv===2?'// Бонус: додай кнопку, яка щось змінює на сторінці\n':'';
 }
-function pick(lv){
- const used=[0,1,2].filter(k=>k!==lv).map(k=>pst(k).t),s=pst(lv);
- let pool=TOPICS.map((_,i)=>i).filter(i=>i!==s.t&&!used.includes(i)&&!s.seen.includes(i));
- if(!pool.length)pool=TOPICS.map((_,i)=>i).filter(i=>i!==s.t&&!used.includes(i));
- return pool[Math.floor(Math.random()*pool.length)];
-}
-function pClear(lv){['h','c','j'].forEach(k=>store.del('code:p'+lv+':'+k))}
-let rolling=false;
-function drawTopic(reroll){
- if(rolling)return;
- const s=pst(plv),n=pick(plv);
- prac[plv]={t:n,r:s.r+(reroll?1:0),seen:s.seen.concat(n).slice(-10)};store.set('prac',prac);
- pClear(plv);pdone=pdone.filter(x=>x!==plv);store.set('pdone',pdone);
- const fin=()=>{rolling=false;renderNav();renderLesson();loadEditor();preview()};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){fin();return}
- const el=$('#ptopic');if(!el){fin();return}
- rolling=true;el.classList.add('roll');let k=0;
- const tick=()=>{if(k++<12){el.textContent=TOPICS[Math.floor(Math.random()*TOPICS.length)].t;setTimeout(tick,55+k*9)}else{el.classList.remove('roll');fin();toast('Твоя тема: '+TOPICS[n].t)}};
- tick();
-}
-function setLv(lv){if(rolling||lv===plv)return;flushSave();plv=lv;store.set('plv',lv);lang='h';renderNav();renderLesson();loadEditor();preview()}
 function pChecks(lv){
  let x=null;
  return PREQ[lv].map(r=>{let a=false;try{x=x||checkCtx();a=!!r[1](x)}catch(e){}return a});
@@ -1071,38 +1050,37 @@ function evalPractice(fromEdit){
 const chkList=(lv,res)=>'<ul class="chk">'+PREQ[lv].map((r,i)=>'<li><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"'+(res&&res[i]?' checked':'')+'><span>'+esc(r[0])+'</span></label></li>').join('')+'</ul>';
 const DICE='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/></svg>';
 function topicCard(t){return '<p class="ptd">'+esc(t.d)+'</p><h3 class="sub">Ідеї для вмісту</h3><ul class="pid">'+t.i.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'}
+/* Практична робота: один екран — обрати тему, змінити, підтвердити; далі сайт створюємо в HTML Майстерні */
+let pEditing=false,pPick=-1;
+const workshopUrl=t=>'https://whyuxavier.github.io/html-maysternia/#proj='+encodeURIComponent(JSON.stringify({name:'Практична робота — '+t.t,html:'<h1>'+t.t+'</h1>\n  <p>'+t.d+'</p>\n  <!-- Створи сайт тут -->'}));
 function renderPractice(){
- const s=pst(plv),t=TOPICS[s.t],left=PREROLL-s.r;
- let h='<div class="lp" id="p-tk"><div class="card"><h2 class="t">Практичне завдання</h2>'+
-  '<div class="seg plv" role="group" aria-label="Рівень">'+PLV.map((n,i)=>'<button type="button" data-lv="'+i+'" aria-pressed="'+(i===plv)+'">'+(pdone.includes(i)?CHECK:'')+n+'</button>').join('')+'</div>'+
-  '<p class="pln">'+esc(PLV_NOTE[plv])+'</p></div>';
- if(!t){
-  h+='<div class="card task pdraw"><p>Натисни кнопку — і отримаєш випадкову тему сайту, який треба створити.</p><div class="ptopic" id="ptopic" aria-live="polite">?</div><button class="btn pr" id="pgo">'+DICE+'Отримати тему</button></div>';
+ const conf=pst(0).t,list=conf<0||pEditing;
+ let h='<div class="lp" id="p-tk"><div class="card"><h2 class="t">Практична робота</h2>';
+ if(!list){
+  const t=TOPICS[conf];
+  h+='<p class="pln">Тему підтверджено. Сайт створюємо в HTML Майстерні.</p></div>'+
+   '<div class="card task"><span class="pk">Твоя тема</span><div class="ptopic">'+esc(t.t)+'</div>'+topicCard(t)+
+   '<h2>Що має бути на сайті</h2><ul class="chk">'+PREQ[0].map(r=>'<li><span>'+esc(r[0])+'</span></li>').join('')+'</ul>'+
+   '<div class="prow2"><button class="btn" id="pChange">Змінити тему</button><a class="btn pr" href="'+workshopUrl(t)+'" target="_blank" rel="noopener">Відкрити в HTML Майстерні →</a></div></div>';
  }else{
-  h+='<div class="card task"><span class="pk">Твоя тема</span><div class="ptopic" id="ptopic" aria-live="polite">'+esc(t.t)+'</div>'+topicCard(t)+
-   '<button class="btn prr" id="prr"'+(left>0?'':' disabled')+'>'+DICE+(left>0?'Інша тема (залишилось: '+left+')':'Тему вже не змінити')+'</button>'+
-   '<p class="pstat" id="pstat"'+(pdone.includes(plv)?'':' hidden')+'>'+CHECK+'Виконано! Здай роботу: ⋯ → «Здати роботу».</p></div>'+
-   '<div class="card task"><h2>Вимоги</h2><p class="pln">Перевіряються автоматично, поки ти пишеш код.</p>'+chkList(plv)+'</div>'+
-   '<div class="card"><h2>Підказка</h2><p>Картинку можна взяти з інтернету: права кнопка миші на зображенні → «Копіювати адресу зображення» і встав її в <code>src</code>. Або випадкове фото: <code>https://picsum.photos/600/300</code></p></div>';
+  const sel=pPick>=0?TOPICS[pPick]:null;
+  h+='<p class="pln">Обери тему свого сайту і підтверди її.</p></div>'+
+   '<div class="card"><div class="plist">'+TOPICS.map((t,i)=>'<button type="button" class="pt-btn'+(i===pPick?' on':'')+'" data-p="'+i+'">'+esc(t.t)+'</button>').join('')+'</div></div>';
+  if(sel)h+='<div class="card task"><span class="pk">Обрано</span><div class="ptopic">'+esc(sel.t)+'</div>'+topicCard(sel)+
+   '<div class="prow2"><button class="btn pr" id="pConfirm">Підтвердити тему</button>'+(conf>=0?'<button class="btn" id="pKeep">Залишити «'+esc(TOPICS[conf].t)+'»</button>':'')+'</div></div>';
  }
- h+='<div class="nav"><button class="btn" id="prev">← Урок 12</button><span class="sp"></span><button class="btn pr" id="next">На головну →</button></div></div>';
+ h+='<div class="nav"><button class="btn" id="prev">← Урок 11</button><span class="sp"></span><button class="btn pr" id="next">На головну →</button></div></div>';
  $('#lesson').innerHTML=h;
  document.querySelectorAll('#lesson .lp').forEach(p=>p.hidden=false);
- $('#lesson .plv').onclick=e=>{const b=e.target.closest('button');if(b)setLv(+b.dataset.lv)};
  $('#prev').onclick=()=>go(11);$('#next').onclick=()=>showHome();
- if(!t)$('#pgo').onclick=()=>drawTopic(false);
- else{
-  let armed=false;const rb=$('#prr');
-  rb.onclick=()=>{if(left<=0)return;
-   const edited=['h','c','j'].some(k=>{const v=store.get('code:p'+plv+':'+k,null);return v!==null&&v!==pStarter(k)});
-   if(edited&&!armed){armed=true;rb.innerHTML=DICE+'Твій код зникне. Точно змінити?';return}
-   drawTopic(true)};
-  chkAll=pdone.includes(plv);setTimeout(()=>evalPractice(false),0);
- }
+ const ch=$('#pChange');if(ch)ch.onclick=()=>{pEditing=true;pPick=conf;renderPractice()};
+ const kp=$('#pKeep');if(kp)kp.onclick=()=>{pEditing=false;pPick=-1;renderPractice()};
+ const cf=$('#pConfirm');if(cf)cf.onclick=()=>{prac[0]={t:pPick,r:0,seen:[]};store.set('prac',prac);pEditing=false;pPick=-1;renderPractice();toast('Тему підтверджено: '+TOPICS[pst(0).t].t)};
+ document.querySelectorAll('#lesson [data-p]').forEach(bt=>bt.onclick=()=>{pPick=+bt.dataset.p;renderPractice()});
 }
 function renderLesson(){
  document.body.classList.toggle('prk',cur===P);
- if(!shared)ta.readOnly=cur===P&&pst(plv).t<0;
+ if(!shared)ta.readOnly=cur===P;
  if(cur===P){renderPractice();return}
  const l=LESSONS[cur],d=done.includes(cur);
  $('#lesson').innerHTML=
