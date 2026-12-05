@@ -1146,53 +1146,27 @@ $('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(b&&b.dataset.t!==lta
 $('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th');$('#t-'+ltab).focus()}};
 
 /* ---------- головна сторінка ---------- */
+/* головна: як у курсі Python 7 — заголовок, три модулі з уроками і практика */
+const STI={
+ html:'<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
+ css:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>',
+ js:'<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
+ pr:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg>'
+};
+const MM_SHORT=['Вебсередовище','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Змінні','Події й DOM','Умови','Масиви й цикли','Гра «Швидкий клік»'];
 function renderHome(){
  const started=done.length>0||cur>0;
- const startTx=!started?'Почати навчання':cur===P?'Продовжити практику':'Продовжити: урок '+(cur+1);
- /* мапа курсу: у центрі — практичні роботи, довкола три гілки-модулі з уроками */
+ $('#startTx').textContent=!started?'Почати навчання':cur===P?'Продовжити практику':'Продовжити: урок '+(cur+1);
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
- const node=i=>'<button class="ml mmn'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'" title="'+esc(LESSONS[i].t.split('.')[0])+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
- $('#mods').innerHTML='<svg class="mm-ln" aria-hidden="true"></svg>'+
-  '<div class="mm-core card"><div class="mmc-bar"><i></i><i></i><i></i><span>index.html</span></div><div class="mmc-body"><code class="mmc-tag">&lt;h1&gt;</code><h2>Веб-<br>програмування</h2><code class="mmc-tag">&lt;/h1&gt;</code><button class="btn pr mm-start" id="start">'+startTx+' →</button><button class="ml mm-go" data-i="'+P+'">Створи власний сайт</button></div></div>'+
-  MM_BR.map(([k,name])=>'<div class="mm-br mm-'+k+'" data-k="'+k+'"><span class="mm-hub">'+name+'</span><div class="mm-ls">'+
-   LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('')+
-  '<div class="mm-br mm-games" data-k="games"><span class="mm-hub">Ігри</span><div class="mm-ls">'+
-   QUESTS.map(q=>'<a class="mmn mmq" href="'+q.u+'" target="_blank" rel="noopener noreferrer" title="'+esc(q.d)+'"><i>'+q.i+'</i><span>'+esc(q.t)+'</span></a>').join('')+'</div></div>'+
-  '<a class="mmn mm-py" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><i>'+(PROMO.match(/<svg[\s\S]*?<\/svg>/)||[''])[0]+'</i><span>Python з нуля</span><em>→</em></a>'+
-  '<a class="mmn mm-ws" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24"><path fill="#7fd3e0" d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 3v11h14V7z"/></svg></i><span>HTML Майстерня: писати код</span><em>→</em></a>';
- requestAnimationFrame(mmDraw);
+ const lesson=i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
+ const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+ const stage=(t,ic,ids)=>{const dn=ids.filter(i=>done.includes(i)).length;
+  return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+STI[ic]+'</span><div class="stn"><b>'+esc(t)+'</b>'+
+   '<div class="stb"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div></div><div class="stl">'+ids.map(lesson).join('')+'</div></div>'};
+ const practice='<div class="card stg'+(done.includes(P)?' full':'')+'"><div class="sth"><span class="sti">'+STI.pr+'</span><div class="stn"><b>Практика і проєкт</b></div></div><div class="stl">'+
+   '<button class="ml mm-go'+(done.includes(P)?' d':'')+'" data-i="'+P+'"><b>'+(done.includes(P)?CHECK:'★')+'</b><span>Створи власний сайт</span></button></div></div>';
+ $('#mods').innerHTML=stage(MODS[0],'html',range(0,2))+stage(MODS[1],'css',range(3,6))+stage(MODS[2],'js',range(7,11))+practice;
 }
-const MM_SHORT=['Вебсередовище','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Змінні','Події й DOM','Умови','Масиви й цикли','Гра «Швидкий клік»'];
-const MM_BR=[['html','HTML'],['css','CSS'],['js','JavaScript']];
-/* лінії мапи: центр → назва модуля → кожен урок (на телефоні — вертикальне дерево без SVG) */
-function mmDraw(){
- const box=$('#mods'),svg=box&&box.querySelector('.mm-ln');if(!svg)return;
- const R=box.getBoundingClientRect();if(!R.width||getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
- svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
- const rc=e=>{const r=e.getBoundingClientRect();return {l:r.left-R.left,r:r.right-R.left,t:r.top-R.top,b:r.bottom-R.top,cx:(r.left+r.right)/2-R.left,cy:(r.top+r.bottom)/2-R.top}};
- const core=rc(box.querySelector('.mm-core'));let h='';
- const cv=(x1,y1,x2,y2,hor)=>hor?'M'+x1+' '+y1+'C'+(x1+x2)/2+' '+y1+' '+(x1+x2)/2+' '+y2+' '+x2+' '+y2:'M'+x1+' '+y1+'C'+x1+' '+(y1+y2)/2+' '+x2+' '+(y1+y2)/2+' '+x2+' '+y2;
- box.querySelectorAll('.mm-br').forEach(br=>{
-  const k=br.dataset.k,hub=rc(br.querySelector('.mm-hub'));
-  let d;
-  if(k==='games')d=cv(core.cx,core.t,hub.cx,hub.b,0);
-  else if(k==='html')d=cv(core.l,core.cy,hub.r,hub.cy,1);
-  else if(k==='css')d=cv(core.r,core.cy,hub.l,hub.cy,1);
-  else d=cv(core.cx,core.b,hub.cx,hub.t,0);
-  h+='<path class="mm-'+k+' mm-main" d="'+d+'"/>';
-  br.querySelectorAll('.mmn').forEach(n=>{const o=rc(n);
-   if(k==='games')d=cv(hub.cx,hub.t,o.cx,o.b,0);
-   else if(k==='html')d=cv(hub.l,hub.cy,o.r,o.cy,1);
-   else if(k==='css')d=cv(hub.r,hub.cy,o.l,o.cy,1);
-   else d=cv(hub.cx,hub.b,o.cx,o.t,0);
-   h+='<path class="mm-'+k+(n.classList.contains('d')?' on':'')+'" d="'+d+'"/>';});
- });
- /* наступний курс — пунктиром від гілки CSS */
- const py=box.querySelector('.mm-py'),ch=box.querySelector('.mm-css .mm-hub');
- if(py&&ch){const a=rc(ch),o=rc(py);h+='<path class="mm-py-ln" d="'+cv(a.cx,a.t,o.cx,o.b,0)+'"/>'}
- svg.innerHTML=h;
-}
-new ResizeObserver(()=>mmDraw()).observe($('#mods'));
 /* окреме посилання на кожен урок: …/learn-web/#urok-3 */
 const LH=i=>i===12?'#praktyka':'#urok-'+(i+1);
 const hashLesson=()=>{if(location.hash==='#praktyka')return 12;const m=/^#urok-(\d+)$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -1215,7 +1189,8 @@ function route(){
 }
 function openCourse(i){if(i!==undefined&&i!==cur)go(i);if(isCourse())route();else location.hash=LH(cur).slice(1)}
 function showHome(){if(isCourse()||shared)history.pushState(null,'',location.pathname+location.search);route()}
-$('#mods').onclick=e=>{if(e.target.closest('.mm-start'))return openCourse();const b=e.target.closest('.ml');if(!b)return;if(b.dataset.lv){plv=+b.dataset.lv;store.set('plv',plv);if(cur===P){lang='h';renderLesson();loadEditor()}openCourse(P)}else openCourse(+b.dataset.i)};
+$('#mods').onclick=e=>{const b=e.target.closest('.ml');if(b)openCourse(+b.dataset.i)};
+$('#start').onclick=()=>openCourse();
 $('#logo').onclick=showHome;$('#homeBtn').onclick=showHome;
 addEventListener('popstate',route);addEventListener('hashchange',route);
 $('#bonus').innerHTML=bonusHtml();bonusGame();
