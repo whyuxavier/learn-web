@@ -126,6 +126,7 @@ body.drag{user-select:none;cursor:col-resize}.drag iframe{pointer-events:none}
 .gctl input[type=range]{flex:1;min-width:0;accent-color:var(--ac);height:28px}
 .gctl output{min-width:2ch;font-weight:600;color:var(--tx);text-align:right}
 .gctl .ib{flex:none}
+.li.lx{color:var(--ac)}
 .li.bn b{border-color:var(--ac);color:var(--ac)}.li.bn b svg{opacity:1}
 
 /* ---------- головна ---------- */
@@ -361,11 +362,14 @@ a.mmn i{width:26px;height:26px;display:grid;place-items:center;border-radius:50%
 a.mmn i svg{width:18px;height:18px;stroke:none}
 .mm-py{--c:#6f8ad6;position:absolute;right:0;top:12px;z-index:1;border-style:dashed!important}
 .mm-py em{font-style:normal;color:var(--mu)}
+.mm-ws{--c:#7fd3e0;position:absolute;left:0;top:12px;z-index:1;border-style:dashed!important}
+.mm-ws em{font-style:normal;color:var(--mu)}
 .mm-ln .mm-py-ln{fill:none;stroke:#6f8ad6;stroke-width:2;stroke-dasharray:5 6;opacity:.6}
 @media(max-width:860px){
  .mm-games{flex-direction:column;align-items:flex-start;gap:10px}
  .mm-games .mm-ls{flex-direction:column}
  .mm-py{position:static;grid-row:6;justify-self:start}
+ .mm-ws{position:static;grid-row:7;justify-self:start}
  a.mmn{white-space:normal}
 }
 /* плавне збільшення вузла мапи під курсором */

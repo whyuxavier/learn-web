@@ -884,6 +884,7 @@ function renderNav(){
   h+='<button class="li'+(done.includes(i)?' d':'')+'" data-i="'+i+'" aria-current="'+(i===cur)+'"><b>'+CHECK+'</b><span>'+(i+1)+'. '+esc(l.t.split('.')[0])+'</span></button>';
  });
  h+='<div class="mod">Практика</div><button class="li'+(pdone.length?' d':'')+'" data-i="12" aria-current="'+(cur===12)+'"><b>'+CHECK+'</b><span>Практичне завдання</span></button>';
+ h+='<div class="mod">Інструменти</div><a class="li lx" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener"><span>HTML Майстерня: писати код без уроків</span></a>';
  $('#nav').innerHTML=h;
  const p=Math.round(done.length/12*100);
  $('#pct').textContent=p+'%';$('#cnt').textContent='Пройдено '+done.length+' з 12';
@@ -1127,7 +1128,7 @@ function renderLesson(){
  $('#cpex').onclick=()=>copyText(l.ex).then(()=>toast('Приклад скопійовано'),()=>toast('Не вдалося скопіювати'));
 }
 function go(i){if(i<0||i>12)return;cur=i;store.set('cur',i);lang='h';renderNav();renderLesson();loadEditor();preview();closeMenu();window.scrollTo(0,0);syncHash()}
-$('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b)return;hideSide();go(+b.dataset.i)};
+$('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b||b.dataset.i===undefined)return;hideSide();go(+b.dataset.i)};
 
 /* ---------- вкладки «Теорія | Завдання» ---------- */
 const tabs=store.get('ltab',{}),tpos={};let ltab='th';
@@ -1157,7 +1158,8 @@ function renderHome(){
    LESSONS.map((l,i)=>i).filter(i=>MOD_OF[i]===MM_BR.findIndex(x=>x[0]===k)).map(node).join('')+'</div></div>').join('')+
   '<div class="mm-br mm-games" data-k="games"><span class="mm-hub">Ігри</span><div class="mm-ls">'+
    QUESTS.map(q=>'<a class="mmn mmq" href="'+q.u+'" target="_blank" rel="noopener noreferrer" title="'+esc(q.d)+'"><i>'+q.i+'</i><span>'+esc(q.t)+'</span></a>').join('')+'</div></div>'+
-  '<a class="mmn mm-py" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><i>'+(PROMO.match(/<svg[\s\S]*?<\/svg>/)||[''])[0]+'</i><span>Python з нуля</span><em>→</em></a>';
+  '<a class="mmn mm-py" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><i>'+(PROMO.match(/<svg[\s\S]*?<\/svg>/)||[''])[0]+'</i><span>Python з нуля</span><em>→</em></a>'+
+  '<a class="mmn mm-ws" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener noreferrer"><i><svg viewBox="0 0 24 24"><path fill="#7fd3e0" d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm1 3v11h14V7z"/></svg></i><span>HTML Майстерня: писати код</span><em>→</em></a>';
  requestAnimationFrame(mmDraw);
 }
 const MM_SHORT=['Вебсередовище','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Змінні','Події й DOM','Умови','Масиви й цикли','Гра «Швидкий клік»'];
