@@ -1084,21 +1084,23 @@ function renderLesson(){
  if(cur===P){renderPractice();return}
  const l=LESSONS[cur],d=done.includes(cur);
  $('#lesson').innerHTML=
- '<div class="lp" id="p-th" role="tabpanel" aria-labelledby="t-th">'+
- '<div class="card"><h2 class="t">'+esc(l.t)+'</h2></div>'+
- '<div class="card">'+l.th+'</div>'+
- '<div class="card"><h2>Команди та теги</h2>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+esc(c[1])+'</span></div>').join('')+'</div>'+
- '<div class="card"><div class="exh"><h2>Приклад коду</h2><button class="btn cpx" id="cpex">Копіювати</button></div><pre><code>'+esc(l.ex)+'</code></pre></div>'+
- '<button class="btn pr tonext" id="toTask">До завдання →</button></div>'+
+ '<div class="lp book" id="p-th" role="dialog" aria-label="Теорія уроку" hidden>'+
+ '<div class="bkh"><span>Теорія</span><b>'+esc(l.t)+'</b><button class="btn bkx" id="bkX" aria-label="Закрити теорію" title="Закрити (Esc)">✕</button></div>'+
+ '<div class="card" id="bk-th">'+l.th+'</div>'+
+ '<div class="card" id="bk-cm"><h2>Команди та теги</h2>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+esc(c[1])+'</span></div>').join('')+'</div>'+
+ '<div class="card" id="bk-ex"><div class="exh"><h2>Приклад коду</h2><button class="btn cpx" id="cpex">Копіювати</button></div><pre><code>'+esc(l.ex)+'</code></pre></div>'+
+ '<button class="btn pr tonext" id="toTask">Закрити теорію</button></div>'+
  '<div class="lp" id="p-tk" role="tabpanel" aria-labelledby="t-tk">'+
- '<div class="card task"><p><b>'+esc(l.task)+'</b></p><h3 class="sub">Вимоги</h3><ul class="chk">'+
+ '<div class="card task"><h2 class="t">'+esc(l.t)+'</h2><p><b>'+esc(l.task)+'</b></p><h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' title="Перевіряється автоматично"':' title="Зараховується під час здачі роботи"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+esc(x)+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">після здачі</small>')+'</span></label></li>').join('')+'</ul>'+
- (cur===0?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+'</div>'+(cur===11?'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
+ (cur===0?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
+ '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a></p></div>'+(cur===11?'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
  '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr" id="next">'+(cur===11?'Практичне завдання →':'Далі →')+'</button></div></div>';
- setTab(tabs[cur]||'th',true);
- $('#toTask').onclick=()=>setTab('tk');
+ setTab('tk',true);
+ $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
+ document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
  chkAll=false;setTimeout(()=>evalChecks(false),0);
@@ -1108,20 +1110,27 @@ function renderLesson(){
 function go(i){if(i<0||i>12)return;cur=i;store.set('cur',i);lang='h';renderNav();renderLesson();loadEditor();preview();closeMenu();window.scrollTo(0,0);syncHash()}
 $('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b||b.dataset.i===undefined)return;hideSide();go(+b.dataset.i)};
 
-/* ---------- вкладки «Теорія | Завдання» ---------- */
-const tabs=store.get('ltab',{}),tpos={};let ltab='th';
+/* ---------- «Завдання» + теорія-книжечка ---------- */
+/* урок одразу відкривається завданням; «Теорія» — панель збоку поверх редактора */
+const BOOKI='<svg class="bki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>';
+let ltab='tk';
 function setTab(t,fresh){
- const lw=$('#lw');
- if(!fresh)tpos[ltab]=lw.scrollTop;
- ltab=t;tabs[cur]=t;store.set('ltab',tabs);
- document.querySelectorAll('#ltabs .tab').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.innerHTML=(b.dataset.t==='th'?'Теорія':'Завдання')+(b.dataset.t==='tk'&&done.includes(cur)?'<i aria-label="виконано"></i>':'')});
- document.querySelectorAll('#lesson .lp').forEach(p=>p.hidden=p.id!=='p-'+t);
- if(fresh){tpos.th=tpos.tk=0}
- if(matchMedia('(max-width:1100px)').matches){if(!fresh){const y=lw.getBoundingClientRect().top+scrollY-56;if(scrollY>y)scrollTo(0,y)}}
- else lw.scrollTop=tpos[t]||0;
+ ltab=t;const open=t==='th'&&cur!==P;
+ const hd=document.querySelector('header');document.documentElement.style.setProperty('--bk-top',(hd?Math.max(0,hd.getBoundingClientRect().bottom):64)+'px');
+ document.body.classList.toggle('bookon',open);
+ const th=$('#p-th'),tk=$('#p-tk');if(tk)tk.hidden=false;if(th)th.hidden=!open;
+ const bt=$('#t-th'),tt=$('#t-tk');
+ if(tt){tt.setAttribute('aria-selected','true');tt.tabIndex=0;tt.innerHTML='Завдання'+(done.includes(cur)?'<i aria-label="виконано"></i>':'')}
+ if(bt){bt.setAttribute('aria-selected','false');bt.setAttribute('aria-pressed',open);bt.classList.toggle('on',open);bt.innerHTML=BOOKI+'Теорія'}
+ if(open&&th)th.scrollTop=0;
 }
-$('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(b&&b.dataset.t!==ltab)setTab(b.dataset.t)};
-$('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th');$('#t-'+ltab).focus()}};
+function openBook(sec){
+ setTab('th');const el=$('#bk-'+sec),th=$('#p-th');if(!el||!th)return;
+ th.scrollTop=el.getBoundingClientRect().top-th.getBoundingClientRect().top+th.scrollTop-56;
+}
+$('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.t==='th')setTab(ltab==='th'?'tk':'th');else setTab('tk')};
+$('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th')}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ltab==='th'&&!document.querySelector('dialog[open]')&&(typeof modal==='undefined'||modal.hidden)){setTab('tk')}});
 
 /* ---------- головна сторінка ---------- */
 /* головна: як у курсі Python 7 — заголовок, три модулі з уроками і практика */
