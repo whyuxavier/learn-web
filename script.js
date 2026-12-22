@@ -1078,6 +1078,8 @@ function renderPractice(){
  const cf=$('#pConfirm');if(cf)cf.onclick=()=>{prac[0]={t:pPick,r:0,seen:[]};store.set('prac',prac);pEditing=false;pPick=-1;renderPractice();toast('Тему підтверджено: '+TOPICS[pst(0).t].t)};
  document.querySelectorAll('#lesson [data-p]').forEach(bt=>bt.onclick=()=>{pPick=+bt.dataset.p;renderPractice()});
 }
+/* сторінки зі слайдами: prezentatsii/<назва>.html */
+const SLIDES=['persha-vebstorinka','spysky-posylannia-zobrazhennia-html','tablytsi-formy-html','css-selektory','blokova-model-css','flexbox-css','css-animatsii-adaptyvnist','zminni-typy-danykh-javascript','podii-dom-javascript','umovy-javascript','masyvy-tsykly-javascript','hra-shvydkyi-klik-javascript'];
 function renderLesson(){
  document.body.classList.toggle('prk',cur===P);
  if(!shared)ta.readOnly=cur===P;
@@ -1094,7 +1096,7 @@ function renderLesson(){
  '<div class="card task"><h2 class="t">'+esc(l.t)+'</h2><p><b>'+esc(l.task)+'</b></p><h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' title="Перевіряється автоматично"':' title="Зараховується під час здачі роботи"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+esc(x)+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">після здачі</small>')+'</span></label></li>').join('')+'</ul>'+
  (cur===0?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
- '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a></p></div>'+(cur===11?'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
+ '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a> · <a href="prezentatsii/'+SLIDES[cur]+'.html" target="_blank" rel="noopener">Презентація</a></p></div>'+(cur===11?'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
  '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr" id="next">'+(cur===11?'Практичне завдання →':'Далі →')+'</button></div></div>';

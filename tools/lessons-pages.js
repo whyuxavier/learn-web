@@ -118,6 +118,9 @@ ${o.body}
 const crumbs=(...a)=>({'@type':'BreadcrumbList',itemListElement:a.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
 const table=(a,raw)=>'<div class="tw"><table><tbody>'+a.map(c=>'<tr><td><code>'+esc(c[0])+'</code></td><td>'+(raw?c[1]:esc(c[1]))+'</td></tr>').join('\n')+'</tbody></table></div>';
 
+/* слайди до уроків (якщо є тека prezentatsii) */
+const SD=path.join(ROOT,'prezentatsii'),SLP=fs.existsSync(SD)?fs.readdirSync(SD).filter(f=>f.endsWith('.html')&&f!=='index.html'):[];
+const slides=s=>SLP.includes(s+'.html');
 const OUT=path.join(ROOT,'uroky');fs.mkdirSync(OUT,{recursive:true});
 for(const f of fs.readdirSync(OUT))if(f.endsWith('.html'))fs.unlinkSync(path.join(OUT,f));
 const ids=Object.keys(MAP).map(Number).filter(i=>O.LESSONS[i]);
@@ -135,7 +138,7 @@ ${l.cm&&l.cm.length?'<h2>'+(WEB?'Теги й команди':'Команди')+'
 ${exs.length?'<h2>'+(exs.length>1?'Приклади коду':'Приклад коду')+'</h2>\n'+exs.map(e=>(e.t?'<h3>'+esc(e.t)+'</h3>':'')+(e.d?'<p>'+e.d+'</p>':'')+code(e.c)).join('\n'):''}
 ${l.how&&l.how.length?'<h2>Розбір прикладів</h2>\n'+table(l.how,true):''}
 ${l.err&&l.err.length?'<h2>Часті помилки</h2>\n<ul>'+l.err.map(x=>'<li>'+x+'</li>').join('\n')+'</ul>':''}
-<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok-${num(i)}">Відкрити завдання</a></section>
+${slides(MAP[i][0])?'<p><a href="../prezentatsii/'+MAP[i][0]+'.html">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok-${num(i)}">Відкрити завдання</a></section>
 <nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}.html" rel="prev">← ${esc(MAP[p][1])}</a>`}${n===undefined?'':`<a href="${MAP[n][0]}.html" rel="next">${esc(MAP[n][1])} →</a>`}</nav>`;
  fs.writeFileSync(path.join(OUT,MAP[i][0]+'.html'),page({title,desc,url:url(i),body,ld:{'@context':'https://schema.org','@graph':[
   {'@type':'LearningResource',name:h,description:desc,url:url(i),inLanguage:'uk',isAccessibleForFree:true,learningResourceType:'Урок',author:me,isPartOf:{'@type':'Course',name:C.name,url:BASE,description:C.desc,provider:me}},
@@ -148,5 +151,5 @@ fs.writeFileSync(path.join(OUT,'index.html'),page({list:1,title:C.list+' — т�
  ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:C.list,itemListElement:ids.map((i,k)=>({'@type':'ListItem',position:k+1,name:MAP[i][1],url:url(i)}))},crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'])]}}));
 const day=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
- [BASE,BASE+'uroky/',...ids.map(url)].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+ [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...ids.map(i=>MAP[i][0]).filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 console.log(C.repo+': '+ids.length+' уроків; без сторінки: '+(O.LESSONS.map((l,i)=>i).filter(i=>!MAP[i]).join(', ')||'немає'));
