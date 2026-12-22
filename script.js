@@ -903,9 +903,10 @@ const QUESTS=[
  {u:'https://whyuxavier.github.io/it-maysternia/apps/ghost-in-html/',t:'Ghost in HTML',d:'Квест: виправ код сайту й визволи привида',i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V11a7 7 0 0 1 14 0v9.5l-2.3-1.6-2.4 1.6-2.3-1.6-2.3 1.6-2.4-1.6z" fill="#a9b8ec"/><circle cx="9.5" cy="11" r="1.4" fill="#2b3150"/><circle cx="14.5" cy="11" r="1.4" fill="#2b3150"/><path d="M10.5 14.5h3" stroke="#2b3150" stroke-width="1.4" stroke-linecap="round"/><path d="M1.5 6.5 3.5 5 1.5 3.5M22.5 3.5 20.5 5l2 1.5" stroke="#f0c75e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'},
  {u:'https://whyuxavier.github.io/it-maysternia/apps/bug-storm/',t:'Баг-шторм',d:'Гра й тест: виправ помилки в HTML і CSS',i:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5a3 3 0 0 1 6 0z" fill="#f0c75e"/><rect x="6.5" y="7.5" width="11" height="13" rx="5.5" fill="#6f8ad6"/><path d="M12 8.5v11" stroke="#fff" stroke-width="1.4"/><path d="M6.5 11H3.5M6.5 15H3M7.5 19l-2.5 2M17.5 11h3M17.5 15h3.5M16.5 19l2.5 2M10 4.5 8.5 2.5M14 4.5l1.5-2" stroke="#6f8ad6" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="12" r="1" fill="#fff"/><circle cx="14.5" cy="16" r="1" fill="#fff"/></svg>'}];
 const qcard=q=>'<a class="card qc" href="'+q.u+'" target="_blank" rel="noopener noreferrer"><span class="qi">'+q.i+'</span><span><b>'+esc(q.t)+'</b></span><span class="go">'+QGO+'</span></a>';
-const PROMO='<a class="card promo" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><span class="pi"><svg viewBox="361 102 24 24" aria-hidden="true"><path d="M373 103c-4 0-5 1.4-5 3.2v2.6h5.3v1.3h-7.5c-2.2 0-3.6 1.8-3.6 4.4s1.4 4.4 3.6 4.4h2.2v-3.1c0-2.2 1.3-3.5 3.5-3.5h4.8c1.8 0 3.1-1.3 3.1-3.1v-3c0-1.8-1.8-3.2-6.4-3.2z" fill="#6f8ad6"/><path d="M373 125c4 0 5-1.4 5-3.2v-2.6h-5.3v-1.3h7.5c2.2 0 3.6-1.8 3.6-4.4s-1.4-4.4-3.6-4.4H378v3.1c0 2.2-1.3 3.5-3.5 3.5h-4.8c-1.8 0-3.1 1.3-3.1 3.1v3c0 1.8 1.8 3.2 6.4 3.2z" fill="#f0c75e"/></svg></span><span class="pt"><b>Python з нуля</b></span><span class="btn">Відкрити курс →</span></a>';
+const PROMO='<a class="card promo" href="https://whyuxavier.github.io/learn-python-7/" target="_blank" rel="noopener noreferrer"><span class="pi"><svg viewBox="361 102 24 24" aria-hidden="true"><path d="M373 103c-4 0-5 1.4-5 3.2v2.6h5.3v1.3h-7.5c-2.2 0-3.6 1.8-3.6 4.4s1.4 4.4 3.6 4.4h2.2v-3.1c0-2.2 1.3-3.5 3.5-3.5h4.8c1.8 0 3.1-1.3 3.1-3.1v-3c0-1.8-1.8-3.2-6.4-3.2z" fill="#6f8ad6"/><path d="M373 125c4 0 5-1.4 5-3.2v-2.6h-5.3v-1.3h7.5c2.2 0 3.6-1.8 3.6-4.4s-1.4-4.4-3.6-4.4H378v3.1c0 2.2-1.3 3.5-3.5 3.5h-4.8c-1.8 0-3.1 1.3-3.1 3.1v3c0 1.8 1.8 3.2 6.4 3.2z" fill="#f0c75e"/></svg></span><span class="pt"><b>Python з нуля</b></span><span class="btn">Відкрити курс</span></a>';
 
 /* ---------- бонус ---------- */
+const NB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',NF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',NH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.3l1.1-6.2L3 9.7l6.2-.9z"/></svg>';
 const TOOLS=[
  ['https://code.visualstudio.com/','Visual Studio Code','Безкоштовний редактор коду'],
@@ -1188,7 +1189,7 @@ function renderPractice(){
   h+='<p class="pln">Тему підтверджено. Сайт створюємо в HTML Майстерні.</p></div>'+
    '<div class="card task"><span class="pk">Твоя тема</span><div class="ptopic">'+esc(t.t)+'</div>'+topicCard(t)+
    '<h2>Що має бути на сайті</h2><ul class="chk">'+PREQ[0].map(r=>'<li><span>'+esc(r[0])+'</span></li>').join('')+'</ul>'+
-   '<div class="prow2"><button class="btn" id="pChange">Змінити тему</button><a class="btn pr" href="'+workshopUrl(t)+'" target="_blank" rel="noopener">Відкрити в HTML Майстерні →</a></div></div>';
+   '<div class="prow2"><button class="btn" id="pChange">Змінити тему</button><a class="btn pr" href="'+workshopUrl(t)+'" target="_blank" rel="noopener">Відкрити в HTML Майстерні</a></div></div>';
  }else{
   const sel=pPick>=0?TOPICS[pPick]:null;
   h+='<p class="pln">Обери тему свого сайту і підтверди її.</p></div>'+
@@ -1196,7 +1197,7 @@ function renderPractice(){
   if(sel)h+='<div class="card task"><span class="pk">Обрано</span><div class="ptopic">'+esc(sel.t)+'</div>'+topicCard(sel)+
    '<div class="prow2"><button class="btn pr" id="pConfirm">Підтвердити тему</button>'+(conf>=0?'<button class="btn" id="pKeep">Залишити «'+esc(TOPICS[conf].t)+'»</button>':'')+'</div></div>';
  }
- h+='<div class="nav"><button class="btn" id="prev">← Урок '+N+'</button><span class="sp"></span><button class="btn pr" id="next">На головну →</button></div></div>';
+ h+='<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок">'+NB+'</button><span class="sp"></span><button class="btn pr ib" id="next" aria-label="На головну" title="На головну">'+NH+'</button></div></div>';
  $('#lesson').innerHTML=h;
  document.querySelectorAll('#lesson .lp').forEach(p=>p.hidden=false);
  $('#prev').onclick=()=>go(N-1);$('#next').onclick=()=>showHome();
@@ -1232,7 +1233,7 @@ function renderIntro(){
  '<div class="card"><h2>Що змінює веб зараз</h2><div class="trs">'+l.cm.map(c=>'<div class="tr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div></div>'+
  '<div class="card" id="inF"></div>'+
  '<div class="card"><h2>Веб через 5 років</h2><label class="fl" for="inT">Через 5 років сайти…, бо…</label><textarea class="fi" id="inT" rows="4" maxlength="600" placeholder="Мій прогноз">'+esc(inText())+'</textarea><p class="pln" id="inTs"></p></div>'+
- '<div class="nav"><button class="btn" id="prev" disabled>← Назад</button><span class="sp"></span><button class="btn pr" id="next">Далі →</button></div></div>';
+ '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок" disabled>'+NB+'</button><span class="sp"></span><button class="btn pr ib" id="next" aria-label="Наступний урок" title="Наступний урок">'+NF+'</button></div></div>';
  introSite();introFact(n);
  $('#inT').oninput=e=>{store.set('in:t',e.target.value);introDone()};
  $('#next').onclick=()=>go(1);introDone(true);
@@ -1281,9 +1282,9 @@ function renderLesson(){
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' title="Перевіряється автоматично"':' title="Зараховується під час здачі роботи"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+esc(x)+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">після здачі</small>')+'</span></label></li>').join('')+'</ul>'+
  (cur===1?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
  '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a> · <a href="prezentatsii/'+SLIDES[cur]+'.html" target="_blank" rel="noopener">Презентація</a></p></div>'+(cur===N-1?forecastCard()+'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
- '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
+ '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок"'+(cur?'':' disabled')+'>'+NB+'</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
- '<button class="btn pr" id="next">'+(cur===N-1?'Практичне завдання →':'Далі →')+'</button></div></div>';
+ '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'" title="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'">'+NF+'</button></div></div>';
  setTab('tk',true);
  $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
  document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});

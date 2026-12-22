@@ -17,7 +17,7 @@ function load(){
 }
 const O=load(),G=WEB?0:O.COURSE.g;
 const C=WEB?{repo:'learn-web',name:'Веб-програмування',tail:'HTML, CSS, JavaScript',course:'курсу веб-програмування для школярів',
-  ac:['#c93f18','#ff8a6e'],list:'Уроки веб-програмування: HTML, CSS і JavaScript',
+  ac:['#b04f38','#e0907c'],list:'Уроки веб-програмування: HTML, CSS і JavaScript',
   desc:'Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.'}
  :{repo:'learn-python-'+G,name:'Python з нуля · '+G+' клас',tail:'Python, '+G+' клас',course:'курсу «Python з нуля», '+G+' клас',
   ac:['#4f6cc4','#8fa6ee'],list:'Уроки Python для '+G+' класу',
@@ -87,7 +87,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .ide{margin:14px 0;padding:11px 15px;border-radius:12px;border:1px dashed var(--mu);background:var(--sf2)}
 .go{margin:38px 0 0;padding:20px;border:1px solid var(--bd);border-radius:16px;background:var(--sf)}.go h2{margin:0 0 6px}.go p{margin:0 0 16px}
 .btn{display:inline-block;padding:11px 20px;border-radius:12px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none}.btn:hover{filter:brightness(1.07)}
-.pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
+.pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}`;
 const ICON=(/<link rel="icon"[^>]*>/.exec(read('index.html'))||[''])[0];
@@ -141,7 +141,7 @@ ${exs.length?'<h2>'+(exs.length>1?'Приклади коду':'Приклад к
 ${l.how&&l.how.length?'<h2>Розбір прикладів</h2>\n'+table(l.how,true):''}
 ${l.err&&l.err.length?'<h2>Часті помилки</h2>\n<ul>'+l.err.map(x=>'<li>'+x+'</li>').join('\n')+'</ul>':''}
 ${slides(MAP[i][0])?'<p><a href="../prezentatsii/'+MAP[i][0]+'.html">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok-${num(i)}">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}.html" rel="prev">← ${esc(MAP[p][1])}</a>`}${n===undefined?'':`<a href="${MAP[n][0]}.html" rel="next">${esc(MAP[n][1])} →</a>`}</nav>`;
+<nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}.html" rel="prev" aria-label="Попередній урок: ${esc(MAP[p][1])}" title="${esc(MAP[p][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`}${n===undefined?'':`<a href="${MAP[n][0]}.html" rel="next" aria-label="Наступний урок: ${esc(MAP[n][1])}" title="${esc(MAP[n][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}</nav>`;
  fs.writeFileSync(path.join(OUT,MAP[i][0]+'.html'),page({title,desc,url:url(i),body,ld:{'@context':'https://schema.org','@graph':[
   {'@type':'LearningResource',name:h,description:desc,url:url(i),inLanguage:'uk',isAccessibleForFree:true,learningResourceType:'Урок',author:me,isPartOf:{'@type':'Course',name:C.name,url:BASE,description:C.desc,provider:me}},
   crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'],[h,url(i)])]}}));

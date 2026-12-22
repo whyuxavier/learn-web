@@ -1,6 +1,6 @@
 /* Веб-програмування — стилі курсу */
-:root{--bg:#f4f3f8;--bg2:#e9eef7;--sf:rgba(255,255,255,.72);--sf2:#fbfaff;--tx:#23232e;--mu:#6b6b7d;--bd:rgba(60,60,90,.13);--ac:#c93f18;--on:#fff;--ac2:#e8795a;--mint:#8fd1bd;--ed:#fcfcff;--sh:0 4px 18px rgba(60,60,100,.08);--ok:#4fae93;--sb:rgba(120,110,110,.35)}
-[data-theme=dark]{--bg:#1c1d22;--bg2:#202228;--sf:rgba(40,42,50,.75);--sf2:#2a2c34;--tx:#e6e6ee;--mu:#9a9bab;--bd:rgba(255,255,255,.1);--ac:#ff6b4a;--on:#1c1d22;--ac2:#ffb199;--mint:#6fcbb8;--ed:#1f2025;--sh:0 4px 18px rgba(0,0,0,.3);--ok:#6fcbb8;--sb:rgba(200,200,230,.25)}
+:root{--bg:#f4f3f8;--bg2:#e9eef7;--sf:rgba(255,255,255,.72);--sf2:#fbfaff;--tx:#23232e;--mu:#6b6b7d;--bd:rgba(60,60,90,.13);--ac:#b04f38;--on:#fff;--ac2:#d08a76;--mint:#8fd1bd;--ed:#fcfcff;--sh:0 4px 18px rgba(60,60,100,.08);--ok:#4fae93;--sb:rgba(120,110,110,.35)}
+[data-theme=dark]{--bg:#1c1d22;--bg2:#202228;--sf:rgba(40,42,50,.75);--sf2:#2a2c34;--tx:#e6e6ee;--mu:#9a9bab;--bd:rgba(255,255,255,.1);--ac:#e0907c;--on:#1c1d22;--ac2:#efc0b2;--mint:#6fcbb8;--ed:#1f2025;--sh:0 4px 18px rgba(0,0,0,.3);--ok:#6fcbb8;--sb:rgba(200,200,230,.25)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Fixel Display","Fixel Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;color:var(--tx);background:linear-gradient(135deg,var(--bg),var(--bg2));transition:background .3s,color .3s;overflow-x:hidden}
@@ -564,3 +564,4 @@ body.intro #lw{width:100%;max-width:860px}
 textarea.fi{height:auto;resize:vertical;font:inherit;line-height:1.5;padding:12px}
 .fc p{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.frm{transition:none}}
+.nav .ib{width:52px;min-width:52px;min-height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}.nav .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
