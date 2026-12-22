@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Презентація: Змінні й типи даних у JavaScript</title>
-<meta name="description" content="Презентація до уроку 8 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<meta name="description" content="Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Презентація: Змінні й типи даних у JavaScript">
-<meta property="og:description" content="Презентація до уроку 8 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<meta property="og:description" content="Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b7fd0'/%3E%3Cstop offset='1' stop-color='%237ea6d8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='10' y='13' width='44' height='6' rx='3' fill='%23fff' opacity='.35'/%3E%3Cpath d='M25 27l-9 8 9 8M39 27l9 8-9 8M35 24l-6 22' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b4a'/%3E%3Cstop offset='1' stop-color='%23ff8a6e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Crect x='10' y='13' width='44' height='6' rx='3' fill='%23fff' opacity='.35'/%3E%3Cpath d='M25 27l-9 8 9 8M39 27l9 8-9 8M35 24l-6 22' fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
-<style>:root{--bg:#f4f5fa;--sf:#fff;--sf2:#fbfcff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#7a6cc6;--on:#fff;--ac2:#a87c16;--ok:#2f8a71;--er:#c0455a;--ed:#f7f8fc;--cn:#f7f8fc;--mint:#8fd1bd;--gold:#f0c75e;--c-b:#16897f;--c-s:#2a8450;--c-k:#7a4fd0}
-@media(prefers-color-scheme:dark){:root{--bg:#1b1d23;--sf:#24272f;--sf2:#2a2d36;--tx:#e6e7ef;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#a99df0;--on:#1b1d23;--ac2:#f0c96a;--ok:#6fcbb8;--er:#ff8a9a;--ed:#181a1f;--cn:#181a1f;--c-b:#5ed4c8;--c-s:#8fd9a8;--c-k:#c4a7ff}}:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "Fixel Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+<style>:root{--bg:#f4f5fa;--sf:#fff;--sf2:#fbfcff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#c93f18;--on:#fff;--ac2:#a87c16;--ok:#2f8a71;--er:#c0455a;--ed:#f7f8fc;--cn:#f7f8fc;--mint:#8fd1bd;--gold:#f0c75e;--c-b:#16897f;--c-s:#2a8450;--c-k:#7a4fd0}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1d23;--sf:#24272f;--sf2:#2a2d36;--tx:#e6e7ef;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#ff8a6e;--on:#1b1d23;--ac2:#f0c96a;--ok:#6fcbb8;--er:#ff8a9a;--ed:#181a1f;--cn:#181a1f;--c-b:#5ed4c8;--c-s:#8fd9a8;--c-k:#c4a7ff}}:root{color-scheme:light dark}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 "Fixel Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:1120px;margin:0 auto;padding:0 18px 40px}a{color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .top{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:14px 0}.top a{text-decoration:none}.top .b{font-weight:700;color:var(--tx);flex:1}
 .w h1{font-size:clamp(23px,3.4vw,32px);line-height:1.2;letter-spacing:-.015em;margin:8px 0 16px}
@@ -60,17 +60,17 @@
 .sl .foot{position:absolute;left:128px;right:128px;bottom:64px;font-size:24px;color:#8c8c9c;margin:0}
 .sl section.accent .foot{color:#fff3ef}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Змінні й типи даних у JavaScript", "description": "Презентація до уроку 8 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Змінні й типи даних у JavaScript", "description": "Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі презентації</a><a href="../uroky/zminni-typy-danykh-javascript.html">Теорія уроку</a></header>
 <main>
-<h1>Урок 8. Змінні й типи даних у JavaScript</h1>
+<h1>Урок 11. Змінні й типи даних у JavaScript</h1>
 <div id="pl"><div id="st" tabindex="0" role="group" aria-label="Слайди презентації">
 <div class="sl on"><section>
 <div class="split2">
 <div class="txt">
-<p class="tag">Урок 8 · Вебпрограмування</p>
+<p class="tag">Урок 11 · Вебпрограмування</p>
 <h2 class="h1" style="margin-top:40px;font-size:88px">Змінні й діалог із&nbsp;користувачем</h2>
 <p class="lead">Сторінка запитує ім'я і відповідає привітанням.</p>
 </div>
@@ -86,7 +86,7 @@
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section>
@@ -102,7 +102,7 @@
 <h3>DOM</h3><p>Дерево елементів сторінки, яким керує JavaScript.</p>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section>
@@ -126,7 +126,7 @@
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section>
@@ -147,7 +147,7 @@
 </div>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section>
@@ -158,11 +158,11 @@
 <div class="row"><h3 style="width: 200px; white-space: nowrap;">out</h3><p>Елемент, куди вивели текст.</p></div>
 </div>
 <div class="hero">
-<img loading="lazy" src="img/urok-8-greetdemo.png" alt="Скріншот браузера: великий заголовок Привіт, Олена!" style="width:100%;height:auto;display:block;border-radius:16px">
+<img loading="lazy" src="img/urok-11-greetdemo-3f49d240f0a8e3d7fd120a36d6d0088b.png" alt="Скріншот браузера: великий заголовок Привіт, Олена!" style="width:100%;height:auto;display:block;border-radius:16px">
 <p style="font-size:24px;color:#8c8c9c;margin-top:16px">Скріншот: результат після введення імені</p>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section>
@@ -184,7 +184,7 @@ out.textContent = "Привіт, " + name + "!";
 </div>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8 · підказка до практики</p>
+<p class="foot">Вебпрограмування · урок 11 · підказка до практики</p>
 
 </section></div>
 <div class="sl"><section>
@@ -206,7 +206,7 @@ out.textContent = "Привіт, " + name + "!";
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 <div class="sl"><section class="accent">
@@ -230,13 +230,13 @@ out.textContent = "Привіт, " + name + "!";
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 8</p>
+<p class="foot">Вебпрограмування · урок 11</p>
 
 </section></div>
 </div>
 <div class="bar"><button class="btn" id="a" aria-label="Попередній слайд" title="Попередній слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="n" aria-live="polite">1 / 8</span><button class="btn" id="z" aria-label="Наступний слайд" title="Наступний слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button class="btn" id="f" aria-label="На весь екран" title="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-<div class="ln"><a class="btn pr" href="../#urok-8">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/urok-8-javascript-zminni-ta-vzaiemodiia-z-korystuvachem-1309197.html" target="_blank" rel="noopener noreferrer">Файл презентації на Всеосвіті</a></div>
-<nav class="pn" aria-label="Сусідні презентації"><a href="css-animatsii-adaptyvnist.html" rel="prev">← CSS-анімації, переходи та адаптивність</a><a href="podii-dom-javascript.html" rel="next">Події та DOM у JavaScript →</a></nav>
+<div class="ln"><a class="btn pr" href="../#urok-11">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/urok-8-javascript-zminni-ta-vzaiemodiia-z-korystuvachem-1309197.html" target="_blank" rel="noopener noreferrer">Файл презентації на Всеосвіті</a></div>
+<nav class="pn" aria-label="Сусідні презентації"><a href="suchasnyi-css-grid.html" rel="prev">← Змінні CSS, темна тема і Grid</a><a href="podii-dom-javascript.html" rel="next">Події та DOM у JavaScript →</a></nav>
 </main>
 </div>
 <script>(()=>{const $=i=>document.getElementById(i),pl=$('pl'),st=$('st'),S=[...st.children],N=S.length;let c=0,t;

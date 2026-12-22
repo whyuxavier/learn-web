@@ -17,7 +17,7 @@ function load(){
 }
 const O=load(),G=WEB?0:O.COURSE.g;
 const C=WEB?{repo:'learn-web',name:'Веб-програмування',tail:'HTML, CSS, JavaScript',course:'курсу веб-програмування для школярів',
-  ac:['#7a6cc6','#a99df0'],list:'Уроки веб-програмування: HTML, CSS і JavaScript',
+  ac:['#c93f18','#ff8a6e'],list:'Уроки веб-програмування: HTML, CSS і JavaScript',
   desc:'Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.'}
  :{repo:'learn-python-'+G,name:'Python з нуля · '+G+' клас',tail:'Python, '+G+' клас',course:'курсу «Python з нуля», '+G+' клас',
   ac:['#4f6cc4','#8fa6ee'],list:'Уроки Python для '+G+' класу',
@@ -58,12 +58,14 @@ const MAP={
  15:['pygame-zero-hra','Гра на Pygame Zero: проєкт з модулями'],16:['try-except-python','try і except у Python: обробка помилок'],
  17:['faily-python','Робота з файлами в Python'],18:['shyfr-tsezaria-python','Шифр Цезаря на Python'],
  19:['grid-tkinter','grid у tkinter: розмітка вікна й перевірка введення']},
-0:{0:['persha-vebstorinka','Перша вебсторінка на HTML: структура документа'],1:['spysky-posylannia-zobrazhennia-html','Списки, посилання та зображення в HTML'],
- 2:['tablytsi-formy-html','Таблиці та форми в HTML'],3:['css-selektory','CSS-селектори та підключення стилів'],
- 4:['blokova-model-css','Блокова модель CSS і позиціювання'],5:['flexbox-css','Flexbox у CSS: сучасне компонування'],
- 6:['css-animatsii-adaptyvnist','CSS-анімації, переходи та адаптивність'],7:['zminni-typy-danykh-javascript','Змінні й типи даних у JavaScript'],
- 8:['podii-dom-javascript','Події та DOM у JavaScript'],9:['umovy-javascript','Умови та розгалуження в JavaScript'],
- 10:['masyvy-tsykly-javascript','Масиви та цикли в JavaScript'],11:['hra-shvydkyi-klik-javascript','Гра «Швидкий клік» на JavaScript']}
+0:{0:['suchasni-trendy-vebu','Сучасні тренди вебу: що змінює сайти'],1:['persha-vebstorinka','Перша вебсторінка на HTML: структура документа'],
+ 2:['semantychni-tehy-html','Семантичні теги HTML: header, nav, main, footer'],3:['spysky-posylannia-zobrazhennia-html','Списки, посилання та зображення в HTML'],
+ 4:['tablytsi-formy-html','Таблиці та форми в HTML'],5:['css-selektory','CSS-селектори та підключення стилів'],
+ 6:['blokova-model-css','Блокова модель CSS і позиціювання'],7:['flexbox-css','Flexbox у CSS: сучасне компонування'],
+ 8:['css-animatsii-adaptyvnist','CSS-анімації, переходи та адаптивність'],9:['suchasnyi-css-grid','Змінні CSS, темна тема і Grid'],
+ 10:['zminni-typy-danykh-javascript','Змінні й типи даних у JavaScript'],11:['podii-dom-javascript','Події та DOM у JavaScript'],
+ 12:['umovy-javascript','Умови та розгалуження в JavaScript'],13:['masyvy-tsykly-javascript','Масиви та цикли в JavaScript'],
+ 14:['poshuk-pomylok-javascript','Пошук помилок у JavaScript і localStorage'],15:['hra-shvydkyi-klik-javascript','Гра «Швидкий клік» на JavaScript']}
 }[G];
 
 /* ---------- розмітка ---------- */
@@ -116,7 +118,7 @@ ${o.body}
 </html>
 `;
 const crumbs=(...a)=>({'@type':'BreadcrumbList',itemListElement:a.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
-const table=(a,raw)=>'<div class="tw"><table><tbody>'+a.map(c=>'<tr><td><code>'+esc(c[0])+'</code></td><td>'+(raw?c[1]:esc(c[1]))+'</td></tr>').join('\n')+'</tbody></table></div>';
+const table=(a,raw,plain)=>'<div class="tw"><table><tbody>'+a.map(c=>'<tr><td>'+(plain?'<b>'+esc(c[0])+'</b>':'<code>'+esc(c[0])+'</code>')+'</td><td>'+(raw?c[1]:esc(c[1]))+'</td></tr>').join('\n')+'</tbody></table></div>';
 
 /* слайди до уроків (якщо є тека prezentatsii) */
 const SD=path.join(ROOT,'prezentatsii'),SLP=fs.existsSync(SD)?fs.readdirSync(SD).filter(f=>f.endsWith('.html')&&f!=='index.html'):[];
@@ -129,12 +131,12 @@ ids.forEach((i,k)=>{
  const l=O.LESSONS[i],[,h]=MAP[i],title=h+(WEB?' — урок для школярів':' — '+C.tail);
  const th=l.th.split('<h3>Як працювати з курсом')[0];
  const exs=(l.exs||[{c:l.ex||''}]).filter(e=>e.c);
- const desc=h+': пояснення українською, приклади коду'+(l.err?', часті помилки':'')+' і практичне завдання. Урок '+num(i)+' безкоштовного '+C.course+'.';
+ const desc=h+': пояснення українською'+(exs.length?', приклади коду':'')+(l.err?', часті помилки':'')+' і практичне завдання. Урок '+num(i)+' безкоштовного '+C.course+'.';
  const p=ids[k-1],n=ids[k+1];
  const body=`<h1>${esc(h)}</h1>
 <p class="n">Урок ${num(i)}. ${esc(l.t)}</p>
 ${th}
-${l.cm&&l.cm.length?'<h2>'+(WEB?'Теги й команди':'Команди')+'</h2>\n'+table(l.cm,!WEB):''}
+${l.cm&&l.cm.length?'<h2>'+(WEB?l.ex?'Теги й команди':'Що змінює веб зараз':'Команди')+'</h2>\n'+table(l.cm,!WEB,WEB&&!l.ex):''}
 ${exs.length?'<h2>'+(exs.length>1?'Приклади коду':'Приклад коду')+'</h2>\n'+exs.map(e=>(e.t?'<h3>'+esc(e.t)+'</h3>':'')+(e.d?'<p>'+e.d+'</p>':'')+code(e.c)).join('\n'):''}
 ${l.how&&l.how.length?'<h2>Розбір прикладів</h2>\n'+table(l.how,true):''}
 ${l.err&&l.err.length?'<h2>Часті помилки</h2>\n<ul>'+l.err.map(x=>'<li>'+x+'</li>').join('\n')+'</ul>':''}
