@@ -532,6 +532,8 @@ a.mmn i svg{width:18px;height:18px;stroke:none}
 .bki{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vertical-align:-3px;margin-right:4px}
 .lt .tab[data-t="th"]{border:1px solid var(--bd)}
 .lt .tab.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+/* слайди 16:9 + рядок кнопок (60px) */
+.deck[hidden]{display:none}.dkf{container-type:inline-size}.dkf iframe{display:block;width:100%;height:calc(56.25cqw + 60px);border:0;border-radius:14px 14px 0 0;background:transparent}
 .bookl{font-size:13.5px;color:var(--mu);margin:12px 0 0}
 .bookl a{color:var(--ac);font-weight:600;text-decoration:none;cursor:pointer}
 .bookl a:hover{text-decoration:underline}

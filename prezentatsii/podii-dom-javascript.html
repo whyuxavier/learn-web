@@ -61,6 +61,10 @@
 .sl section.accent .foot{color:#fff3ef}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Події та DOM у JavaScript", "description": "Презентація до уроку 12 курсу веб-програмування: Події та DOM у JavaScript. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/podii-dom-javascript.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
+<style>/* ?embed=1 — слайди всередині «Теорії» уроку */
+.em{overflow:hidden}.em[data-t]{color-scheme:normal}.em[data-t=light]{--sf:#fff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#b04f38}.em[data-t=dark]{--sf:#2a2c34;--tx:#e6e6ee;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#e0907c}
+.em body{background:transparent}.em .w{max-width:none;padding:0}.em .top,.em h1,.em .ln,.em .pn{display:none}.em #pl:not(.full){padding:0;border:0;border-radius:0;background:none}.em #pl:not(.full) .bar{padding:10px 0 0}.em #st{border-radius:14px}</style>
+<script>if(/[?&]embed=1/.test(location.search)){const R=document.documentElement;R.classList.add('em');try{const P=parent.document.documentElement,s=()=>{R.dataset.t=P.dataset.theme==='dark'?'dark':'light'};s();new MutationObserver(s).observe(P,{attributes:true,attributeFilter:['data-theme']})}catch(e){}}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі презентації</a><a href="../uroky/podii-dom-javascript.html">Теорія уроку</a></header>
@@ -261,7 +265,7 @@ btn.addEventListener("click", function () {<br>
 <nav class="pn" aria-label="Сусідні презентації"><a href="zminni-typy-danykh-javascript.html" rel="prev" aria-label="Попередня презентація: Змінні й типи даних у JavaScript" title="Змінні й типи даних у JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7zM6 5v14"/></svg></a><a href="umovy-javascript.html" rel="next" aria-label="Наступна презентація: Умови та розгалуження в JavaScript" title="Умови та розгалуження в JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></a></nav>
 </main>
 </div>
-<script>(()=>{const $=i=>document.getElementById(i),pl=$('pl'),st=$('st'),S=[...st.children],N=S.length;let c=0,t;
+<script>(()=>{const $=i=>document.getElementById(i),pl=$('pl'),st=$('st'),S=[...st.children],N=S.length,EM=document.documentElement.classList.contains('em');let c=0,t;
 const h=()=>{const m=/^#(\d+)$/.exec(location.hash);return m?Math.min(N,Math.max(1,+m[1]))-1:0};
 function go(i,q){c=Math.min(N-1,Math.max(0,i));S.forEach((s,k)=>{s.classList.toggle('on',k===c);s.inert=k!==c});$('n').textContent=(c+1)+' / '+N;$('a').disabled=!c;$('z').disabled=c===N-1;if(!q)history.replaceState(null,'','#'+(c+1))}
 function fit(){const f=pl.classList.contains('full');let x=st.clientWidth;st.style.cssText='';
@@ -271,12 +275,12 @@ function fit(){const f=pl.classList.contains('full');let x=st.clientWidth;st.sty
  st.style.setProperty('--s',x/1920)}
 function ui(){pl.classList.add('ui');clearTimeout(t);t=setTimeout(()=>pl.classList.remove('ui'),2200)}
 function full(on){pl.classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';$('f').setAttribute('aria-label',on?'Вийти з повного екрана':'На весь екран');$('f').title=$('f').getAttribute('aria-label');fit();if(on)ui()}
-$('f').onclick=()=>{if(pl.classList.contains('full')){document.fullscreenElement?document.exitFullscreen():full(false)}else{full(true);if(pl.requestFullscreen)pl.requestFullscreen().catch(()=>{})}};
+$('f').onclick=()=>{if(pl.classList.contains('full')){document.fullscreenElement?document.exitFullscreen():full(false)}else if(EM&&!document.fullscreenEnabled)window.open(location.pathname+'#'+(c+1),'_blank');else{full(true);if(pl.requestFullscreen)pl.requestFullscreen().catch(()=>{})}};
 document.addEventListener('fullscreenchange',()=>{full(!!document.fullscreenElement)});
 $('a').onclick=()=>go(c-1);$('z').onclick=()=>go(c+1);
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,b=e.target.closest&&e.target.closest('button,a');
  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!b)){e.preventDefault();go(c+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(c-1)}
- else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(N-1)}else if(k==='f'||k==='F'||k==='а'||k==='А')$('f').click();else if(k==='Escape'&&pl.classList.contains('full')&&!document.fullscreenElement)full(false)});
+ else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(N-1)}else if(k==='f'||k==='F'||k==='а'||k==='А')$('f').click();else if(k==='Escape'&&pl.classList.contains('full')&&!document.fullscreenElement)full(false);else if(k==='Escape'&&EM&&!document.fullscreenElement)try{parent.focus();parent.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))}catch(x){}});
 let p=null,mv=false;st.addEventListener('pointerdown',e=>{p=[e.clientX,e.clientY];mv=false});
 st.addEventListener('pointerup',e=>{if(!p)return;const r=st.dataset.r,d=r?e.clientY-p[1]:e.clientX-p[0],o=r?e.clientX-p[0]:e.clientY-p[1];p=null;if(e.pointerType!=='mouse'&&Math.abs(d)>40&&Math.abs(d)>Math.abs(o)){mv=true;go(c+(d<0?1:-1))}});
 st.addEventListener('click',e=>{if(mv||e.target.closest('a')||String(getSelection()))return;if(pl.classList.contains('full')){ui();const b=st.getBoundingClientRect(),v=st.dataset.r?(e.clientY-b.top)/b.height:(e.clientX-b.left)/b.width;go(c+(v<.3?-1:1))}});

@@ -1229,12 +1229,12 @@ function renderIntro(){
  const l=LESSONS[0],n=FACTS.findIndex((f,i)=>inA[i]!==0&&inA[i]!==1);
  if(!inS.includes(inY)){inS=inS.concat(inY);store.set('in:s',inS)}
  $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p><p class="bookl"><a href="prezentatsii/'+SLIDES[0]+'.html" target="_blank" rel="noopener">Презентація</a></p></div>'+
- '<div class="card" id="inTN"></div>'+
+ deckCard(0)+'<div class="card" id="inTN"></div>'+
  '<div class="card"><h2>Що змінює веб зараз</h2><div class="trs">'+l.cm.map(c=>'<div class="tr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div></div>'+
  '<div class="card" id="inF"></div>'+
  '<div class="card"><h2>Веб через 5 років</h2><label class="fl" for="inT">Через 5 років сайти…, бо…</label><textarea class="fi" id="inT" rows="4" maxlength="600" placeholder="Мій прогноз">'+esc(inText())+'</textarea><p class="pln" id="inTs"></p></div>'+
  '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок" disabled>'+NB+'</button><span class="sp"></span><button class="btn pr ib" id="next" aria-label="Наступний урок" title="Наступний урок">'+NF+'</button></div></div>';
- introSite();introFact(n);
+ introSite();introFact(n);deckWatch();
  $('#inT').oninput=e=>{store.set('in:t',e.target.value);introDone()};
  $('#next').onclick=()=>go(1);introDone(true);
 }
@@ -1264,6 +1264,12 @@ function introFact(i,ans){
 }
 /* сторінки зі слайдами: prezentatsii/<назва>.html */
 const SLIDES=['suchasni-trendy-vebu','persha-vebstorinka','semantychni-tehy-html','spysky-posylannia-zobrazhennia-html','tablytsi-formy-html','css-selektory','blokova-model-css','flexbox-css','css-animatsii-adaptyvnist','suchasnyi-css-grid','zminni-typy-danykh-javascript','podii-dom-javascript','umovy-javascript','masyvy-tsykly-javascript','poshuk-pomylok-javascript','hra-shvydkyi-klik-javascript'];
+/* слайди всередині уроку; якщо не завантажились (немає інтернету) — картка ховається */
+const deckCard=i=>'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+SLIDES[i]+'.html?embed=1" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
+function deckWatch(){
+ const f=$('#bk-sl iframe');if(!f||location.protocol==='file:')return;
+ f.onload=()=>{let ok=false;try{const d=f.contentDocument;ok=d.URL==='about:blank'||!!d.getElementById('pl')}catch(e){}$('#bk-sl')&&($('#bk-sl').hidden=!ok)};
+}
 function renderLesson(){
  document.body.classList.toggle('prk',cur===P);document.body.classList.toggle('intro',cur===0);document.body.classList.toggle('dm',cur===9);
  if(!shared)ta.readOnly=cur===P;
@@ -1273,6 +1279,7 @@ function renderLesson(){
  $('#lesson').innerHTML=
  '<div class="lp book" id="p-th" role="dialog" aria-label="Теорія уроку" hidden>'+
  '<div class="bkh"><span>Теорія</span><b>'+esc(l.t)+'</b><button class="btn bkx" id="bkX" aria-label="Закрити теорію" title="Закрити (Esc)">✕</button></div>'+
+ deckCard(cur)+
  '<div class="card" id="bk-th">'+l.th+'</div>'+
  '<div class="card" id="bk-cm"><h2>Команди та теги</h2>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+esc(c[1])+'</span></div>').join('')+'</div>'+
  '<div class="card" id="bk-ex"><div class="exh"><h2>Приклад коду</h2><button class="btn cpx" id="cpex">Копіювати</button></div><pre><code>'+esc(l.ex)+'</code></pre></div>'+
@@ -1285,7 +1292,7 @@ function renderLesson(){
  '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок"'+(cur?'':' disabled')+'>'+NB+'</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'" title="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'">'+NF+'</button></div></div>';
- setTab('tk',true);
+ setTab('tk',true);deckWatch();
  $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
  document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
