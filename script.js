@@ -1228,7 +1228,7 @@ function forecastCard(){const t=inText().trim();return t?'<div class="card fc"><
 function renderIntro(){
  const l=LESSONS[0],n=FACTS.findIndex((f,i)=>inA[i]!==0&&inA[i]!==1);
  if(!inS.includes(inY)){inS=inS.concat(inY);store.set('in:s',inS)}
- $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p><p class="bookl"><a href="prezentatsii/'+SLIDES[0]+'.html" target="_blank" rel="noopener">Презентація</a></p></div>'+
+ $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p></div>'+
  deckCard(0)+'<div class="card" id="inTN"></div>'+
  '<div class="card"><h2>Що змінює веб зараз</h2><div class="trs">'+l.cm.map(c=>'<div class="tr"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div>').join('')+'</div></div>'+
  '<div class="card" id="inF"></div>'+
@@ -1288,7 +1288,7 @@ function renderLesson(){
  '<div class="card task"><h2 class="t">'+esc(l.t)+'</h2><p><b>'+esc(l.task)+'</b></p><h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' title="Перевіряється автоматично"':' title="Зараховується під час здачі роботи"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+esc(x)+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">після здачі</small>')+'</span></label></li>').join('')+'</ul>'+
  (cur===1?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
- '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a> · <a href="prezentatsii/'+SLIDES[cur]+'.html" target="_blank" rel="noopener">Презентація</a></p></div>'+(cur===N-1?forecastCard()+'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
+ '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a></p></div>'+(cur===N-1?forecastCard()+'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
  '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок"'+(cur?'':' disabled')+'>'+NB+'</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'" title="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'">'+NF+'</button></div></div>';
