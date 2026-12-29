@@ -47,9 +47,6 @@
  <nav id="nav"></nav>
 </aside>
 <main>
- <section class="col" id="lw" aria-label="Урок"><div class="card lh"><div class="lt" role="tablist" aria-label="Розділ уроку" id="ltabs"><button class="tab" role="tab" id="t-th" data-t="th" aria-controls="p-th">Теорія</button><button class="tab" role="tab" id="t-tk" data-t="tk" aria-controls="p-tk">Завдання</button></div></div><div id="lesson"></div></section>
- <div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="Змінити ширину панелей" tabindex="0"></div>
- <section class="ws" aria-label="Робоча область">
   <div class="pane" id="p-ed">
    <div class="ph">
     
@@ -68,13 +65,17 @@
    </div>
    <div class="ed"><div id="gut" aria-hidden="true"></div><div class="cw"><pre id="hl" aria-hidden="true"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Код"></textarea></div></div>
   </div>
-  <div class="rzh" id="rzh" role="separator" aria-orientation="horizontal" aria-label="Змінити висоту редактора" tabindex="0"></div>
+ <div class="rz" id="rz" role="separator" aria-orientation="vertical" aria-label="Змінити ширину панелей" tabindex="0"></div>
+ <div class="ws">
+ <section class="col" id="lw" aria-label="Урок"><div class="card lh"><div class="lt" role="tablist" aria-label="Розділ уроку" id="ltabs"><button class="tab" role="tab" id="t-th" data-t="th" aria-controls="p-th">Теорія</button><button class="tab" role="tab" id="t-tk" data-t="tk" aria-controls="p-tk">Завдання</button></div><div id="lhn"></div></div><div id="lesson"></div></section>
+  <div class="rzh" id="rzh" role="separator" aria-orientation="horizontal" aria-label="Змінити висоту завдання" tabindex="0"></div>
   <div class="pane" id="p-pv">
-   <div class="ph"><h3>Попередній перегляд</h3><button class="ib" id="pvP" aria-pressed="false" aria-label="Ширина телефона, 360 пікселів" title="Ширина телефона, 360 пікселів"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button><button class="ib" id="pvT" aria-label="Світла або темна тема" title="Світла або темна тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button class="ib" id="pvR" aria-label="Оновити перегляд" title="Оновити перегляд"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6M20 4v4.6h-4.6"/></svg></button></div>
+   <div class="ph"><h3>Попередній перегляд</h3><button class="ib" id="pvP" aria-pressed="false" aria-label="Ширина телефона, 360 пікселів" title="Ширина телефона, 360 пікселів"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></button><button class="ib" id="pvT" aria-label="Світла або темна тема" title="Світла або темна тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button><button class="ib" id="pvF" aria-pressed="false" aria-label="Перегляд на весь екран" title="Перегляд на весь екран"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button class="ib" id="pvR" aria-label="Оновити перегляд" title="Оновити перегляд"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7L20 8.6M20 4v4.6h-4.6"/></svg></button></div>
    <div class="pvw"><iframe id="pv" title="Попередній перегляд" sandbox="allow-scripts allow-modals allow-forms"></iframe></div>
   </div>
- </section>
+ </div>
 </main>
+<nav class="mt" id="mt" aria-label="Завдання, код або перегляд"><button type="button" data-t="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Завдання</button><button type="button" data-t="ed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Код</button><button type="button" data-t="pv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Перегляд</button></nav>
 </div>
 <div id="home">
 <div class="hm">

@@ -576,7 +576,7 @@ textarea.fi{height:auto;resize:vertical;font:inherit;line-height:1.5;padding:12p
 .prf option{background:var(--sf2);color:var(--tx)}
 .prl{display:grid;gap:8px;margin-top:14px}.mc .prl .btn{margin:0;min-height:46px;padding:10px 20px;text-align:left;font-size:15.5px}
 .mc .prl .btn:hover{border-color:var(--ac);color:var(--ac)}
-.chk .mn label,.chk .mn input{cursor:pointer}.chk .mn input:hover{border-color:var(--ac)}
+.chk .mck label,.chk .mck input{cursor:pointer}.chk .mck input:hover{border-color:var(--ac)}
 .seg.wr{flex-wrap:wrap}.seg.wr button{flex:1 1 auto;height:auto;min-height:38px;padding:8px 14px}
 #lvlT:empty{display:none}
 .plist+.sub,.plist+.fl{margin-top:16px}.card>.sub{font-size:13px;letter-spacing:.04em;color:var(--mu);font-weight:600;margin:12px 0 8px}
@@ -593,3 +593,38 @@ textarea.fi{height:auto;resize:vertical;font:inherit;line-height:1.5;padding:12p
 @media(max-width:520px){.wfs{gap:10px}.wf.m{width:112px}}
 @media(min-width:1001px){.cols .sth{min-height:56px}}
 @media(max-width:520px){.prf{flex-wrap:wrap}.prf .fi{width:100%;max-width:none}}
+
+/* ---------- розкладка уроку: код ліворуч, праворуч завдання й перегляд ---------- */
+main{grid-template-columns:var(--cw,minmax(0,1.05fr)) 10px minmax(0,1fr)}
+main>#p-ed{min-height:0}.mt{display:none}
+.lh{margin:0}#lhn .nav{display:flex;gap:8px;margin:0;padding:0}#lhn .sp{display:none}#lhn .btn{min-height:38px}#lhn .ib{width:42px;min-width:42px;min-height:38px}
+@media(min-width:1101px){
+ #t-tk{display:none}.lh{padding:6px 8px;border-radius:14px}
+ body:not(.intro) #lw{flex:0 1 auto;max-height:60%;gap:8px;border-radius:16px}
+ body:not(.intro) .ws.sized #lw{flex:0 0 var(--tr);max-height:none}
+ body:not(.intro) #lesson .lp{gap:8px}
+ #p-pv{flex:1 1 0;min-height:200px}.ws.sized #p-pv{min-height:120px}
+ #p-th.book{width:var(--bk-w,640px)}
+}
+body.intro #p-ed,body.intro #p-pv,body.intro .rzh{display:none!important}
+body.intro .ws{display:flex!important;width:100%;max-width:860px;min-height:0}
+body.intro #lw{flex:1}
+.pvfull #p-pv{position:fixed;inset:0;z-index:58;border-radius:0;border:0;background:var(--bg);height:auto!important;display:flex!important}
+@media(max-width:1100px){
+ body:not(.home):not(.intro) .app{height:100dvh;min-height:0;grid-template-rows:56px minmax(0,1fr) 60px}
+ body:not(.home):not(.intro) main{display:flex;flex-direction:column;padding:12px;min-height:0;overflow:hidden}
+ body:not(.home):not(.intro) .ws{display:contents}
+ .rzh{display:none}.lh{top:0}
+ body:not(.home):not(.intro) #lw{flex:1;overflow:auto;min-height:0}
+ body:not(.home):not(.intro) .pane{flex:1;min-height:0}
+ body:not(.home):not(.intro) .ed{height:auto;flex:1}body:not(.home):not(.intro) #pv{height:auto;flex:1}
+ body[data-mt=tk]:not(.intro) .pane,body[data-mt=ed] #lw,body[data-mt=ed]:not(.intro) #p-pv,body[data-mt=pv] #lw,body[data-mt=pv]:not(.intro) #p-ed{display:none}
+ body.intro #lw{display:flex}
+ #t-tk{display:none}
+ body:not(.home):not(.intro) .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px;grid-column:1;background:var(--sfs);border-top:1px solid var(--bd);z-index:20}
+ .mt button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;background:none;color:var(--mu);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+ .mt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .mt button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+ #pvF{display:none}
+ body:not(.home):not(.intro) #toast{bottom:74px}
+}
