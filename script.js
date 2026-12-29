@@ -998,9 +998,9 @@ function introFact(i,ans){
  if(on){$('#inN').onclick=()=>{introFact(i+1);const b=box.querySelector('button');if(b)b.focus()};$('#inN').focus({preventScroll:true})}
  else box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{inA[i]=+b.dataset.a;store.set('in:a',inA);introFact(i,inA[i]);introDone()});
 }
-/* сторінки зі слайдами: prezentatsii/<назва>.html; назва — поле sl в уроці */
+/* сторінки зі слайдами: prezentatsii/<назва>.html; назва — поле sl в уроці, ss — з якого слайда відкрити */
 /* слайди всередині уроку; якщо не завантажились (немає інтернету) — картка ховається */
-const deckCard=i=>!LESSONS[i].sl?'':'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+LESSONS[i].sl+'.html?embed=1" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
+const deckCard=i=>!LESSONS[i].sl?'':'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+LESSONS[i].sl+'.html?embed=1'+(LESSONS[i].ss?'#'+LESSONS[i].ss:'')+'" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
 function deckWatch(){
  const f=$('#bk-sl iframe');if(!f||location.protocol==='file:')return;
  f.onload=()=>{let ok=false;try{const d=f.contentDocument;ok=d.URL==='about:blank'||!!d.getElementById('pl')}catch(e){}$('#bk-sl')&&($('#bk-sl').hidden=!ok)};
@@ -1068,10 +1068,10 @@ const navRow=(mark)=>'<div class="nav"><button class="btn ib" id="prev" aria-lab
  '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'На головну':'Наступний урок')+'" title="'+(cur===N-1?'На головну':'Наступний урок')+'">'+(cur===N-1?NH:NF)+'</button></div>';
 function wideLesson(html,after){
  const l=les(cur);
- $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p></div>'+html+navRow()+'</div>';
+ $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p></div>'+html+deckCard(cur)+navRow()+'</div>';
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
  $('#mark').onclick=()=>{if(done.includes(cur)){done=done.filter(x=>x!==cur);store.set('done',done);renderNav();const m=$('#mark');m.classList.remove('done');m.setAttribute('aria-pressed','false');m.textContent='Завершити';toast('Позначку знято')}else{setDone(cur);toast('Урок завершено')}};
- bindCards(after);
+ bindCards(after);deckWatch();
 }
 const autoDone=ok=>{if(ok&&!done.includes(cur)){setDone(cur);toast('Урок завершено!')}};
 /* --- урок 29: задум і макет --- */

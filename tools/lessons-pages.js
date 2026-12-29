@@ -164,5 +164,5 @@ fs.writeFileSync(path.join(OUT,'index.html'),page({list:1,title:C.list+' — т�
  ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:C.list,itemListElement:ids.map((i,k)=>({'@type':'ListItem',position:k+1,name:MAP[i][1],url:url(i)}))},crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'])]}}));
 const day=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
- [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...[...new Set(ids.map(i=>O.LESSONS[i].sl||MAP[i][0]))].filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+ [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...[...new Set(O.LESSONS.map((l,i)=>l.sl||(MAP[i]||[])[0]))].filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 console.log(C.repo+': '+ids.length+' уроків; без сторінки: '+(O.LESSONS.map((l,i)=>i).filter(i=>!MAP[i]).join(', ')||'немає'));

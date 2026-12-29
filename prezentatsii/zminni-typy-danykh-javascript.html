@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Презентація: Змінні й типи даних у JavaScript</title>
-<meta name="description" content="Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<meta name="description" content="Презентація до уроку 19 курсу веб-програмування: Змінні й типи даних у JavaScript. 10 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Презентація: Змінні й типи даних у JavaScript">
-<meta property="og:description" content="Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<meta property="og:description" content="Презентація до уроку 19 курсу веб-програмування: Змінні й типи даних у JavaScript. 10 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -67,7 +67,7 @@
 .sl .foot{position:absolute;left:128px;right:128px;bottom:64px;font-size:24px;color:#8c8c9c;margin:0}
 .sl section.accent .foot{color:#fff3ef}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Змінні й типи даних у JavaScript", "description": "Презентація до уроку 11 курсу веб-програмування: Змінні й типи даних у JavaScript. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/zminni-typy-danykh-javascript.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Flexbox у CSS: сучасне компонування", "description": "Презентація до уроку 8 курсу веб-програмування: Flexbox у CSS: сучасне компонування. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/flexbox-css.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
 <style>/* ?embed=1 — слайди всередині «Теорії» уроку */
 .em{overflow:hidden}.em[data-t]{color-scheme:normal}.em[data-t=light]{--sf:#fff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#b04f38}.em[data-t=dark]{--sf:#2a2c34;--tx:#e6e6ee;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#e0907c}
 .em body{background:transparent}.em .w{max-width:none;padding:0}.em .top,.em h1,.em .ln,.em .pn{display:none}.em #pl:not(.full){padding:0;border:0;border-radius:0;background:none}.em #pl:not(.full) .bar{padding:10px 0 0}.em #st{border-radius:14px}</style>
@@ -76,14 +76,14 @@
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі презентації</a><a href="../uroky/zminni-typy-danykh-javascript.html">Теорія уроку</a></header>
 <main>
-<h1>Урок 11. Змінні й типи даних у JavaScript</h1>
+<h1>Урок 19. Змінні й типи даних у JavaScript</h1>
 <div id="pl"><div id="st" tabindex="0" role="group" aria-label="Слайди презентації">
 <div class="sl on"><section>
 <div class="split2">
 <div class="txt">
-<p class="tag">Урок 11 · Вебпрограмування</p>
-<h2 class="h1" style="margin-top:40px;font-size:88px">Змінні й діалог із&nbsp;користувачем</h2>
-<p class="lead">Сторінка запитує ім'я і відповідає привітанням.</p>
+<p class="tag">Урок 19 · Вебпрограмування</p>
+<h2 class="h1" style="margin-top:40px;font-size:88px">Змінні, типи, консоль</h2>
+<p class="lead">Сторінка запитує дані, рахує й відповідає.</p>
 </div>
 <div class="hero">
 <svg viewBox="0 0 700 560" aria-label="Вікно запиту імені і блок з привітанням">
@@ -97,49 +97,13 @@
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 11</p>
+<p class="foot">Вебпрограмування · урок 19</p>
 
 </section></div>
-<div class="sl"><section>
-<h2>Змінна і DOM</h2>
-<p class="lead">Змінна зберігає дані, DOM дає доступ до сторінки</p>
-<div class="cards">
-<div class="card">
-<svg viewBox="0 0 96 96" aria-label="Значок змінної"><rect x="10" y="26" width="76" height="44" rx="10" fill="none" stroke="#ff6b4a" stroke-width="7"></rect><rect x="26" y="40" width="44" height="16" rx="8" fill="#ff8a6e"></rect></svg>
-<h3>Змінна</h3><p>Іменована комірка пам'яті: текст, число або true/false.</p>
-</div>
-<div class="card">
-<svg viewBox="0 0 96 96" aria-label="Значок дерева DOM"><circle cx="48" cy="16" r="9" fill="#ff6b4a"></circle><line x1="48" y1="25" x2="48" y2="46" stroke="#ff8a6e" stroke-width="5"></line><line x1="22" y1="46" x2="74" y2="46" stroke="#ff8a6e" stroke-width="5"></line><circle cx="22" cy="72" r="8" fill="#ff8a6e"></circle><circle cx="74" cy="72" r="8" fill="#ff8a6e"></circle></svg>
-<h3>DOM</h3><p>Дерево елементів сторінки, яким керує JavaScript.</p>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 11</p>
-
-</section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt">
-<h2>Команди діалогу</h2>
-<div class="row"><h3 style="width: 380px; white-space: nowrap;">let, const</h3><p>Створення змінних.</p></div>
-<div class="row"><h3 style="width: 380px; white-space: nowrap;">prompt()</h3><p>Запит тексту в користувача.</p></div>
-<div class="row"><h3 style="width: 380px; white-space: nowrap;">querySelector</h3><p>Знайти елемент на сторінці.</p></div>
-<div class="row"><h3 style="width: 380px; white-space: nowrap;">textContent</h3><p>Змінити текст елемента.</p></div>
-</div>
-<div class="hero">
-<svg viewBox="0 0 640 560" aria-label="Схема: запит, змінна, елемент на сторінці">
-<rect x="0" y="0" width="640" height="560" rx="24" fill="#2a2a33"></rect>
-<rect x="50" y="80" width="160" height="120" rx="18" fill="#ffffff"></rect>
-<rect x="250" y="120" width="60" height="40" rx="20" fill="#ff6b4a"></rect>
-<rect x="350" y="80" width="240" height="120" rx="18" fill="#8fd1bd"></rect>
-<rect x="50" y="300" width="540" height="200" rx="18" fill="#1f1f25"></rect>
-<rect x="90" y="340" width="320" height="30" rx="15" fill="#55555f"></rect>
-<rect x="90" y="400" width="440" height="30" rx="15" fill="#ffb199"></rect>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 11</p>
-
-</section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Змінна — підписана коробка</h2><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:165px;white-space:nowrap">const</h3><p>Значення не зміниться.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:165px;white-space:nowrap">let</h3><p>Значення можна змінити.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:165px;white-space:nowrap">Назва</h3><p>Латиницею, без пробілів: userName.</p></div></div><div class="hero" style="min-width:0"><div class="code" style="white-space:pre;font-size:26px"><span class="k">const</span> name = "Оля";<br><span class="k">let</span> score = 5;<br><br>score = 6;      // можна<br>name = "Іра";   // помилка</div></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
+<div class="sl"><section><h2>Три типи даних</h2><p class="lead">Тип визначає, що можна робити зі значенням</p><div class="cards"><div class="card"><svg viewBox="0 0 96 96" aria-label="Лапки"><rect x="8" y="24" width="80" height="48" rx="12" fill="#ff6b4a"></rect><rect x="22" y="36" width="8" height="14" rx="3" fill="#f2f2f5"></rect><rect x="36" y="36" width="8" height="14" rx="3" fill="#f2f2f5"></rect><rect x="54" y="44" width="22" height="8" rx="4" fill="#f2f2f5"></rect></svg><h3>string</h3><p>Текст у лапках: "Привіт".</p></div><div class="card"><svg viewBox="0 0 96 96" aria-label="Стовпчики"><rect x="12" y="50" width="18" height="34" rx="5" fill="#ffb199"></rect><rect x="39" y="32" width="18" height="52" rx="5" fill="#ff6b4a"></rect><rect x="66" y="14" width="18" height="70" rx="5" fill="#8fd1bd"></rect></svg><h3>number</h3><p>Число без лапок: 16 або 3.5.</p></div><div class="card"><svg viewBox="0 0 96 96" aria-label="Перемикач"><rect x="8" y="28" width="80" height="40" rx="20" fill="#8fd1bd"></rect><circle cx="68" cy="48" r="15" fill="#1f1f25"></circle></svg><h3>boolean</h3><p>Так або ні: true, false.</p></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>2 + 2 = 22?</h2><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:231px;white-space:nowrap">"2" + 2</h3><p>"22": текст приклеює число.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:231px;white-space:nowrap">Number()</h3><p>Перетворює текст на число.</p></div></div><div class="hero" style="min-width:0"><div class="code" style="white-space:pre;font-size:26px">"2" + 2            // "22"<br>Number("2") + 2    // 4<br><br><span class="k">const</span> age = Number(<br>  prompt("Скільки тобі років?")<br>);<br>console.log(age + 1);</div></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Консоль — твій помічник</h2><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:168px;white-space:nowrap">F12</h3><p>Відкрити, вкладка Console.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:168px;white-space:nowrap">log</h3><p>console.log(x) показує значення.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:168px;white-space:nowrap">typeof</h3><p>Показує тип значення.</p></div></div><div class="hero" style="min-width:0"><svg viewBox="0 0 640 560" aria-label="Вікно консолі з повідомленнями"><rect x="0" y="0" width="640" height="560" rx="24" fill="#2a2a33"></rect><rect x="50" y="60" width="540" height="440" rx="20" fill="#15151b"></rect><rect x="50" y="60" width="540" height="56" rx="20" fill="#55555f"></rect><circle cx="90" cy="88" r="10" fill="#ff6b4a"></circle><circle cx="120" cy="88" r="10" fill="#ffb199"></circle><circle cx="150" cy="88" r="10" fill="#8fd1bd"></circle><rect x="120" y="150" width="200" height="18" rx="9" fill="#f2f2f5"></rect><polyline points="82,151 94,159 82,167" fill="none" stroke="#8c8c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="120" y="206" width="120" height="18" rx="9" fill="#8fd1bd"></rect><polyline points="82,207 94,215 82,223" fill="none" stroke="#8c8c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="120" y="262" width="260" height="18" rx="9" fill="#f2f2f5"></rect><polyline points="82,263 94,271 82,279" fill="none" stroke="#8c8c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="120" y="318" width="90" height="18" rx="9" fill="#ffb199"></rect><polyline points="82,319 94,327 82,335" fill="none" stroke="#8c8c9c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="70" y="390" width="500" height="60" rx="10" fill="#4a2a2a"></rect><rect x="120" y="411" width="320" height="18" rx="9" fill="#ff6b4a"></rect></svg></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
 <div class="sl"><section>
 <div class="split2">
 <div class="txt" style="min-width: 0px;">
@@ -158,7 +122,7 @@
 </div>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 11</p>
+<p class="foot">Вебпрограмування · урок 19</p>
 
 </section></div>
 <div class="sl"><section>
@@ -173,81 +137,30 @@
 <p style="font-size:24px;color:#8c8c9c;margin-top:16px">Скріншот: результат після введення імені</p>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 11</p>
+<p class="foot">Вебпрограмування · урок 19</p>
 
 </section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt" style="min-width: 0px;">
-<h2>Покрокова підказка</h2>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">1</h3><p>Запитай ім'я через prompt.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">2</h3><p>Збережи відповідь у змінній name.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">3</h3><p>Створи змінну age з числом.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">4</h3><p>Виведи привітання в елемент #out.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">5</h3><p>Заміни текст на свій і перевір.</p></div>
-</div>
-<div class="hero" style="min-width: 0px;">
-<div class="code" style="font-size: 24px; white-space: nowrap;">
-<span class="k">const</span> name = prompt("Як тебе звати?");<br>
-<span class="k">let</span> age = 16;<br>
-<span class="k">const</span> out = document.querySelector("#out");<br>
-out.textContent = "Привіт, " + name + "!";
-</div>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 11 · підказка до практики</p>
-
-</section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt">
-<h2>Практика: програма-привітання</h2>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">1</h3><p>Запитай ім'я через prompt.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">2</h3><p>Збережи його в змінній.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">3</h3><p>Виведи привітання через textContent.</p></div>
-</div>
-<div class="hero">
-<svg viewBox="0 0 600 520" aria-label="Поле з іменем і привітання на сторінці">
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Покрокова підказка</h2><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Запитай текст через prompt.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">2</h3><p>Друге значення перетвори через Number.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Порахуй результат.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">4</h3><p>Виведи його в console.log.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">5</h3><p>Покажи на сторінці через textContent.</p></div></div><div class="hero" style="min-width:0"><div class="code" style="white-space:pre;font-size:26px"><span class="k">const</span> name = prompt("Назва?");<br><span class="k">const</span> n = Number(prompt("Скільки?"));<br><span class="k">const</span> total = n * 7;<br><br>console.log(name, total);<br><br><span class="k">const</span> out =<br>  document.querySelector("#out");<br>out.textContent = name + ": "<br>  + total + " на тиждень";</div></div></div><p class="foot">Вебпрограмування · урок 19 · підказка до практики</p></section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Практика: програма рахує</h2><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Текст із prompt збережено у змінній.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">2</h3><p>Друге значення — число: Number.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Є обчислення.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">4</h3><p>Проміжне значення в console.log.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">5</h3><p>Результат на сторінці.</p></div></div><div class="hero" style="min-width:0"><svg viewBox="0 0 600 520" aria-label="Поле з іменем і привітання на сторінці">
 <rect x="0" y="0" width="600" height="520" rx="24" fill="#2a2a33"></rect>
 <rect x="60" y="80" width="480" height="150" rx="18" fill="#1f1f25"></rect>
 <rect x="100" y="120" width="260" height="70" rx="12" fill="#ffffff"></rect>
 <rect x="100" y="280" width="400" height="60" rx="14" fill="#ff6b4a"></rect>
 <rect x="60" y="380" width="480" height="90" rx="18" fill="#1f1f25"></rect>
 <rect x="100" y="410" width="340" height="30" rx="15" fill="#8fd1bd"></rect>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 11</p>
-
-</section></div>
-<div class="sl"><section class="accent">
-<div class="split2">
-<div class="txt">
-<h2>Наступний крок</h2>
-<p class="lead" style="margin-bottom:48px">Сторінка вже розмовляє з людиною. Далі — події.</p>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">1</h3><p>Введи своє ім'я й перевір привітання.</p></div>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">2</h3><p>Спробуй змінити текст привітання.</p></div>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">3</h3><p>Покажи результат сусідові по парті.</p></div>
-<p style="margin-top:40px;font-size:30px">Сайт курсу: <a href="https://whyuxavier.github.io/learn-web">whyuxavier.github.io/learn-web</a></p>
-</div>
-<div class="hero">
-<svg viewBox="0 0 600 460" aria-label="Ноутбук з позначкою виконано">
+</svg></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
+<div class="sl"><section class="accent"><div class="split2"><div class="txt"><h2>Наступний крок</h2><p class="lead" style="margin-bottom:28px">Програма вміє рахувати. Далі — DOM.</p><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Введи слово замість числа.</p></div><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">2</h3><p>Перевір тип через typeof.</p></div><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Передбач: "5" + 5 і "5" * 5.</p></div><p style="margin-top:40px;font-size:30px">Сайт курсу: <a href="https://whyuxavier.github.io/learn-web/">whyuxavier.github.io/learn-web</a></p></div><div class="hero"><svg viewBox="0 0 600 460" aria-label="Ноутбук з позначкою виконано">
 <rect x="60" y="30" width="480" height="300" rx="24" fill="#ffffff"></rect>
 <rect x="88" y="58" width="424" height="244" rx="10" fill="#15151b"></rect>
 <polyline points="220,180 275,235 390,120" fill="none" stroke="#ff6b4a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
 <rect x="20" y="330" width="560" height="50" rx="25" fill="#ffffff"></rect>
 <rect x="250" y="346" width="100" height="18" rx="9" fill="#ffb199"></rect>
 <rect x="110" y="400" width="380" height="16" rx="8" fill="#ffffff" opacity="0.5"></rect>
-</svg>
+</svg></div></div><p class="foot">Вебпрограмування · урок 19</p></section></div>
 </div>
-</div>
-<p class="foot">Вебпрограмування · урок 11</p>
-
-</section></div>
-</div>
-<div class="bar"><button class="btn" id="a" aria-label="Попередній слайд" title="Попередній слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="n" aria-live="polite">1 / 8</span><button class="btn" id="z" aria-label="Наступний слайд" title="Наступний слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button class="btn" id="f" aria-label="На весь екран" title="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-<div class="ln"><a class="btn pr" href="../#urok-11">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/urok-11-javascript-zminni-ta-vzaiemodiia-z-korystuvachem-1309197.html" target="_blank" rel="noopener noreferrer">Файл презентації на Всеосвіті</a></div>
-<nav class="pn" aria-label="Сусідні презентації"><a href="suchasnyi-css-grid.html" rel="prev" aria-label="Попередня презентація: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7zM6 5v14"/></svg></a><a href="podii-dom-javascript.html" rel="next" aria-label="Наступна презентація: Події та DOM у JavaScript" title="Події та DOM у JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></a></nav>
+<div class="bar"><button class="btn" id="a" aria-label="Попередній слайд" title="Попередній слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="n" aria-live="polite">1 / 10</span><button class="btn" id="z" aria-label="Наступний слайд" title="Наступний слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button class="btn" id="f" aria-label="На весь екран" title="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
+<div class="ln"><a class="btn pr" href="../#urok/19">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/osnovy-vebdyzainu-16-prezentatsii-do-urokiv-html-css-javascript-10-11-klas-1309148.html" target="_blank" rel="noopener noreferrer">Файли презентацій на Всеосвіті</a></div>
+<nav class="pn" aria-label="Сусідні презентації"><a href="suchasnyi-css-grid.html" rel="prev" aria-label="Попередня презентація: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7zM6 5v14"/></svg></a><a href="dom-javascript.html" rel="next" aria-label="Наступна презентація: DOM у JavaScript: читаємо й змінюємо сторінку" title="DOM у JavaScript: читаємо й змінюємо сторінку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></a></nav>
 </main>
 </div>
 <script>(()=>{const $=i=>document.getElementById(i),pl=$('pl'),st=$('st'),S=[...st.children],N=S.length,EM=document.documentElement.classList.contains('em');let c=0,t;

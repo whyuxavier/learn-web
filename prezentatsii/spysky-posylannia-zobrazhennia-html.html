@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Презентація: Списки, посилання та зображення в HTML</title>
-<meta name="description" content="Презентація до уроку 4 курсу веб-програмування: Списки, посилання та зображення в HTML. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<title>Презентація: Списки та посилання в HTML</title>
+<meta name="description" content="Презентація до уроку 5 курсу веб-програмування: Списки та посилання в HTML. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/prezentatsii/spysky-posylannia-zobrazhennia-html.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Презентація: Списки, посилання та зображення в HTML">
-<meta property="og:description" content="Презентація до уроку 4 курсу веб-програмування: Списки, посилання та зображення в HTML. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.">
+<meta property="og:title" content="Презентація: Списки та посилання в HTML">
+<meta property="og:description" content="Презентація до уроку 5 курсу веб-програмування: Списки та посилання в HTML. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/prezentatsii/spysky-posylannia-zobrazhennia-html.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -67,7 +67,7 @@
 .sl .foot{position:absolute;left:128px;right:128px;bottom:64px;font-size:24px;color:#8c8c9c;margin:0}
 .sl section.accent .foot{color:#fff3ef}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Списки, посилання та зображення в HTML", "description": "Презентація до уроку 4 курсу веб-програмування: Списки, посилання та зображення в HTML. 9 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/spysky-posylannia-zobrazhennia-html.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Flexbox у CSS: сучасне компонування", "description": "Презентація до уроку 8 курсу веб-програмування: Flexbox у CSS: сучасне компонування. 8 слайдів, перегляд безкоштовний, можна показати на весь екран.", "url": "https://whyuxavier.github.io/learn-web/prezentatsii/flexbox-css.html", "inLanguage": "uk", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}, "isPartOf": {"@type": "Course", "name": "Веб-програмування", "url": "https://whyuxavier.github.io/learn-web/", "description": "Інтерактивний курс HTML, CSS і JavaScript українською.", "provider": {"@type": "Person", "name": "Олександр Мрочко", "url": "https://github.com/whyuxavier"}}}</script>
 <style>/* ?embed=1 — слайди всередині «Теорії» уроку */
 .em{overflow:hidden}.em[data-t]{color-scheme:normal}.em[data-t=light]{--sf:#fff;--tx:#23242e;--mu:#5f6276;--bd:rgba(60,64,100,.16);--ac:#b04f38}.em[data-t=dark]{--sf:#2a2c34;--tx:#e6e6ee;--mu:#a3a5b7;--bd:rgba(255,255,255,.12);--ac:#e0907c}
 .em body{background:transparent}.em .w{max-width:none;padding:0}.em .top,.em h1,.em .ln,.em .pn{display:none}.em #pl:not(.full){padding:0;border:0;border-radius:0;background:none}.em #pl:not(.full) .bar{padding:10px 0 0}.em #st{border-radius:14px}</style>
@@ -76,41 +76,9 @@
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі презентації</a><a href="../uroky/spysky-posylannia-zobrazhennia-html.html">Теорія уроку</a></header>
 <main>
-<h1>Урок 4. Списки, посилання та зображення в HTML</h1>
+<h1>Урок 5. Списки та посилання в HTML</h1>
 <div id="pl"><div id="st" tabindex="0" role="group" aria-label="Слайди презентації">
-<div class="sl on"><section>
-<div class="split2">
-<div class="txt">
-<p class="tag">Урок 4 · Вебпрограмування</p>
-<h2 class="h1" style="margin-top:40px">Списки, посилання та зображення</h2>
-<p class="lead">Збираємо сторінку з ресурсами: пункти, переходи й картинки.</p>
-</div>
-<div class="hero">
-<svg viewBox="0 0 700 560" aria-label="Вікно браузера зі списком посилань і картинкою">
-<rect x="0" y="0" width="700" height="560" rx="24" fill="#2a2a33"></rect>
-<rect x="0" y="0" width="700" height="64" rx="24" fill="#15151b"></rect>
-<rect x="0" y="40" width="700" height="24" fill="#15151b"></rect>
-<circle cx="36" cy="32" r="9" fill="#ff6b4a"></circle>
-<circle cx="64" cy="32" r="9" fill="#ffb199"></circle>
-<circle cx="92" cy="32" r="9" fill="#8fd1bd"></circle>
-<rect x="40" y="96" width="620" height="420" rx="16" fill="#1f1f25"></rect>
-<circle cx="90" cy="160" r="12" fill="#ff6b4a"></circle>
-<rect x="120" y="148" width="360" height="24" rx="12" fill="#ffb199"></rect>
-<circle cx="90" cy="230" r="12" fill="#ff6b4a"></circle>
-<rect x="120" y="218" width="300" height="24" rx="12" fill="#ffb199"></rect>
-<circle cx="90" cy="300" r="12" fill="#ff6b4a"></circle>
-<rect x="120" y="288" width="400" height="24" rx="12" fill="#ffb199"></rect>
-<rect x="500" y="150" width="130" height="130" rx="14" fill="#8fd1bd"></rect>
-<polygon points="510,262 555,205 580,235 600,215 620,262" fill="#2a2a33"></polygon>
-<circle cx="606" cy="184" r="14" fill="#ffffff"></circle>
-<circle cx="610" cy="440" r="48" fill="#ff6b4a"></circle>
-<polyline points="586,440 604,458 636,422" fill="none" stroke="#1f1f25" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></polyline>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4</p>
-
-</section></div>
+<div class="sl on"><section><div class="split2"><div class="txt"><p class="tag">Урок 5 · Вебпрограмування</p><h2 class="h1" style="margin-top:40px">Списки та посилання</h2><p class="lead">Збираємо добірку ресурсів: пункти й переходи.</p></div><div class="hero"><svg viewBox="0 0 640 560" aria-label="Список посилань, що веде на іншу сторінку"><rect x="0" y="0" width="640" height="560" rx="24" fill="#2a2a33"></rect><circle cx="80" cy="110" r="14" fill="#ff6b4a"></circle><rect x="120" y="98" width="240" height="24" rx="12" fill="#ffb199"></rect><circle cx="80" cy="190" r="14" fill="#ff6b4a"></circle><rect x="120" y="178" width="200" height="24" rx="12" fill="#f2f2f5"></rect><circle cx="80" cy="270" r="14" fill="#ff6b4a"></circle><rect x="120" y="258" width="260" height="24" rx="12" fill="#ffb199"></rect><circle cx="80" cy="350" r="14" fill="#ff6b4a"></circle><rect x="120" y="338" width="180" height="24" rx="12" fill="#f2f2f5"></rect><circle cx="80" cy="430" r="14" fill="#ff6b4a"></circle><rect x="120" y="418" width="220" height="24" rx="12" fill="#ffb199"></rect><line x1="390" y1="270" x2="470" y2="270" stroke="#ff6b4a" stroke-width="10" stroke-linecap="round"></line><polyline points="448,246 474,270 448,294" fill="none" stroke="#ff6b4a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="500" y="170" width="100" height="200" rx="16" fill="#1f1f25"></rect><rect x="516" y="196" width="60" height="14" rx="7" fill="#8fd1bd"></rect><rect x="516" y="226" width="68" height="10" rx="5" fill="#55555f"></rect><rect x="516" y="248" width="50" height="10" rx="5" fill="#55555f"></rect></svg></div></div><p class="foot">Вебпрограмування · урок 5</p></section></div>
 <div class="sl"><section>
 <div class="split2">
 <div class="txt">
@@ -137,26 +105,10 @@
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 4</p>
+<p class="foot">Вебпрограмування · урок 5</p>
 
 </section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt">
-<h2>Результат у браузері</h2>
-<p class="lead" style="margin-bottom:28px">Нумерований і маркований списки поруч, а картинка з alt нижче</p>
-<div class="row"><h3 style="width: 200px; white-space: nowrap;">ol</h3><p>Номери з'являються самі.</p></div>
-<div class="row"><h3 style="width: 200px; white-space: nowrap;">ul</h3><p>Кружечки-маркери.</p></div>
-<div class="row"><h3 style="width: 200px; white-space: nowrap;">img</h3><p>Картинка, а alt — її опис.</p></div>
-</div>
-<div class="hero">
-<img loading="lazy" src="img/urok-4-listsdemo-f0247e0d9403b5c08ad40217fdbaed77.png" alt="Скріншот браузера: нумерований список з посиланням, маркований список і картинка з горами" style="width:100%;height:auto;display:block;border-radius:16px">
-<p style="font-size:24px;color:#8c8c9c;margin-top:16px">Скріншот: результат прикладу</p>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4</p>
-
-</section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Результат у браузері</h2><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:75px;white-space:nowrap">ol</h3><p>Номери з'являються самі.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:75px;white-space:nowrap">ul</h3><p>Маркери-кружечки.</p></div><div class="row" style="padding-top:30px;padding-bottom:30px"><h3 style="width:75px;white-space:nowrap">a</h3><p>Браузер підкреслює посилання.</p></div></div><div class="hero" style="min-width:0"><img loading="lazy" src="img/spysky-rezultat.png" alt="Нумерований список із посиланнями й маркований список" style="width:100%;height:auto;display:block;border-radius:16px"><p style="font-size:24px;color:#8c8c9c;margin-top:16px">Скріншот: результат прикладу</p></div></div><p class="foot">Вебпрограмування · урок 5</p></section></div>
 <div class="sl"><section>
 <div class="split2">
 <div class="txt">
@@ -182,7 +134,7 @@
 </svg>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 4</p>
+<p class="foot">Вебпрограмування · урок 5</p>
 
 </section></div>
 <div class="sl"><section>
@@ -206,109 +158,24 @@
 </div>
 </div>
 </div>
-<p class="foot">Вебпрограмування · урок 4</p>
+<p class="foot">Вебпрограмування · урок 5</p>
 
 </section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt">
-<h2>Зображення та alt</h2>
-<div class="row"><h3 style="width: 220px; white-space: nowrap;">src</h3><p>Адреса файлу зображення.</p></div>
-<div class="row"><h3 style="width: 220px; white-space: nowrap;">alt</h3><p>Опис картинки для екранних читачів і на випадок помилки.</p></div>
-<div class="row"><h3 style="width: 220px; white-space: nowrap;">width</h3><p>Ширина зображення в пікселях.</p></div>
-</div>
-<div class="hero">
-<svg viewBox="0 0 640 560" aria-label="Рамка картинки з горами, сонцем і смужкою підпису">
-<rect x="0" y="0" width="640" height="560" rx="24" fill="#2a2a33"></rect>
-<rect x="60" y="60" width="520" height="380" rx="20" fill="#1f1f25"></rect>
-<circle cx="450" cy="150" r="44" fill="#ffb199"></circle>
-<polygon points="60,440 240,220 360,350 440,270 580,440" fill="#8fd1bd"></polygon>
-<polygon points="200,440 330,300 440,440" fill="#ff6b4a"></polygon>
-<rect x="60" y="480" width="520" height="28" rx="14" fill="#55555f"></rect>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4</p>
-
-</section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt" style="min-width: 0px;">
-<h2>Покрокова підказка</h2>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">1</h3><p>Скопіюй список ol з двома пунктами.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">2</h3><p>Зроби п'ять пунктів-посилань з href.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">3</h3><p>Додай target="_blank" до одного посилання.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">4</h3><p>Встав img з src і заповненим alt.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">5</h3><p>Перевір, що кожне посилання відкривається.</p></div>
-</div>
-<div class="hero" style="min-width: 0px;">
-<div class="code" style="font-size: 24px; white-space: nowrap;">
-<span class="k">&lt;h1&gt;</span>Мої топ-5 ресурсів<span class="k">&lt;/h1&gt;</span><br>
-<span class="k">&lt;ol&gt;</span><br>
-&nbsp;&nbsp;<span class="k">&lt;li&gt;&lt;a href="#"&gt;</span>Ресурс 1<span class="k">&lt;/a&gt;&lt;/li&gt;</span><br>
-&nbsp;&nbsp;<span class="k">&lt;li&gt;&lt;a href="#"&gt;</span>Ресурс 2<span class="k">&lt;/a&gt;&lt;/li&gt;</span><br>
-<span class="k">&lt;/ol&gt;</span><br>
-<span class="k">&lt;img src="..." alt="Опис" width="200"&gt;</span>
-</div>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4 · підказка до практики</p>
-
-</section></div>
-<div class="sl"><section>
-<div class="split2">
-<div class="txt">
-<h2>Практика: ресурси</h2>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">1</h3><p>Нумерований список із 5 пунктів-посилань.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">2</h3><p>Два зображення з атрибутом alt.</p></div>
-<div class="row"><h3 style="width: 60px; white-space: nowrap;">3</h3><p>Заголовок і короткий опис сторінки.</p></div>
-</div>
-<div class="hero">
-<svg viewBox="0 0 600 520" aria-label="Три картки: список, дві картинки і заголовок">
-<rect x="0" y="0" width="600" height="520" rx="24" fill="#2a2a33"></rect>
-<rect x="40" y="40" width="520" height="130" rx="20" fill="#1f1f25"></rect>
-<rect x="70" y="70" width="60" height="70" rx="12" fill="#ff6b4a"></rect>
-<rect x="160" y="88" width="340" height="24" rx="12" fill="#55555f"></rect>
-<rect x="160" y="128" width="260" height="14" rx="7" fill="#55555f"></rect>
-<rect x="40" y="200" width="250" height="280" rx="20" fill="#1f1f25"></rect>
-<polygon points="70,420 140,320 190,380 220,350 260,420" fill="#8fd1bd"></polygon>
-<rect x="310" y="200" width="250" height="280" rx="20" fill="#1f1f25"></rect>
-<circle cx="390" cy="280" r="32" fill="#ffb199"></circle>
-<polygon points="340,420 420,330 470,400 500,370 520,420" fill="#ff6b4a"></polygon>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4</p>
-
-</section></div>
-<div class="sl"><section class="accent">
-<div class="split2">
-<div class="txt">
-<h2>Наступний крок</h2>
-<p class="lead" style="margin-bottom:48px">Список із посиланнями вже є. Далі — таблиці й форми.</p>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">1</h3><p>Перевір усі посилання: вони мають відкриватися.</p></div>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">2</h3><p>Перевір alt у кожній картинці.</p></div>
-<div class="row" style="border-color:rgba(255,255,255,.35)"><h3 style="white-space: nowrap;">3</h3><p>Покажи результат сусідові по парті.</p></div>
-<p style="margin-top:40px;font-size:30px">Сайт курсу: <a href="https://whyuxavier.github.io/learn-web">whyuxavier.github.io/learn-web</a></p>
-</div>
-<div class="hero">
-<svg viewBox="0 0 600 460" aria-label="Ноутбук з позначкою виконано">
+<div class="sl"><section><h2>Текст посилання пояснює</h2><p class="lead">Екранний читач може зачитати лише посилання, без решти сторінки</p><div class="cards"><div class="card"><svg viewBox="0 0 96 96" aria-label="Хрестик"><circle cx="48" cy="48" r="38" fill="#ff6b4a"></circle><line x1="34" y1="34" x2="62" y2="62" stroke="#f2f2f5" stroke-width="8" stroke-linecap="round"></line><line x1="62" y1="34" x2="34" y2="62" stroke="#f2f2f5" stroke-width="8" stroke-linecap="round"></line></svg><h3>«Тут»</h3><p>Каталог бібліотеки дивись тут. Куди веде — незрозуміло.</p></div><div class="card"><svg viewBox="0 0 96 96" aria-label="Галочка"><circle cx="48" cy="48" r="38" fill="#8fd1bd"></circle><polyline points="30,50 43,62 66,36" fill="none" stroke="#1f1f25" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></polyline></svg><h3>«Каталог бібліотеки»</h3><p>Відкрий каталог бібліотеки. Зрозуміло без пояснень.</p></div></div><p class="foot">Вебпрограмування · урок 5</p></section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Покрокова підказка</h2><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Створи ol з п'ятьма пунктами.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">2</h3><p>У кожен li поклади посилання.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Одному посиланню додай target="_blank".</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">4</h3><p>Нижче зроби ul з трьома пунктами.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">5</h3><p>Натисни кожне посилання.</p></div></div><div class="hero" style="min-width:0"><div class="code" style="white-space:pre;font-size:26px"><span class="k">&lt;ol</span><span class="k">&gt;</span><br>  <span class="k">&lt;li</span><span class="k">&gt;</span><br>    <span class="k">&lt;a</span> href="https://slovnyk.ua"<span class="k">&gt;</span><br>      Словник<br>    <span class="k">&lt;/a</span><span class="k">&gt;</span><br>  <span class="k">&lt;/li</span><span class="k">&gt;</span><br><span class="k">&lt;/ol</span><span class="k">&gt;</span><br><span class="k">&lt;ul</span><span class="k">&gt;</span><br>  <span class="k">&lt;li</span><span class="k">&gt;</span>Що шукаю<span class="k">&lt;/li</span><span class="k">&gt;</span><br><span class="k">&lt;/ul</span><span class="k">&gt;</span></div></div></div><p class="foot">Вебпрограмування · урок 5 · підказка до практики</p></section></div>
+<div class="sl"><section><div class="split2"><div class="txt" style="min-width:0"><h2>Практика: топ-5 ресурсів</h2><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Заголовок і короткий опис.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">2</h3><p>Нумерований список із 5 посилань.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Маркований список із 3 пунктів.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">4</h3><p>Одне посилання в новій вкладці.</p></div><div class="row" style="padding-top:18px;padding-bottom:18px"><h3 style="width:60px;white-space:nowrap">5</h3><p>Жодного посилання «тут».</p></div></div><div class="hero" style="min-width:0"><svg viewBox="0 0 640 560" aria-label="Добірка з п'яти посилань"><rect x="0" y="0" width="640" height="560" rx="24" fill="#2a2a33"></rect><rect x="70" y="50" width="500" height="460" rx="22" fill="#1f1f25"></rect><rect x="110" y="90" width="260" height="30" rx="14" fill="#f2f2f5"></rect><rect x="110" y="150" width="40" height="40" rx="10" fill="#ff6b4a"></rect><rect x="170" y="160" width="300" height="20" rx="10" fill="#ffb199"></rect><rect x="110" y="206" width="40" height="40" rx="10" fill="#ff6b4a"></rect><rect x="170" y="216" width="240" height="20" rx="10" fill="#ffb199"></rect><rect x="110" y="262" width="40" height="40" rx="10" fill="#ff6b4a"></rect><rect x="170" y="272" width="330" height="20" rx="10" fill="#ffb199"></rect><rect x="110" y="318" width="40" height="40" rx="10" fill="#ff6b4a"></rect><rect x="170" y="328" width="270" height="20" rx="10" fill="#ffb199"></rect><rect x="110" y="374" width="40" height="40" rx="10" fill="#ff6b4a"></rect><rect x="170" y="384" width="290" height="20" rx="10" fill="#ffb199"></rect><circle cx="125" cy="452" r="9" fill="#8fd1bd"></circle><rect x="150" y="443" width="180" height="18" rx="9" fill="#55555f"></rect></svg></div></div><p class="foot">Вебпрограмування · урок 5</p></section></div>
+<div class="sl"><section class="accent"><div class="split2"><div class="txt"><h2>Наступний крок</h2><p class="lead" style="margin-bottom:28px">Добірка готова. Далі — зображення.</p><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">1</h3><p>Натисни кожне посилання.</p></div><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">2</h3><p>Прочитай лише тексти посилань.</p></div><div class="row" style="border-color:rgba(255,255,255,.35);padding-top:30px;padding-bottom:30px"><h3 style="width:60px;white-space:nowrap">3</h3><p>Покажи добірку сусідові.</p></div><p style="margin-top:40px;font-size:30px">Сайт курсу: <a href="https://whyuxavier.github.io/learn-web/">whyuxavier.github.io/learn-web</a></p></div><div class="hero"><svg viewBox="0 0 600 460" aria-label="Ноутбук з позначкою виконано">
 <rect x="60" y="30" width="480" height="300" rx="24" fill="#ffffff"></rect>
 <rect x="88" y="58" width="424" height="244" rx="10" fill="#15151b"></rect>
 <polyline points="220,180 275,235 390,120" fill="none" stroke="#ff6b4a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></polyline>
 <rect x="20" y="330" width="560" height="50" rx="25" fill="#ffffff"></rect>
 <rect x="250" y="346" width="100" height="18" rx="9" fill="#ffb199"></rect>
 <rect x="110" y="400" width="380" height="16" rx="8" fill="#ffffff" opacity="0.5"></rect>
-</svg>
-</div>
-</div>
-<p class="foot">Вебпрограмування · урок 4</p>
-
-</section></div>
+</svg></div></div><p class="foot">Вебпрограмування · урок 5</p></section></div>
 </div>
 <div class="bar"><button class="btn" id="a" aria-label="Попередній слайд" title="Попередній слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="n" aria-live="polite">1 / 9</span><button class="btn" id="z" aria-label="Наступний слайд" title="Наступний слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><i></i><button class="btn" id="f" aria-label="На весь екран" title="На весь екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>
-<div class="ln"><a class="btn pr" href="../#urok-4">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/urok-4-spysky-posylannia-ta-zobrazhennia-v-html-1309170.html" target="_blank" rel="noopener noreferrer">Файл презентації на Всеосвіті</a></div>
-<nav class="pn" aria-label="Сусідні презентації"><a href="semantychni-tehy-html.html" rel="prev" aria-label="Попередня презентація: Семантичні теги HTML: header, nav, main, footer" title="Семантичні теги HTML: header, nav, main, footer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7zM6 5v14"/></svg></a><a href="tablytsi-formy-html.html" rel="next" aria-label="Наступна презентація: Таблиці та форми в HTML" title="Таблиці та форми в HTML"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></a></nav>
+<div class="ln"><a class="btn pr" href="../#urok/5">Відкрити завдання уроку</a><a class="btn" href="https://vseosvita.ua/library/osnovy-vebdyzainu-16-prezentatsii-do-urokiv-html-css-javascript-10-11-klas-1309148.html" target="_blank" rel="noopener noreferrer">Файли презентацій на Всеосвіті</a></div>
+<nav class="pn" aria-label="Сусідні презентації"><a href="semantychni-tehy-html.html" rel="prev" aria-label="Попередня презентація: Семантичні теги HTML: header, nav, main, footer" title="Семантичні теги HTML: header, nav, main, footer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-8 7 8 7zM6 5v14"/></svg></a><a href="zobrazhennia-html.html" rel="next" aria-label="Наступна презентація: Зображення в HTML: формати, alt і ліцензії" title="Зображення в HTML: формати, alt і ліцензії"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l8 7-8 7zM18 5v14"/></svg></a></nav>
 </main>
 </div>
 <script>(()=>{const $=i=>document.getElementById(i),pl=$('pl'),st=$('st'),S=[...st.children],N=S.length,EM=document.documentElement.classList.contains('em');let c=0,t;
