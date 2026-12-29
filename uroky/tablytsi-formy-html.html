@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Таблиці та форми в HTML — урок для школярів</title>
-<meta name="description" content="Таблиці та форми в HTML: пояснення українською, приклади коду і практичне завдання. Урок 5 безкоштовного курсу веб-програмування для школярів.">
+<title>Таблиці в HTML — урок для школярів</title>
+<meta name="description" content="Таблиці в HTML: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Таблиці та форми в HTML — урок для школярів">
-<meta property="og:description" content="Таблиці та форми в HTML: пояснення українською, приклади коду і практичне завдання. Урок 5 безкоштовного курсу веб-програмування для школярів.">
+<meta property="og:title" content="Таблиці в HTML — урок для школярів">
+<meta property="og:description" content="Таблиці в HTML: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -36,46 +36,38 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Таблиці та форми в HTML","description":"Таблиці та форми в HTML: пояснення українською, приклади коду і практичне завдання. Урок 5 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Таблиці та форми в HTML","item":"https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Таблиці в HTML","description":"Таблиці в HTML: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Таблиці в HTML","item":"https://whyuxavier.github.io/learn-web/uroky/tablytsi-formy-html.html"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
 <main>
-<h1>Таблиці та форми в HTML</h1>
-<p class="n">Урок 5. Таблиці та форми введення даних</p>
-<p><b>Таблиця</b> подає дані у рядках і стовпцях. <b>Форма</b> збирає дані від користувача.</p><p><b>Валідація</b> — перевірка введених даних до надсилання. Браузер може виконати її автоматично завдяки спеціальним атрибутам.</p>
+<h1>Таблиці в HTML</h1>
+<p class="n">Урок 7. Таблиці</p>
+<p><b>Таблиця</b> подає дані у рядках і стовпцях. Її беруть, коли дані треба порівняти. Для розташування блоків на сторінці таблицю не використовують: для цього є CSS.</p><p>Заголовки стовпців — це <b>th</b>, а не просто жирний текст. Атрибут <b>scope="col"</b> каже екранному читачеві, що заголовок стосується всього стовпця.</p>
 <h2>Теги й команди</h2>
 <div class="tw"><table><tbody><tr><td><code>&lt;table&gt;</code></td><td>Таблиця.</td></tr>
+<tr><td><code>&lt;caption&gt;</code></td><td>Назва таблиці, пишеться першою всередині table.</td></tr>
 <tr><td><code>&lt;tr&gt;</code></td><td>Рядок таблиці.</td></tr>
-<tr><td><code>&lt;th&gt;</code></td><td>Комірка-заголовок.</td></tr>
+<tr><td><code>&lt;th scope=&quot;col&quot;&gt;</code></td><td>Заголовок стовпця.</td></tr>
 <tr><td><code>&lt;td&gt;</code></td><td>Комірка з даними.</td></tr>
-<tr><td><code>&lt;form&gt;</code></td><td>Форма для збору даних.</td></tr>
-<tr><td><code>&lt;label&gt;</code></td><td>Підпис до поля вводу.</td></tr>
-<tr><td><code>&lt;input type=&quot;…&quot;&gt;</code></td><td>Поле вводу: text, email, number, checkbox.</td></tr>
-<tr><td><code>&lt;select&gt; &lt;option&gt;</code></td><td>Випадаючий список і його варіанти.</td></tr>
-<tr><td><code>&lt;button&gt;</code></td><td>Кнопка.</td></tr>
-<tr><td><code>required, min, max</code></td><td>Атрибути валідації: обов'язкове поле, межі значень.</td></tr></tbody></table></div>
+<tr><td><code>border=&quot;1&quot;</code></td><td>Тимчасові рамки, доки немає CSS.</td></tr></tbody></table></div>
 <h2>Приклад коду</h2>
 <pre><code>&lt;table border=&quot;1&quot;&gt;
+    &lt;caption&gt;Чергування&lt;/caption&gt;
     &lt;tr&gt;
-        &lt;th&gt;Ім'я&lt;/th&gt;
-        &lt;th&gt;Клас&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;Ім'я&lt;/th&gt;
+        &lt;th scope=&quot;col&quot;&gt;День&lt;/th&gt;
     &lt;/tr&gt;
     &lt;tr&gt;
         &lt;td&gt;Олена&lt;/td&gt;
-        &lt;td&gt;10&lt;/td&gt;
+        &lt;td&gt;Понеділок&lt;/td&gt;
     &lt;/tr&gt;
-&lt;/table&gt;
-
-&lt;form&gt;
-    &lt;label&gt;Email: &lt;input type=&quot;email&quot; required&gt;&lt;/label&gt;
-    &lt;button&gt;Надіслати&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+&lt;/table&gt;</code></pre>
 
 
 <p><a href="../prezentatsii/tablytsi-formy-html.html">Презентація до уроку</a></p>
-<section class="go"><h2>Завдання</h2><p>Створи форму реєстрації на шкільний ІТ-турнір.</p><a class="btn" href="../#urok-5">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="spysky-posylannia-zobrazhennia-html.html" rel="prev" aria-label="Попередній урок: Списки, посилання та зображення в HTML" title="Списки, посилання та зображення в HTML"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="css-selektory.html" rel="next" aria-label="Наступний урок: CSS-селектори та підключення стилів" title="CSS-селектори та підключення стилів"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
+<section class="go"><h2>Завдання</h2><p>Перетвори дані, записані рядками, на таблицю.</p><a class="btn" href="../#urok/7">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="zobrazhennia-html.html" rel="prev" aria-label="Попередній урок: Зображення в HTML: формати, alt і ліцензії" title="Зображення в HTML: формати, alt і ліцензії"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="formy-html.html" rel="next" aria-label="Наступний урок: Форми в HTML: поля, валідація, приватність" title="Форми в HTML: поля, валідація, приватність"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
 </main>
 </div></body>
 </html>

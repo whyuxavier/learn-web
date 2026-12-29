@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Події та DOM у JavaScript — урок для школярів</title>
-<meta name="description" content="Події та DOM у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 12 безкоштовного курсу веб-програмування для школярів.">
+<title>Перемикач темної теми на JavaScript — урок для школярів</title>
+<meta name="description" content="Перемикач темної теми на JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 22 безкоштовного курсу веб-програмування для школярів.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Події та DOM у JavaScript — урок для школярів">
-<meta property="og:description" content="Події та DOM у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 12 безкоштовного курсу веб-програмування для школярів.">
+<meta property="og:title" content="Перемикач темної теми на JavaScript — урок для школярів">
+<meta property="og:description" content="Перемикач темної теми на JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 22 безкоштовного курсу веб-програмування для школярів.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -36,31 +36,37 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Події та DOM у JavaScript","description":"Події та DOM у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 12 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Події та DOM у JavaScript","item":"https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Перемикач темної теми на JavaScript","description":"Перемикач темної теми на JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 22 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Перемикач темної теми на JavaScript","item":"https://whyuxavier.github.io/learn-web/uroky/podii-dom-javascript.html"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
 <main>
-<h1>Події та DOM у JavaScript</h1>
-<p class="n">Урок 12. Події та робота з DOM</p>
-<p><b>Подія</b> — це дія користувача або браузера: клік, введення, натискання клавіші. <b>Обробник події</b> — функція, яка виконується, коли подія настала.</p>
+<h1>Перемикач темної теми на JavaScript</h1>
+<p class="n">Урок 22. Перемикач темної теми</p>
+<p>Зручний спосіб змінити вигляд сторінки кодом — не правити стилі по одному, а <b>додати чи прибрати клас</b>. Вигляд описано в CSS, а JavaScript лише перемикає.</p><p>Напис на кнопці має підказувати, що станеться після натискання: у світлій темі — «Темна тема», у темній — «Світла тема».</p>
 <h2>Теги й команди</h2>
-<div class="tw"><table><tbody><tr><td><code>document.querySelector()</code></td><td>Знаходить елемент за CSS-селектором.</td></tr>
-<tr><td><code>addEventListener(&quot;click&quot;, f)</code></td><td>Підписує функцію f на подію click.</td></tr>
-<tr><td><code>function () { }</code></td><td>Функція — іменований блок коду.</td></tr>
-<tr><td><code>classList.toggle(&quot;dark&quot;)</code></td><td>Додає або прибирає клас.</td></tr>
-<tr><td><code>elem.textContent</code></td><td>Читання або зміна тексту.</td></tr></tbody></table></div>
+<div class="tw"><table><tbody><tr><td><code>classList.toggle(&quot;dark&quot;)</code></td><td>Додає клас, якщо його немає, і прибирає, якщо є.</td></tr>
+<tr><td><code>classList.contains(&quot;dark&quot;)</code></td><td>true, якщо клас є.</td></tr>
+<tr><td><code>document.body</code></td><td>Елемент body.</td></tr>
+<tr><td><code>умова ? &quot;так&quot; : &quot;ні&quot;</code></td><td>Коротка форма вибору з двох значень.</td></tr>
+<tr><td><code>body.dark { }</code></td><td>Стилі, коли в body є клас dark.</td></tr></tbody></table></div>
 <h2>Приклад коду</h2>
 <pre><code>const btn = document.querySelector(&quot;#btn&quot;);
 
 btn.addEventListener(&quot;click&quot;, function () {
     document.body.classList.toggle(&quot;dark&quot;);
+
+    if (document.body.classList.contains(&quot;dark&quot;)) {
+        btn.textContent = &quot;Світла тема&quot;;
+    } else {
+        btn.textContent = &quot;Темна тема&quot;;
+    }
 });</code></pre>
 
 
 <p><a href="../prezentatsii/podii-dom-javascript.html">Презентація до уроку</a></p>
-<section class="go"><h2>Завдання</h2><p>Реалізуй перемикач світлої/темної теми у власному міні-проєкті.</p><a class="btn" href="../#urok-12">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="zminni-typy-danykh-javascript.html" rel="prev" aria-label="Попередній урок: Змінні й типи даних у JavaScript" title="Змінні й типи даних у JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="umovy-javascript.html" rel="next" aria-label="Наступний урок: Умови та розгалуження в JavaScript" title="Умови та розгалуження в JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
+<section class="go"><h2>Завдання</h2><p>Реалізуй перемикач світлої й темної теми.</p><a class="btn" href="../#urok/22">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="funktsii-podii-javascript.html" rel="prev" aria-label="Попередній урок: Функції та події в JavaScript" title="Функції та події в JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="umovy-javascript.html" rel="next" aria-label="Наступний урок: Умови та розгалуження в JavaScript" title="Умови та розгалуження в JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
 </main>
 </div></body>
 </html>

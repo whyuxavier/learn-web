@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Змінні й типи даних у JavaScript — урок для школярів</title>
-<meta name="description" content="Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.">
+<meta name="description" content="Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 19 безкоштовного курсу веб-програмування для школярів.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Змінні й типи даних у JavaScript — урок для школярів">
-<meta property="og:description" content="Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.">
+<meta property="og:description" content="Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 19 безкоштовного курсу веб-програмування для школярів.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -36,35 +36,34 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Змінні й типи даних у JavaScript","description":"Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Змінні й типи даних у JavaScript","item":"https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Змінні й типи даних у JavaScript","description":"Змінні й типи даних у JavaScript: пояснення українською, приклади коду і практичне завдання. Урок 19 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Змінні й типи даних у JavaScript","item":"https://whyuxavier.github.io/learn-web/uroky/zminni-typy-danykh-javascript.html"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
 <main>
 <h1>Змінні й типи даних у JavaScript</h1>
-<p class="n">Урок 11. Змінні, типи даних та взаємодія з користувачем</p>
-<p><b>Змінна</b> — іменована комірка пам'яті. <b>Тип даних</b> визначає, що в ній зберігається: текст (string), число (number) чи логічне значення (boolean).</p><p><b>DOM</b> — «дерево» елементів сторінки, яким керує JavaScript. Через нього скрипт змінює вміст сторінки.</p>
+<p class="n">Урок 19. Змінні, типи даних, консоль</p>
+<p><b>Змінна</b> — іменована комірка пам'яті. <b>Тип даних</b> визначає, що в ній зберігається: текст (string), число (number) чи логічне значення (boolean).</p><p>Те, що ввів користувач, завжди приходить як текст. Порівняй у консолі: <code>"2" + 2</code> дає "22", а <code>Number("2") + 2</code> дає 4.</p><p><b>Консоль</b> — місце, де браузер показує повідомлення програмі й про помилки. Відкривається клавішею F12.</p>
 <h2>Теги й команди</h2>
 <div class="tw"><table><tbody><tr><td><code>let x = 5</code></td><td>Змінна, значення якої можна змінювати.</td></tr>
 <tr><td><code>const name = &quot;Оля&quot;</code></td><td>Стала: значення не змінюється.</td></tr>
-<tr><td><code>console.log(x)</code></td><td>Вивід у консоль браузера.</td></tr>
-<tr><td><code>alert(&quot;текст&quot;)</code></td><td>Повідомлення у вікні.</td></tr>
 <tr><td><code>prompt(&quot;Питання&quot;)</code></td><td>Запит тексту в користувача.</td></tr>
-<tr><td><code>document.querySelector(&quot;#id&quot;)</code></td><td>Пошук елемента на сторінці.</td></tr>
-<tr><td><code>elem.textContent = &quot;…&quot;</code></td><td>Змінити текст елемента.</td></tr>
-<tr><td><code>elem.innerHTML = &quot;…&quot;</code></td><td>Змінити вміст як HTML.</td></tr></tbody></table></div>
+<tr><td><code>Number(&quot;12&quot;)</code></td><td>Перетворює текст на число.</td></tr>
+<tr><td><code>console.log(x)</code></td><td>Вивід у консоль браузера.</td></tr>
+<tr><td><code>typeof x</code></td><td>Тип значення.</td></tr>
+<tr><td><code>out.textContent = &quot;…&quot;</code></td><td>Показати текст на сторінці.</td></tr></tbody></table></div>
 <h2>Приклад коду</h2>
 <pre><code>const name = prompt(&quot;Як тебе звати?&quot;);
-let age = 16;
-const isStudent = true;
+const year = Number(prompt(&quot;Рік народження?&quot;));
+const age = 2026 - year;
 
-console.log(name, age, isStudent);
-document.querySelector(&quot;#out&quot;).textContent = &quot;Привіт, &quot; + name + &quot;!&quot;;</code></pre>
+console.log(name, age, typeof age);
+document.querySelector(&quot;#out&quot;).textContent = name + &quot;, тобі &quot; + age;</code></pre>
 
 
 <p><a href="../prezentatsii/zminni-typy-danykh-javascript.html">Презентація до уроку</a></p>
-<section class="go"><h2>Завдання</h2><p>Створи інтерактивну програму-привітання.</p><a class="btn" href="../#urok-11">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="suchasnyi-css-grid.html" rel="prev" aria-label="Попередній урок: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="podii-dom-javascript.html" rel="next" aria-label="Наступний урок: Події та DOM у JavaScript" title="Події та DOM у JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
+<section class="go"><h2>Завдання</h2><p>Напиши програму, яка запитує дані, рахує й показує результат.</p><a class="btn" href="../#urok/19">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="suchasnyi-css-grid.html" rel="prev" aria-label="Попередній урок: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="dom-javascript.html" rel="next" aria-label="Наступний урок: DOM у JavaScript: читаємо й змінюємо сторінку" title="DOM у JavaScript: читаємо й змінюємо сторінку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
 </main>
 </div></body>
 </html>

@@ -1,285 +1,5 @@
 /* Веб-програмування — логіка курсу */
 'use strict';
-const D=(t,b)=>'<!DOCTYPE html>\n<html lang="uk">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>'+t+'</title>\n</head>\n<body>\n'+b+'\n</body>\n</html>';
-const BP=D('Моя перша вебсторінка','    <!-- Створи свою сторінку тут -->');
-const MODS=['Вступ','HTML — структура та вміст','CSS — стиль і адаптивність','JavaScript — інтерактивність'];
-const MOD_OF=[0,1,1,1,1,2,2,2,2,2,3,3,3,3,3,3];
-
-const LESSONS=[
-{t:'Сучасні тренди вебу',
- th:"<p><b>Тренд</b> — зміна, яку видно в даних: хто досліджував, коли і скільки сайтів чи людей. <b>Реклама</b> обіцяє багато, а джерела не називає.</p><p>Веб змінюється швидко, але основа та сама: HTML описує зміст, CSS — вигляд, JavaScript — поведінку. Хто розуміє основу, легко опановує нове.</p>",cm:[["ШІ-помічники","Пишуть чернетку коду. Перевіряє і відповідає за неї людина."],["Доступність","Сайтом мають користуватися всі: з клавіатури, на слух, зі слабким зором."],["Спершу телефон","Макет починають із маленького екрана, а потім розширюють."],["Швидкість","Легкі зображення й менше зайвого коду: сторінка відкривається одразу."],["Новий CSS","Змінні, темна тема й сітки — без додаткових програм."],["Приватність","Сайт просить лише ті дані, які справді потрібні."],["Сайт як застосунок","Його встановлюють на телефон, і він працює без інтернету. Як цей курс."]],
- ex:'',
- task:'Дізнайся, куди рухається веб, навчись відрізняти факт від реклами й зроби власний прогноз.',
- ok:['Порівняй сайт 2006 і 2026 року.','Перевір усі картки «Факт чи реклама?».','Запиши прогноз: яким буде веб через 5 років.'],
- h:'',c:'',j:''},
-
-{t:'Знайомство з вебсередовищем. Перша вебсторінка',
- th:"<p><b>HTML</b> (HyperText Markup Language) — мова розмітки, що описує <i>зміст</i> сторінки: заголовки, абзаци, списки. <b>CSS</b> відповідає за вигляд сторінки, а <b>JavaScript</b> — за її поведінку.</p><p><b>Тег</b> — службове слово в кутових дужках. Більшість тегів парні: є відкривальний і закривальний. Кожен HTML-документ має однакову основу: у частині <b>head</b> зберігається службова інформація, а в <b>body</b> — усе, що бачить користувач.</p>",cm:[["<!DOCTYPE html>", "Повідомляє браузеру, що це документ HTML5."], ["<html lang=\"uk\">", "Кореневий елемент; lang задає мову сторінки."], ["<head>", "Службова інформація: кодування, назва вкладки."], ["<title>", "Назва сторінки на вкладці браузера."], ["<body>", "Видимий вміст сторінки."], ["<h1> … <h6>", "Заголовки: від найважливішого до найменшого."], ["<p>", "Абзац тексту."], ["<strong>", "Важливий текст, зазвичай напівжирний."], ["<br>", "Перенесення рядка; закривального тега немає."]],
- ex:`<body>
-    <h1>Мій заголовок</h1>
-    <p>Звичайний абзац із <strong>важливою</strong> фразою.</p>
-    <p>Перший рядок<br>Другий рядок</p>
-</body>`,
- task:'Створи власну вебсторінку з нуля.',
- ok:['Напиши з нуля структуру документа: <!DOCTYPE html>, <html>, <head>, <body>. Якщо потрібна підказка — скористайся кнопкою нижче.','Додай головний заголовок <h1>.','Додай щонайменше два абзаци <p> зі вступом про себе або вигаданого героя.','Виділи важливу фразу тегом <strong>.','Задай назву сторінки в <title>.','Перевір результат у попередньому перегляді.'],
- h:'',c:'/* Стилі додаватимемо з уроку 6 */',j:'// Код JavaScript з\'явиться з уроку 11'},
-
-{t:'Структура сторінки: семантичні блоки',
- th:"<p><b>Семантичний тег</b> пояснює, <i>чим</i> є частина сторінки: шапка, меню, основний зміст. Тег <b>div</b> не пояснює нічого — це просто коробка.</p><p>Вигляд сторінки від цього не зміниться, але її краще зрозуміють пошукові системи, екранні читачі й інші розробники.</p><p><b>Якір</b> — посилання на місце цієї ж сторінки: адреса <i>#rozklad</i> веде до елемента з id=\"rozklad\".</p>",cm:[["<header>", "Шапка: назва сайту, логотип."], ["<nav>", "Меню з посиланнями."], ["<main>", "Основний зміст. На сторінці лише один."], ["<section>", "Розділ зі своїм заголовком."], ["<article>", "Самостійний матеріал: новина, картка, відгук."], ["<footer>", "Підвал: контакти, автор."], ["id=\"rozklad\"", "Унікальна назва елемента."], ["<a href=\"#rozklad\">", "Перехід до елемента з таким id."]],
- ex:`<header>
-    <h1>Шкільна бібліотека</h1>
-    <nav>
-        <a href="#novynky">Новинки</a>
-        <a href="#hodyny">Години роботи</a>
-    </nav>
-</header>
-
-<main>
-    <section id="novynky">
-        <h2>Новинки</h2>
-        <p>Десять нових книг.</p>
-    </section>
-    <section id="hodyny">
-        <h2>Години роботи</h2>
-        <p>Щодня з 9:00 до 16:00.</p>
-    </section>
-</main>
-
-<footer>
-    <p>Кабінет 12</p>
-</footer>`,
- task:'Сторінка гуртка зібрана з однакових div. Заміни їх на теги, які пояснюють зміст.',
- ok:['Шапка <header> із заголовком <h1>.','Меню <nav> із трьома посиланнями на розділи сторінки (#…).','Один <main>, а в ньому три розділи <section> із заголовками <h2>.','Кожне посилання меню веде до розділу з таким самим id.','Підвал <footer>.'],
- h:D('Гурток робототехніки','    <div>\n        <h1>Гурток робототехніки</h1>\n        <div>\n            <a href="">Чим займаємося</a>\n            <a href="">Розклад</a>\n            <a href="">Як записатися</a>\n        </div>\n    </div>\n\n    <div>\n        <div>\n            <h2>Чим займаємося</h2>\n            <p>Збираємо роботів і пишемо для них програми.</p>\n        </div>\n        <div>\n            <h2>Розклад</h2>\n            <p>Вівторок і четвер, 15:00.</p>\n        </div>\n        <div>\n            <h2>Як записатися</h2>\n            <p>Підійди до вчителя інформатики.</p>\n        </div>\n    </div>\n\n    <div>\n        <p>Кабінет 21</p>\n    </div>'),c:'',j:''},
-
-{t:'Структурування контенту: списки, посилання та зображення',
- th:"<p><b>Список</b> — набір пов'язаних пунктів: маркований (без порядку) або нумерований.</p><p><b>Атрибут</b> — додаткове налаштування тега у вигляді <i>назва=\"значення\"</i>.</p><p><b>Гіперпосилання</b> — елемент, який веде на іншу сторінку чи ресурс. Для зображень важливий <b>альтернативний текст</b>: його озвучують екранні читачі, а браузер показує, якщо картинка не завантажилась.</p>",cm:[["<ul>", "Маркований список."], ["<ol>", "Нумерований список."], ["<li>", "Пункт списку."], ["<a href=\"адреса\">", "Посилання; href — куди веде."], ["target=\"_blank\"", "Відкрити посилання в новій вкладці."], ["<img src=\"…\" alt=\"…\">", "Зображення; src — адреса, alt — опис."], ["width=\"200\"", "Ширина зображення в пікселях."]],
- ex:`<ol>
-    <li><a href="https://uk.wikipedia.org" target="_blank">Вікіпедія</a></li>
-    <li>Другий ресурс</li>
-</ol>
-
-<img src="https://picsum.photos/id/237/200/120" alt="Чорний цуценя" width="200">`,
- task:'Створи сторінку «Мої топ-5 корисних ресурсів» з посиланнями та картками з зображеннями.',
- ok:['Нумерований список із 5 пунктів, кожен — посилання.','Принаймні 2 зображення з атрибутом alt.','Заголовок і короткий опис до сторінки.'],
- h:D('Корисні ресурси','    <h1>Мої топ-5 корисних ресурсів</h1>\n\n    <!-- Додай нумерований список із посиланнями -->\n    <ol>\n        <li></li>\n    </ol>'),c:'',j:''},
-
-{t:'Таблиці та форми введення даних',
- th:"<p><b>Таблиця</b> подає дані у рядках і стовпцях. <b>Форма</b> збирає дані від користувача.</p><p><b>Валідація</b> — перевірка введених даних до надсилання. Браузер може виконати її автоматично завдяки спеціальним атрибутам.</p>",cm:[["<table>", "Таблиця."], ["<tr>", "Рядок таблиці."], ["<th>", "Комірка-заголовок."], ["<td>", "Комірка з даними."], ["<form>", "Форма для збору даних."], ["<label>", "Підпис до поля вводу."], ["<input type=\"…\">", "Поле вводу: text, email, number, checkbox."], ["<select> <option>", "Випадаючий список і його варіанти."], ["<button>", "Кнопка."], ["required, min, max", "Атрибути валідації: обов'язкове поле, межі значень."]],
- ex:`<table border="1">
-    <tr>
-        <th>Ім'я</th>
-        <th>Клас</th>
-    </tr>
-    <tr>
-        <td>Олена</td>
-        <td>10</td>
-    </tr>
-</table>
-
-<form>
-    <label>Email: <input type="email" required></label>
-    <button>Надіслати</button>
-</form>`,
- task:'Створи форму реєстрації на шкільний ІТ-турнір.',
- ok:['Поля: ім\'я, email, клас (select), гра (select).','Усі поля обов\'язкові (required).','Кнопка «Зареєструватися».','Таблиця розкладу турніру з щонайменше 3 рядками.'],
- h:D('Реєстрація на турнір','    <h1>ІТ-турнір</h1>\n\n    <form>\n        <!-- Додай поля форми -->\n    </form>'),c:'',j:''},
-
-{t:'CSS-селектори та підключення стилів',
- th:"<p><b>CSS</b> (Cascading Style Sheets) — мова стилів, що задає вигляд елементів. <b>Селектор</b> вказує, до яких елементів застосувати правило, а <b>декларація</b> — пара «властивість: значення».</p><p>Стилі можна підключити трьома способами: <b>inline</b> (прямо в тезі), <b>internal</b> (у тезі style в head) і <b>external</b> (окремий файл). Вкладка CSS у редакторі працює як зовнішній файл.</p>",cm:[["style=\"color: red\"", "Inline-стиль в атрибуті тега."], ["<style> … </style>", "Internal-стилі всередині head."], ["<link rel=\"stylesheet\" href=\"style.css\">", "Підключення зовнішнього файлу."], ["p { }", "Селектор елемента: усі абзаци."], [".card { }", "Селектор класу (class=\"card\")."], ["#main { }", "Селектор id: унікальний елемент."], ["color, background", "Колір тексту та фон."], ["font-size, font-family", "Розмір і гарнітура шрифту."], ["margin, padding", "Зовнішній і внутрішній відступи."]],
- ex:`body {
-    font-family: Arial, sans-serif;
-    background: #f4f0ff;
-}
-
-h1 {
-    color: #5b4bb7;
-}
-
-.note {
-    padding: 10px;
-    background: white;
-}`,
- task:'Оформ сторінку-профіль, створену в уроці 2.',
- ok:['Твій HTML з уроку 2 уже перенесено в редактор (якщо урок 2 ще не виконано — відкрито шаблон сторінки-профілю).','Змінений колір і шрифт тексту.','Фон сторінки.','Стиль для класу (додай class до свого тега в HTML).','Відступи між абзацами.'],
- h:D('Мій профіль','    <h1>Привіт, я Олена</h1>\n    <p class="intro">Я навчаюся у 10 класі й вивчаю вебпрограмування.</p>\n    <p>Моя улюблена мова — <strong>HTML</strong>.</p>'),
- c:'/* Оформи сторінку тут */\nbody {\n    \n}\n\nh1 {\n    \n}\n\np {\n    \n}',j:''},
-
-{t:'Блокова модель та позиціювання',
- th:"<p>Кожен елемент сторінки — це прямокутна «коробка» (<b>блокова модель</b>): вміст, навколо нього внутрішній відступ, рамка та зовнішній відступ.</p><p><b>Блокові</b> елементи (div, p) займають весь рядок, <b>рядкові</b> (span, a) — лише власний вміст. <b>Позиціювання</b> визначає, де саме розміщується елемент.</p>",cm:[["width, height", "Розміри вмісту."], ["padding", "Внутрішній відступ."], ["border", "Рамка."], ["margin", "Зовнішній відступ; auto центрує блок."], ["box-sizing: border-box", "Ширина включає padding і border."], ["display: block / inline", "Блоковий або рядковий елемент."], ["position: relative / absolute", "Спосіб позиціювання елемента."], ["border-radius", "Заокруглення кутів."], ["box-shadow", "Тінь елемента."]],
- ex:`* {
-    box-sizing: border-box;
-}
-
-.card {
-    width: 260px;
-    padding: 16px;
-    margin: 20px auto;
-    border: 1px solid #ccc;
-    border-radius: 14px;
-}`,
- task:'Створи охайну картку товару або профілю.',
- ok:['Задана ширина, padding, border і border-radius.','Картка по центру (margin: auto).','Тінь (box-shadow).','Використано box-sizing.'],
- h:D('Картка','    <div class="card">\n        <h2>Назва</h2>\n        <p>Короткий опис товару або людини.</p>\n        <span class="price">199 грн</span>\n    </div>'),
- c:'* {\n    box-sizing: border-box;\n}\n\nbody {\n    font-family: sans-serif;\n}\n\n.card {\n    \n}',j:''},
-
-{t:'Сучасне компонування: Flexbox',
- th:"<p><b>Flexbox</b> — сучасна модель компонування: контейнер розташовує дочірні елементи вздовж <b>головної осі</b> (за замовчуванням горизонтальної), а перпендикулярна до неї — <b>поперечна вісь</b>.</p>",cm:[["display: flex", "Робить елемент гнучким контейнером."], ["justify-content", "Вирівнювання вздовж головної осі."], ["align-items", "Вирівнювання вздовж поперечної осі."], ["flex-wrap: wrap", "Дозволяє переносити елементи на новий рядок."], ["gap", "Проміжок між елементами."], ["flex: 1 1 200px", "Як елемент росте, стискається та яка його базова ширина."]],
- ex:`.gallery {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    justify-content: center;
-}
-
-.item {
-    flex: 1 1 200px;
-}`,
- task:'Створи адаптивну галерею карток проєктів.',
- ok:['Контейнер із display: flex і gap.','Не менше 4 карток.','Картки переносяться на новий рядок при звуженні вікна.'],
- h:D('Галерея','    <h1>Мої проєкти</h1>\n    <div class="gallery">\n        <div class="item">Проєкт 1</div>\n        <div class="item">Проєкт 2</div>\n        <div class="item">Проєкт 3</div>\n    </div>'),
- c:'body {\n    font-family: sans-serif;\n    padding: 16px;\n}\n\n.gallery {\n    \n}\n\n.item {\n    padding: 24px;\n    background: rgba(139, 127, 208, 0.25);\n    border-radius: 12px;\n}',j:''},
-
-{t:'CSS-анімації, переходи та адаптивність',
- th:"<p><b>Перехід</b> (transition) робить зміну стилю плавною. <b>Анімація</b> описує кілька кадрів. <b>Адаптивність</b> — здатність сторінки підлаштовуватись під розмір екрана; для цього використовують <b>медіазапити</b>.</p>",cm:[["transition: transform .2s", "Плавна зміна властивості за 0,2 с."], ["transform: scale(1.1)", "Зміна масштабу, також translate, rotate."], [":hover", "Стан при наведенні курсора."], ["@keyframes назва { }", "Опис кадрів анімації."], ["animation: назва 2s infinite", "Запуск анімації."], ["@media (max-width: 768px) { }", "Стилі лише для екранів вужчих за 768 px."]],
- ex:`.btn {
-    transition: transform .2s;
-}
-
-.btn:hover {
-    transform: scale(1.08);
-}
-
-@keyframes pulse {
-    50% { opacity: .5; }
-}
-
-@media (max-width: 768px) {
-    .gallery { flex-direction: column; }
-}`,
- task:'Створи анімовану кнопку заклику до дії та адаптуй галерею для мобільних екранів.',
- ok:['Кнопка змінюється при наведенні (transition + transform).','Є анімація @keyframes.','Є @media (max-width: 768px), що змінює макет.'],
- h:D('Анімація','    <button class="cta">Приєднатися</button>\n    <div class="gallery">\n        <div class="item">1</div>\n        <div class="item">2</div>\n        <div class="item">3</div>\n    </div>'),
- c:'body {\n    font-family: sans-serif;\n    padding: 16px;\n}\n\n.cta {\n    padding: 12px 28px;\n    border: 0;\n    border-radius: 10px;\n    background: #8b7fd0;\n    color: white;\n}\n\n.gallery {\n    display: flex;\n    gap: 12px;\n    margin-top: 20px;\n}\n\n.item {\n    flex: 1;\n    padding: 24px;\n    background: rgba(139, 127, 208, 0.25);\n}\n\n/* Додай :hover, @keyframes та @media */',j:''},
-
-{t:'Сучасний CSS: змінні, контраст, темна тема та Grid',
- th:"<p><b>Змінна CSS</b> зберігає значення, наприклад колір. Змінюєш його в одному місці — оновлюється вся сторінка.</p><p><b>Контраст</b> — різниця яскравості тексту й фону. Для звичайного тексту потрібно щонайменше <b>4,5 : 1</b>, інакше його важко читати.</p><p><b>Темна тема</b> — ті самі змінні з іншими значеннями. Браузер вмикає їх, коли темну тему обрано на пристрої.</p><p><b>Grid</b> — сітка з рядків і стовпців. Flexbox зручний для одного ряду, Grid — для всього макета.</p>",cm:[[":root { --text: #1f1f25; }", "Оголошення змінної для всієї сторінки."], ["color: var(--text)", "Використання змінної."], ["@media (prefers-color-scheme: dark)", "Стилі для темної теми пристрою."], ["display: grid", "Робить елемент сіткою."], ["grid-template-columns: 1fr 1fr", "Два однакові стовпці."], ["repeat(auto-fit, minmax(180px, 1fr))", "Стільки стовпців, скільки вміститься."], ["gap: 16px", "Проміжок між клітинками."]],
- ex:`:root {
-    --bg: #ffffff;
-    --text: #1f1f25;
-    --accent: #c93f18;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg: #1f1f25;
-        --text: #f2f2f5;
-        --accent: #ff8a6e;
-    }
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-}
-
-.menu {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-}`,
- task:'Онови сторінку кав\'ярні: винеси кольори у змінні, додай темну тему й сітку.',
- ok:['У :root є змінні --bg, --text і --accent.','Кольори сторінки взято зі змінних: var(…) щонайменше тричі.','Є темна тема: @media (prefers-color-scheme: dark) з новими --bg і --text.','Контраст --text і --bg не менший за 4,5 : 1 в обох темах.','Меню — сітка: display: grid і grid-template-columns.'],
- h:D('Кав\'ярня','    <h1>Кав\'ярня «Зерно»</h1>\n    <p>Варимо каву й печемо круасани щоранку.</p>\n\n    <div class="menu">\n        <div class="item"><h2>Еспресо</h2><p>45 грн</p></div>\n        <div class="item"><h2>Лате</h2><p>65 грн</p></div>\n        <div class="item"><h2>Какао</h2><p>60 грн</p></div>\n        <div class="item"><h2>Круасан</h2><p>55 грн</p></div>\n    </div>'),
- c:':root {\n    /* Оголоси тут --bg, --text і --accent */\n    \n}\n\n/* Додай темну тему */\n\n\nbody {\n    font-family: sans-serif;\n    padding: 24px;\n    background: #ffffff;\n    color: #b9b9c4; /* цей текст важко читати */\n}\n\nh1 {\n    color: #c93f18;\n}\n\n.menu {\n    /* Зроби сітку */\n    \n}\n\n.item {\n    padding: 16px;\n    border: 2px solid #c93f18;\n    border-radius: 12px;\n}',j:''},
-
-{t:'Змінні, типи даних та взаємодія з користувачем',
- th:"<p><b>Змінна</b> — іменована комірка пам'яті. <b>Тип даних</b> визначає, що в ній зберігається: текст (string), число (number) чи логічне значення (boolean).</p><p><b>DOM</b> — «дерево» елементів сторінки, яким керує JavaScript. Через нього скрипт змінює вміст сторінки.</p>",cm:[["let x = 5", "Змінна, значення якої можна змінювати."], ["const name = \"Оля\"", "Стала: значення не змінюється."], ["console.log(x)", "Вивід у консоль браузера."], ["alert(\"текст\")", "Повідомлення у вікні."], ["prompt(\"Питання\")", "Запит тексту в користувача."], ["document.querySelector(\"#id\")", "Пошук елемента на сторінці."], ["elem.textContent = \"…\"", "Змінити текст елемента."], ["elem.innerHTML = \"…\"", "Змінити вміст як HTML."]],
- ex:`const name = prompt("Як тебе звати?");
-let age = 16;
-const isStudent = true;
-
-console.log(name, age, isStudent);
-document.querySelector("#out").textContent = "Привіт, " + name + "!";`,
- task:'Створи інтерактивну програму-привітання.',
- ok:['Запитай ім\'я через prompt.','Збережи його у змінній.','Виведи привітання на сторінку через textContent.'],
- h:D('Привітання','    <h1 id="out">Привіт!</h1>'),c:'body {\n    font-family: sans-serif;\n    text-align: center;\n    padding: 40px;\n}',
- j:'// Запитай ім\'я та покажи привітання\nconst out = document.querySelector("#out");\n\n'},
-
-{t:'Події та робота з DOM',
- th:"<p><b>Подія</b> — це дія користувача або браузера: клік, введення, натискання клавіші. <b>Обробник події</b> — функція, яка виконується, коли подія настала.</p>",cm:[["document.querySelector()", "Знаходить елемент за CSS-селектором."], ["addEventListener(\"click\", f)", "Підписує функцію f на подію click."], ["function () { }", "Функція — іменований блок коду."], ["classList.toggle(\"dark\")", "Додає або прибирає клас."], ["elem.textContent", "Читання або зміна тексту."]],
- ex:`const btn = document.querySelector("#btn");
-
-btn.addEventListener("click", function () {
-    document.body.classList.toggle("dark");
-});`,
- task:'Реалізуй перемикач світлої/темної теми у власному міні-проєкті.',
- ok:['Кнопка перемикає клас dark на body.','У CSS є стилі для .dark.','Текст кнопки змінюється залежно від теми.'],
- h:D('Тема','    <h1>Мій міні-проєкт</h1>\n    <p>Натисни на кнопку, щоб змінити тему.</p>\n    <button id="btn">Темна тема</button>'),
- c:'body {\n    font-family: sans-serif;\n    padding: 30px;\n    background: #fff;\n    color: #222;\n}\n\nbody.dark {\n    \n}',j:'const btn = document.querySelector("#btn");\n\n// Додай addEventListener\n'},
-
-{t:'Умови та розгалуження',
- th:"<p><b>Умова</b> дозволяє програмі обирати, яку дію виконати. <b>Логічний оператор</b> поєднує умови. Значення з поля вводу завжди приходить як рядок, тому його перетворюють на число та перевіряють.</p>",cm:[["if (умова) { }", "Виконується, якщо умова істинна."], ["else if / else", "Додаткова умова / усі інші випадки."], ["===, !==", "Строго дорівнює / не дорівнює."], ["<, >, <=, >=", "Порівняння чисел."], ["&&, ||, !", "І, або, не."], ["Number(рядок)", "Перетворення рядка на число."], ["isNaN(x)", "true, якщо x — не число."], ["Math.floor(Math.random() * 100)", "Випадкове ціле число від 0 до 99."]],
- ex:`const n = Number(input.value);
-
-if (isNaN(n)) {
-    msg.textContent = "Введи число";
-} else if (n > secret) {
-    msg.textContent = "Менше";
-} else {
-    msg.textContent = "Більше";
-}`,
- task:'Заверш гру «Вгадай число».',
- ok:['Перевір, що введено число від 1 до 100.','Підказки «Більше» / «Менше».','Повідомлення про перемогу.'],
- h:D('Вгадай число','    <h1>Вгадай число від 1 до 100</h1>\n    <input id="num" type="number">\n    <button id="go">Перевірити</button>\n    <p id="msg"></p>'),
- c:'body {\n    font-family: sans-serif;\n    padding: 30px;\n}',
- j:'const secret = Math.floor(Math.random() * 100) + 1;\nconst input = document.querySelector("#num");\nconst msg = document.querySelector("#msg");\n\ndocument.querySelector("#go").addEventListener("click", function () {\n    const n = Number(input.value);\n\n    // Додай умови if / else if / else\n});'},
-
-{t:'Масиви та цикли',
- th:"<p><b>Масив</b> — впорядкований список значень; кожне має <b>індекс</b> (нумерація з нуля). <b>Цикл</b> повторює дії. Нові елементи на сторінці створюють з коду та додають у DOM.</p>",cm:[["const a = [\"a\", \"b\"]", "Створення масиву."], ["a[0], a.length", "Перший елемент і довжина масиву."], ["a.push(x)", "Додає елемент у кінець масиву."], ["for (let i = 0; i < n; i++)", "Цикл із лічильником."], ["while (умова)", "Цикл, поки умова істинна."], ["document.createElement(\"li\")", "Створює елемент."], ["list.append(li)", "Додає елемент у список на сторінці."], ["li.remove()", "Видаляє елемент зі сторінки."]],
- ex:`const items = ["HTML", "CSS", "JS"];
-
-for (let i = 0; i < items.length; i++) {
-    const li = document.createElement("li");
-    li.textContent = items[i];
-    list.append(li);
-}`,
- task:'Створи працюючий To-Do List із додаванням і видаленням завдань.',
- ok:['Додавання завдання з поля вводу.','Кнопка видалення біля кожного завдання.','Порожні завдання не додаються.'],
- h:D('To-Do','    <h1>Мої завдання</h1>\n    <input id="task" placeholder="Нове завдання">\n    <button id="add">Додати</button>\n    <ul id="list"></ul>'),
- c:'body {\n    font-family: sans-serif;\n    padding: 30px;\n}\n\nli {\n    margin: 6px 0;\n}',
- j:'const input = document.querySelector("#task");\nconst list = document.querySelector("#list");\n\ndocument.querySelector("#add").addEventListener("click", function () {\n    const text = input.value.trim();\n    if (text === "") return;\n\n    const li = document.createElement("li");\n    li.textContent = text + " ";\n\n    // Створи кнопку видалення і додай її до li\n\n    list.append(li);\n    input.value = "";\n});'},
-
-{t:'Пошук помилок, код від ШІ та збереження даних',
- th:"<p><b>Синтаксична помилка</b> — код записано неправильно, він не запускається. <b>Помилка виконання</b> — код зупиняється на певному рядку. <b>Логічна помилка</b> — усе працює, але результат неправильний, і браузер про неї мовчить.</p><p><b>ШІ-помічник</b> пише код швидко й упевнено, але помиляється в назвах, умовах і типах даних. Правило просте: не здавай код, який не можеш пояснити.</p><p><b>localStorage</b> — пам'ять браузера для сайту. Дані лишаються після оновлення сторінки. Там усе зберігається як текст, тому число повертають через Number().</p>",cm:[["console.log(x)", "Показує значення: перевір, що насправді в змінній."], ["x is not defined", "Немає змінної з такою назвою: перевір написання."], ["Cannot read properties of null", "Елемент не знайдено: перевір селектор."], ["=, ===", "= записує значення, === порівнює."], ["\"1\" + 1", "Дорівнює \"11\": текст склеюється, а не додається."], ["localStorage.setItem(\"count\", 5)", "Зберегти значення."], ["localStorage.getItem(\"count\")", "Прочитати; якщо нічого немає — null."], ["Number(null)", "Дорівнює 0, тож лічильник почнеться з нуля."]],
- ex:`let visits = Number(localStorage.getItem("visits"));
-
-visits = visits + 1;
-localStorage.setItem("visits", visits);
-
-console.log("Відвідувань:", visits);`,
- task:'ШІ-помічник написав лічильник випитої води й припустився чотирьох помилок. Знайди їх і додай збереження.',
- ok:['Кнопку знайдено за правильним id.','Клік працює: назву події написано без помилки.','Лічильник додає число 1, а не текст.','Умова порівнює, а не записує значення.','Кількість склянок зберігається в localStorage і читається звідти під час запуску.'],
- h:D('Лічильник води','    <h1>Вода за сьогодні</h1>\n    <p id="count">0 із 8 склянок</p>\n    <button id="add">Випив склянку</button>\n    <p id="msg"></p>'),
- c:'body {\n    font-family: sans-serif;\n    text-align: center;\n    padding: 30px;\n}\n\n#count {\n    font-size: 32px;\n}\n\nbutton {\n    padding: 12px 24px;\n    border: 0;\n    border-radius: 10px;\n    background: #c93f18;\n    color: white;\n    font-size: 16px;\n}',
- j:'// Цей код написав ШІ-помічник. Тут 4 помилки.\nconst countEl = document.querySelector("#count");\nconst addBtn = document.querySelector("#ad");\nconst msg = document.querySelector("#msg");\n\nlet count = 0;\n\nfunction show() {\n    countEl.textContent = count + " із 8 склянок";\n    if (count = 8) {\n        msg.textContent = "Норму виконано!";\n    }\n}\n\naddBtn.addEventListener("clik", function () {\n    count = count + "1";\n    show();\n});\n\nshow();\n\n// 5. Додай збереження: localStorage.setItem і localStorage.getItem\n'},
-
-{t:'Підсумковий проєкт: інтерактивна гра «Швидкий клік»',
- th:"<p><b>Стан гри</b> — дані про поточну ситуацію (очки, час). <b>Таймер</b> викликає функцію через однакові проміжки часу. У фінальному проєкті ви поєднуєте HTML (структура), CSS (вигляд) і JavaScript (логіка).</p>",cm:[["setInterval(f, 1000)", "Викликає f щосекунди; повертає id таймера."], ["clearInterval(id)", "Зупиняє таймер."], ["score++", "Збільшує змінну на 1."], ["elem.disabled = true", "Вимикає кнопку."], ["elem.textContent = …", "Виводить текст на сторінку."]],
- ex:`let time = 10;
-const id = setInterval(function () {
-    time--;
-    if (time === 0) {
-        clearInterval(id);
-    }
-}, 1000);`,
- task:'Заверш гру: 10 секунд, кнопка старту, таймер, лічильник, результат і перезапуск.',
- ok:['Гра триває рівно 10 секунд.','Клики зараховуються лише під час гри.','Після завершення видно результат, а кнопка дозволяє почати знову.'],
- h:D('Швидкий клік','    <h1>Швидкий клік</h1>\n    <p>Час: <span id="time">10</span> с · Очки: <span id="score">0</span></p>\n    <button id="start">Старт</button>\n    <button id="hit" disabled>Клік!</button>\n    <p id="result"></p>'),
- c:'body {\n    font-family: sans-serif;\n    text-align: center;\n    padding: 24px;\n}\n\nbutton {\n    padding: 14px 28px;\n    margin: 6px;\n    border: 0;\n    border-radius: 12px;\n    background: #8b7fd0;\n    color: white;\n    font-size: 18px;\n}\n\nbutton:disabled {\n    opacity: .4;\n}',
- j:'const timeEl = document.querySelector("#time");\nconst scoreEl = document.querySelector("#score");\nconst startBtn = document.querySelector("#start");\nconst hitBtn = document.querySelector("#hit");\nconst result = document.querySelector("#result");\n\nlet score = 0;\nlet time = 10;\nlet timerId = null;\n\nfunction show() {\n    timeEl.textContent = time;\n    scoreEl.textContent = score;\n}\n\n// 1. Напиши функцію endGame(): зупини таймер (clearInterval),\n//    вимкни кнопку «Клік!», увімкни «Старт» і покажи результат у #result.\n\n\n// 2. Додай обробник кліку на кнопку «Старт» (startBtn):\n//    скинь score і time, увімкни «Клік!», запусти setInterval,\n//    який щосекунди зменшує time й викликає endGame(), коли час вийшов.\n\n\n// 3. Додай обробник кліку на кнопку «Клік!» (hitBtn):\n//    збільшуй score і оновлюй екран через show().\n'}
-];
-
 /* ---------- стан і сховище ---------- */
 const K='wpc:';
 /* шкільний режим: прогрес у sessionStorage (зникає після закриття браузера) */
@@ -298,8 +18,10 @@ const store={
  set(k,v){try{ST.setItem(K+k,JSON.stringify(v))}catch(e){}},
  del(k){try{ST.removeItem(K+k)}catch(e){}}
 };
-/* Грудень 2026: стало 16 уроків замість 12. Старі номери переводимо в нові, щоб прогрес, код і здані роботи не загубилися. */
+/* Спершу 12 уроків стали 16-ма, потім 36-ма (за навчальною програмою). Старі номери переводимо в нові, щоб прогрес, код і здані роботи не загубилися. */
 const N=LESSONS.length,P=N,OLD=[1,3,4,5,6,7,8,10,11,12,13,15,16];
+const O16=[[0],[2],[3],[4,5],[6,7],[8,9],[10,11],[12],[13,16],[17],[18,19],[20,21],[22,23],[24,25],[26],[27],[36]]; // який урок з 16 → які з 36
+const C16=[0,2,3,4,7,8,10,12,16,17,18,21,23,25,26,27,36]; // куди переїхав код
 (()=>{
  if(!ST||store.get('ver',1)>=2)return;
  const c=store.get('cur',null),d=store.get('done',null),mv=[];
@@ -310,6 +32,24 @@ const N=LESSONS.length,P=N,OLD=[1,3,4,5,6,7,8,10,11,12,13,15,16];
  if(Number.isInteger(c)&&(c>0||mv.length||(d&&d.length)))store.set('cur',OLD[c]??0);
  store.set('ver',2);
 })();
+(()=>{
+ if(!ST||store.get('ver',1)>=3)return;
+ const c=store.get('cur',null),d=store.get('done',null),mv=[];
+ keysOf(ST).forEach(k=>{const m=/^(code|sub):(\d+)(:[hcj])?$/.exec(k.slice(K.length));if(!m)return;
+  const v=ST.getItem(k);try{ST.removeItem(k)}catch(e){}
+  if(m[1]==='code'){if(C16[m[2]]!==undefined)mv.push(['code:'+C16[m[2]]+m[3],v])}else (O16[m[2]]||[]).forEach(i=>mv.push(['sub:'+i,v]))});
+ mv.forEach(x=>{try{ST.setItem(K+x[0],x[1])}catch(e){}});
+ if(Array.isArray(d))store.set('done',[...new Set(d.flatMap(i=>O16[i]||[]))]);
+ if(Number.isInteger(c)&&O16[c])store.set('cur',O16[c][0]);
+ store.set('ver',3);
+})();
+/* профіль: теми завдань і стартовий код */
+let prof=store.get('prof','');if(!PROFILES.some(p=>p[0]===prof))prof='';
+const val=(f,v)=>typeof f==='function'?f(v):f;
+const les=(i,pr)=>{const l=LESSONS[i],v=l.v?l.v[pr||prof]||l.v.lit:{};
+ return Object.assign({},l,{v,task:val(l.task,v),h:val(l.h,v),c:val(l.c,v),j:val(l.j,v),ok:l.ok.map(o=>val(o[0],v)),ru:l.ok.map(o=>o[1])})};
+const isEd=i=>i<N&&!LESSONS[i].kind;
+const note=k=>String(store.get('n:'+k,'')||'');
 let cur=store.get('cur',0),lang='h',done=store.get('done',[]);
 if(!(cur>=0&&cur<=P))cur=0;
 const $=s=>document.querySelector(s);
@@ -386,11 +126,14 @@ function hlJs(s){
 const HL={h:hlHtml,c:hlCss,j:hlJs};
 
 /* ---------- код ---------- */
-const codeKey=(i,l)=>i===P?'code:p'+plv+':'+l:'code:'+i+':'+l;
-const starter=(i,l)=>i===P?pStarter(l):LESSONS[i][l];
+/* уроки «Афіші» і проєкту продовжують одну роботу; код звичайних уроків окремий для кожного профілю */
+const baseOf=i=>LESSONS[i].same??i;
+const oldKey=(i,l)=>'code:'+baseOf(i)+':'+l;
+const codeKey=(i,l)=>i===P?'code:p'+plv+':'+l:oldKey(i,l)+(LESSONS[i].pr?'':':'+prof);
+const starter=(i,l)=>i===P?pStarter(l):les(baseOf(i))[l];
 let shared=null;
-/* Сторінка з уроку 2 переноситься в урок 6, лише якщо в ній уже є вміст;
-   порожній каркас (урок 2 не виконано) — тоді береться шаблон уроку 6. */
+/* Сторінка з уроку 3 переноситься в урок 9, лише якщо в ній уже є вміст;
+   порожній каркас (урок 3 не виконано) — тоді береться шаблон уроку 9. */
 const hasBody=src=>{
  if(typeof src!=='string'||!src.trim())return false;
  const m=src.match(/<body[^>]*>([\s\S]*?)(<\/body>|$)/i),b=(m?m[1]:src).replace(/<!--[\s\S]*?-->/g,'');
@@ -399,7 +142,8 @@ const hasBody=src=>{
 const getCode=(i,l)=>{
  if(shared)return shared[l]||'';
  const v=store.get(codeKey(i,l),null);if(v!==null)return v;
- if(i===5&&l==='h'){const p=store.get(codeKey(1,'h'),'');if(hasBody(p))return p}
+ if(i<P){const o=store.get(oldKey(i,l),null);if(o!==null)return o; // код, написаний до появи профілів
+  const f=LESSONS[i].from;if(f!==undefined&&l==='h'){const p=getCode(f,'h');if(hasBody(p))return p}}
  return starter(i,l);
 };
 let gutN=0,pend=null,saveT=0;
@@ -416,7 +160,7 @@ function loadEditor(){flushSave();ta.value=getCode(cur,lang);updateGutter();ta.s
  ta.setAttribute('aria-label','Код '+{h:'HTML',c:'CSS',j:'JavaScript'}[lang]);}
 ta.addEventListener('scroll',()=>{gut.scrollTop=ta.scrollTop;hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft});
 new ResizeObserver(()=>{gut.scrollTop=ta.scrollTop}).observe(ta);
-ta.addEventListener('input',()=>{pend=[codeKey(cur,lang),ta.value];clearTimeout(saveT);saveT=setTimeout(flushSave,250);updateGutter();schedule();clearTimeout(chkT);chkT=setTimeout(()=>evalChecks(true),600)});
+ta.addEventListener('input',()=>{edited=true;pend=[codeKey(cur,lang),ta.value];clearTimeout(saveT);saveT=setTimeout(flushSave,250);updateGutter();schedule();clearTimeout(chkT);chkT=setTimeout(()=>evalChecks(true),600)});
 ta.addEventListener('keydown',e=>{
  if(ta.readOnly)return;
  const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value;
@@ -861,17 +605,26 @@ function themeBase(){
    Повідомлення про помилки показуємо внизу сторінки. */
 const lsMem={};
 const boot=()=>'<script>(()=>{let d='+JSON.stringify(lsMem[cur]||{}).replace(/</g,'\\u003c')+';const s=()=>parent.postMessage({lw:"ls",d},"*"),o={getItem:k=>Object.hasOwn(d,k)?d[k]:null,setItem(k,v){d[k]=String(v);s()},removeItem(k){delete d[k];s()},clear(){d={};s()},key:i=>Object.keys(d)[i]??null,get length(){return Object.keys(d).length}};try{Object.defineProperty(window,"localStorage",{value:o})}catch(e){}'+
- 'let n=0;addEventListener("error",e=>{if(!e.message||n++>2)return;const p=document.createElement("pre");p.style.color="#c0392b";p.style.whiteSpace="pre-wrap";p.textContent="Помилка: "+e.message.replace(/^Uncaught (\\w*Error: )?/,"");(document.body||document.documentElement).append(p)})})()<\/script>';
-addEventListener('message',e=>{if(e.source===pv.contentWindow&&e.data&&e.data.lw==='ls'&&e.data.d&&typeof e.data.d==='object')lsMem[cur]=e.data.d});
+ 'const w=()=>parent.postMessage({lw:"w",sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth},"*");addEventListener("load",()=>setTimeout(w,60));addEventListener("resize",w);let n=0;addEventListener("error",e=>{if(e.message)parent.postMessage({lw:"err"},"*");if(!e.message||n++>2)return;const p=document.createElement("pre");p.style.color="#c0392b";p.style.whiteSpace="pre-wrap";p.textContent="Помилка: "+e.message.replace(/^Uncaught (\\w*Error: )?/,"");(document.body||document.documentElement).append(p)})})()<\/script>';
+/* pvW — чи вміщається сторінка на 360 px (null — ще не перевіряли), pvErr — чи були помилки в JavaScript */
+let pvW=null,pvErr=null,ph360=false,edited=false;
+addEventListener('message',e=>{if(e.source!==pv.contentWindow||!e.data)return;const m=e.data;
+ if(m.lw==='ls'&&m.d&&typeof m.d==='object')lsMem[cur]=m.d;
+ else if(m.lw==='err'){pvErr=true;evalChecks(edited)}
+ else if(m.lw==='w'){if(pvErr===null)pvErr=false;if(ph360&&m.cw>=300&&m.cw<=360)pvW=m.sw<=m.cw+1;evalChecks(edited)}
+});
+function setPhone(on){ph360=on;$('#p-pv').classList.toggle('ph3',on);$('#pvP').setAttribute('aria-pressed',on)}
+$('#pvP').onclick=()=>{setPhone(!ph360);edited=true;preview()};
 function preview(){
  flushSave();
  if(cur>P)return;
- if(cur===0&&!shared)return;
+ const at=shared?shared.l:cur;if(at<N&&!isEd(at))return;
+ pvErr=null;if(ph360)pvW=null;
  let h=getCode(cur,'h');const j=getCode(cur,'j'),dk=document.documentElement.dataset.theme==='dark';
  /* темна тема учня вмикається разом із темою курсу */
  const c=getCode(cur,'c').replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/g,(m,t)=>(t==='dark')===dk?'(min-width:0px)':'(max-width:0px)');
  h=before(h,'</head>',boot()+themeBase()+'<style>\n'+c.replace(/<\/style/gi,'<\\/style')+'\n</style>\n');
- h=before(h,'</body>','<script>\ntry {\n'+j.replace(/<\/script/gi,'<\\/script')+'\n} catch (e) { document.body.insertAdjacentHTML("beforeend", "<pre style=\\"color:#c0392b\\">Помилка: " + e.message + "</pre>"); }\n<\/script>\n');
+ h=before(h,'</body>','<script>\ntry {\n'+j.replace(/<\/script/gi,'<\\/script')+'\n} catch (e) { document.body.insertAdjacentHTML("beforeend", "<pre style=\\"color:#c0392b\\">Помилка: " + e.message + "</pre>"); parent.postMessage({lw:"err"},"*"); }\n<\/script>\n');
  pv.srcdoc=h;
 }
 
@@ -893,7 +646,11 @@ $('#dl').onclick=()=>{
  a.href=u;a.download=(cur===P?'praktyka-'+(plv+1):'urok-'+(cur+1))+'.'+ext;document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Файл збережено');
 };
-$('#reset').onclick=()=>{store.del(codeKey(cur,lang));loadEditor();preview();toast('Код скинуто')};
+let rstT=0;
+$('#reset').onclick=()=>{
+ /* у проєкті один код на чотири уроки — питаємо ще раз */
+ if(cur<P&&LESSONS[cur].pr&&Date.now()-rstT>6000){rstT=Date.now();toast('Це зітре код проєкту. Щоб підтвердити, натисни ще раз');return}
+ rstT=0;pend=null;store.del(codeKey(cur,lang));if(cur<P)store.del(oldKey(cur,lang));loadEditor();preview();toast('Код скинуто')};
 $('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(b){lang=b.dataset.l;loadEditor()}};
 
 
@@ -984,8 +741,8 @@ function bonusGame(){
 function renderNav(){
  let h='',last=-1;
  LESSONS.forEach((l,i)=>{
-  if(MOD_OF[i]!==last){last=MOD_OF[i];h+='<div class="mod">'+MODS[last]+'</div>'}
-  h+='<button class="li'+(done.includes(i)?' d':'')+'" data-i="'+i+'" aria-current="'+(i===cur)+'"><b>'+CHECK+'</b><span>'+(i+1)+'. '+esc(l.t.split('.')[0])+'</span></button>';
+  if(l.m!==last){last=l.m;h+='<div class="mod">'+MODS[last]+'</div>'}
+  h+='<button class="li'+(done.includes(i)?' d':'')+'" data-i="'+i+'" aria-current="'+(i===cur)+'"><b>'+CHECK+'</b><span>'+(i+1)+'. '+esc(l.sh)+'</span></button>';
  });
  h+='<div class="mod">Практика</div><button class="li'+(pdone.length?' d':'')+'" data-i="'+P+'" aria-current="'+(cur===P)+'"><b>'+CHECK+'</b><span>Практичне завдання</span></button>';
  h+='<div class="mod">Інструменти</div><a class="li lx" href="https://whyuxavier.github.io/html-maysternia/" target="_blank" rel="noopener"><span>HTML Майстерня: писати код без уроків</span></a>';
@@ -1009,66 +766,26 @@ const contrast=(a,b)=>{
  const L=v=>{if(!v||!window.CSS||!CSS.supports('color',v))return NaN;const e=document.createElement('i');e.style.color=v;document.body.append(e);const q=getComputedStyle(e).color.match(/[\d.]+/g);e.remove();if(!q||q.length>3&&+q[3]<1)return NaN;
   const f=q.slice(0,3).map(z=>{z/=255;return z<=.03928?z/12.92:((z+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
  const x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-const AUTO={
- 2:[x=>!!x.doc.querySelector('header h1'),
-    x=>x.doc.querySelectorAll('nav a[href^="#"]').length>=3&&[...x.doc.querySelectorAll('nav a')].every(a=>/^#./.test(a.getAttribute('href')||'')),
-    x=>x.doc.querySelectorAll('main').length===1&&[...x.doc.querySelectorAll('main section')].filter(e=>e.querySelector('h2')).length>=3,
-    x=>{const l=[...x.doc.querySelectorAll('nav a[href^="#"]')].map(a=>a.getAttribute('href').slice(1));return new Set(l).size>=3&&l.every(id=>{const e=id&&x.doc.getElementById(id);return !!e&&e.localName==='section'})},
-    x=>!!x.doc.querySelector('footer')],
- 9:[x=>{const v=cssVars(x.c)[0];return !!(v['--bg']&&v['--text']&&v['--accent'])},
-    x=>(x.c.match(/var\(\s*--/g)||[]).length>=3,
-    x=>{const v=cssVars(x.c)[1];return !!(v['--bg']&&v['--text'])},
-    x=>{const [l,d]=cssVars(x.c);return contrast(l['--bg'],l['--text'])>=4.5&&contrast(d['--bg'],d['--text'])>=4.5},
-    x=>has(x.c,/display\s*:\s*grid/)&&has(x.c,/grid-template-columns\s*:/)],
- 14:[x=>has(x.j,/(querySelector\(\s*["'`]#add["'`]\s*\)|getElementById\(\s*["'`]add["'`]\s*\))/),
-     x=>has(x.j,/addEventListener\(\s*["'`]click["'`]/)&&!has(x.j,/["'`]clik["'`]/),
-     x=>has(x.j,/count\s*(\+\+|\+=\s*1\b)|\+\+count|count\s*=\s*(count\s*\+\s*1\b|1\s*\+\s*count|Number\(count\)\s*\+\s*1\b)/)&&!has(x.j,/\+=?\s*["'`]1["'`]/),
-     x=>has(x.j,/if\s*\(\s*(count\s*(===?|>=)\s*8|8\s*(===?|<=)\s*count|count\s*>\s*7)\s*\)/),
-     x=>has(x.j,/localStorage\s*\.\s*setItem\(/)&&has(x.j,/(Number|parseInt|\+)\s*\(?\s*localStorage\s*\.\s*getItem\(/)],
- 1:[x=>/<!doctype html>/i.test(x.h)&&/<html[\s>]/i.test(x.h)&&/<head[\s>]/i.test(x.h)&&/<body[\s>]/i.test(x.h),
-    x=>{const e=x.doc.querySelector('h1');return !!e&&!!e.textContent.trim()},
-    x=>[...x.doc.querySelectorAll('p')].filter(p=>p.textContent.trim()).length>=2,
-    x=>!!x.doc.querySelector('strong,b'),
-    x=>x.doc.title.trim().length>0,
-    null],
- 3:[x=>{const li=x.doc.querySelectorAll('ol li');return li.length>=5&&[...li].every(l=>l.querySelector('a[href]'))},
-    x=>[...x.doc.querySelectorAll('img')].filter(i=>(i.getAttribute('alt')||'').trim()).length>=2,
-    x=>!!x.doc.querySelector('h1,h2')&&!!x.doc.querySelector('p')],
- 4:[x=>!!x.doc.querySelector('input[type=email]')&&x.doc.querySelectorAll('select').length>=2&&!!x.doc.querySelector('input:not([type]),input[type=text]'),
-    x=>{const f=[...x.doc.querySelectorAll('input:not([type=submit]):not([type=button]):not([type=reset]),select,textarea')];return f.length>=3&&f.every(e=>e.hasAttribute('required'))},
-    x=>[...x.doc.querySelectorAll('button,input[type=submit]')].some(b=>/зареєструватися/i.test(b.textContent||b.value||'')),
-    x=>x.doc.querySelectorAll('table tr').length>=3],
- 5:[()=>true,
-    x=>has(x.c,/(^|[;{\s])color\s*:/)&&has(x.c,/font-family\s*:/),
-    x=>has(x.c,/background(-color)?\s*:/),
-    x=>[...x.c.matchAll(/\.([a-zA-Z_][\w-]*)[^{};]*\{/g)].some(m=>{try{return !!x.doc.querySelector('.'+CSS.escape(m[1]))}catch(e){return false}}),
-    x=>has(x.c,/(^|[}\s,])p\b[^{}]*\{[^}]*\b(margin|padding|line-height)/)],
- 6:[x=>['width','padding','border','border-radius'].every(p=>new RegExp('(^|[;{\\s])'+p+'\\s*:').test(x.c)),
-    x=>has(x.c,/margin\s*:[^;}]*auto/),
-    x=>has(x.c,/box-shadow\s*:/),
-    x=>has(x.c,/box-sizing\s*:/)],
- 7:[x=>has(x.c,/display\s*:\s*flex/)&&has(x.c,/\bgap\s*:/),
-    x=>{const n={};x.doc.body&&x.doc.body.querySelectorAll('[class]').forEach(e=>e.classList.forEach(k=>n[k]=(n[k]||0)+1));return Object.values(n).some(v=>v>=4)},
-    x=>has(x.c,/flex-wrap\s*:\s*wrap|flex-flow\s*:[^;}]*wrap/)],
- 8:[x=>has(x.c,/:hover/)&&has(x.c,/transition\s*:/)&&has(x.c,/transform\s*:/),
-    x=>has(x.c,/@keyframes/),
-    x=>has(x.c,/@media[^{]*max-width\s*:\s*768px/)],
- 10:[x=>has(x.j,/prompt\s*\(/),
-    x=>has(x.j,/(let|const|var)\s+\w+\s*=\s*prompt\s*\(/),
-    x=>has(x.j,/\.textContent\s*=/)],
- 11:[x=>has(x.j,/classList\.(toggle|add|remove)\(\s*["']dark["']/),
-    x=>has(x.c,/\.dark\b[^{]*\{/),
-    x=>has(x.j,/\.textContent\s*=/)&&has(x.j,/\?|\bif\s*\(/)],
- 12:[x=>has(x.j,/<\s*1\b|>\s*100\b|<=\s*0\b|>=\s*101\b/),
-    x=>has(x.j,/Більше/i)&&has(x.j,/Менше/i),
-    x=>has(x.j,/вгадав|перемог|правильно/i)],
- 13:[x=>has(x.j,/\.value/)&&has(x.j,/appendChild|\.append\(|insertAdjacentHTML|innerHTML\s*\+=/),
-     x=>has(x.j,/\.remove\(\)|removeChild|splice/),
-     x=>has(x.j,/\.trim\(\)/)&&has(x.j,/===?\s*["']["']|!\s*\w+\s*\)|\.length\s*===?\s*0|!\s*\w+\.trim\(\)/)],
- 15:[x=>has(x.j,/\b10\b/)&&has(x.j,/setInterval|setTimeout/),
-     x=>has(x.j,/if\s*\(\s*!?\s*\w*(running|playing|active|started|game|play|isOn)/i),
-     x=>has(x.j,/clearInterval/)]
-};
+const imgs=x=>[...x.doc.querySelectorAll('img')].filter(i=>(i.getAttribute('src')||'').trim());
+const fields=x=>[...x.doc.querySelectorAll('input:not([type=submit]):not([type=button]):not([type=reset]):not([type=hidden]),select,textarea')];
+const sameCls=x=>{const n={};x.doc.body&&x.doc.body.querySelectorAll('[class]').forEach(e=>e.classList.forEach(k=>n[k]=(n[k]||0)+1));return Math.max(0,...Object.values(n))};
+/* блок «Джерела»: заголовок і хоч якийсь власний текст після нього */
+const srcBlock=x=>[...x.doc.querySelectorAll('section,article,footer,div')].some(e=>{const t=e.querySelector('h2,h3');return !!t&&/джерел/i.test(t.textContent)&&e.textContent.replace(t.textContent,'').trim().length>=10});
+/* оголошення для селектора поза медіазапитами: {властивість: значення} */
+const cssOf=(c,sel)=>{
+ let out='',i=0;while(i<c.length){const a=c.indexOf('@',i);if(a<0){out+=c.slice(i);break}
+  out+=c.slice(i,a);let k=c.indexOf('{',a);const sc=c.indexOf(';',a);if(k<0||sc>=0&&sc<k){i=sc<0?c.length:sc+1;continue}
+  let n=1;k++;while(k<c.length&&n){if(c[k]==='{')n++;else if(c[k]==='}')n--;k++}i=k}
+ const o={};for(const m of out.matchAll(/([^{}]+)\{([^}]*)\}/g))if(m[1].split(',').some(q=>q.trim()===sel))for(const d of m[2].split(';')){const p=d.indexOf(':');if(p>0)o[d.slice(0,p).trim().toLowerCase()]=d.slice(p+1).trim()}
+ return o};
+const isColor=v=>!!(v&&window.CSS&&CSS.supports('color',v));
+const cssColor=(x,sel,prop)=>{
+ const o=cssOf(x.c,sel),vars=cssVars(x.c)[0];
+ let v=prop==='background'?(o['background-color']||o.background||(sel==='body'?cssColor(x,'html','background'):'')):o.color;if(!v)return sel==='h1'&&prop==='color'?cssColor(x,'body','color'):'';
+ for(let n=0;n<4&&/var\(/.test(v);n++)v=v.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/g,(m,a,b)=>vars[a]||b||'');
+ v=v.replace(/!important/,'').trim();if(isColor(v))return v;
+ return (v.match(/#[0-9a-f]{3,8}\b|(?:rgb|hsl)a?\([^)]*\)|[a-z]+/gi)||[]).find(isColor)||''};
+const bodyContrast=x=>{const t=cssColor(x,'body','color')||'#000';return contrast(cssColor(x,'body','background')||'#fff',t)};
 const stripC=s=>s.replace(/\/\*[\s\S]*?\*\//g,'');
 const stripJ=s=>s.replace(/\/\*[\s\S]*?\*\//g,'').replace(/(^|[^:"'\\])\/\/[^\n]*/g,'$1');
 const stripH=s=>s.replace(/<!--[\s\S]*?-->/g,'');
@@ -1080,26 +797,29 @@ function checkCtx(){
  let h=getCode(cur,'h');const inl=(re)=>[...h.matchAll(re)].map(m=>m[1]).join('\n');
  const c=stripC(getCode(cur,'c')+'\n'+inl(/<style[^>]*>([\s\S]*?)<\/style>/gi)),j=stripJ(getCode(cur,'j')+'\n'+inl(/<script[^>]*>([\s\S]*?)<\/script>/gi));
  h=stripH(h);let doc;try{doc=new DOMParser().parseFromString(h,'text/html')}catch(e){doc=document.implementation.createHTMLDocument('')}
- return {h,c,j,doc};
+ const at=shared?shared.l:cur;return {h,c,j,doc,v:at<N?les(at,shared&&shared.pr).v:{}};
 }
+/* пункти, які учень позначає сам */
+const manOf=i=>{const a=store.get('man:'+i,[]);return Array.isArray(a)?a:[]};
 function evalChecks(fromEdit){
  if(shared||!$('#lesson .chk'))return;
  if(cur===P){evalPractice(fromEdit);return}
  flushSave();
- const l=LESSONS[cur],rules=AUTO[cur]||[],sub=!!store.get('sub:'+cur,0);let x=null,all=true;
+ if(!isEd(cur))return;
+ const l=les(cur),rules=l.ru,man=manOf(cur),sub=!!store.get('sub:'+cur,0);let x=null,all=true;
  l.ok.forEach((o,i)=>{
-  let a=sub;if(rules[i]){a=false;x=x||checkCtx();try{a=!!rules[i](x)}catch(e){a=false}}
+  let a=sub;if(rules[i]==='m')a=man.includes(i);else if(rules[i]){a=false;x=x||checkCtx();try{a=!!rules[i](x)}catch(e){a=false}}
   const on=a,el=$('#lesson .chk input[data-c="'+i+'"]');if(el)el.checked=on;
   if(!isBonus(o)&&!on)all=false;
  });
- if(fromEdit&&all&&!chkAll&&!done.includes(cur)){done=done.concat(cur);store.set('done',done);renderNav();
-  const m=$('#mark');if(m){m.classList.add('done');m.setAttribute('aria-pressed','true');m.textContent='Виконано'}
-  toast('Усі вимоги виконано — урок завершено!')}
+ if(fromEdit&&all&&!chkAll&&!done.includes(cur)){setDone(cur);toast('Усі вимоги виконано — урок завершено!')}
  chkAll=all;
 }
+function setDone(i){done=done.concat(i);store.set('done',done);renderNav();
+ const m=$('#mark');if(m&&i===cur){m.classList.add('done');m.setAttribute('aria-pressed','true');m.textContent='Виконано'}}
 /* ---------- Практичне завдання: випадкова тема сайту, 3 рівні ---------- */
 const PLV=['Базовий','Середній','Складний'];
-const PLV_NOTE=['Уроки 2–4: текст, списки, зображення, посилання.','Уроки 2–7: + підзаголовки, обидва списки, CSS-оформлення.','Уроки 2–9: + картки, flex, анімація наведення, адаптивність.'];
+const PLV_NOTE=['Уроки 3–6: текст, списки, зображення, посилання.','Уроки 3–11: + підзаголовки, обидва списки, CSS-оформлення.','Уроки 3–17: + картки, flex, анімація наведення, адаптивність.'];
 const PREROLL=2;
 /* t — назва теми, d — що має бути на сайті, i — ідеї для вмісту */
 const TOPICS=[
@@ -1118,8 +838,24 @@ const TOPICS=[
  {t:'Як зібрати комп\'ютер',d:'Сайт-інструкція для тих, хто вперше збирає ПК.',i:['Список комплектуючих','Кроки збирання','Фото системного блока','Посилання на магазини або огляди']},
  {t:'Сортуємо сміття',d:'Сайт, що пояснює, як правильно сортувати відходи вдома й у школі.',i:['Види відходів','Що куди викидати','Фото контейнерів','Посилання на пункти прийому']},
  {t:'Шкільний гурток',d:'Сайт-запрошення до гуртка (робототехніка, малювання, театр — обери сам).',i:['Чим займаються на гуртку','Розклад занять','Фото з заняття','Посилання на форму запису']},
- {t:'Корисні сайти для навчання',d:'Добірка сайтів, які допомагають учитися.',i:['Список сайтів з описом','Для яких предметів','Скриншот одного з сайтів','Посилання на кожен сайт']}
+ {t:'Корисні сайти для навчання',d:'Добірка сайтів, які допомагають учитися.',i:['Список сайтів з описом','Для яких предметів','Скриншот одного з сайтів','Посилання на кожен сайт']},
+ {t:'Письменник рідного краю',d:'Сторінка про людину, яка писала там, де ти живеш.',i:['Коротка біографія','Список творів','Портрет з автором і ліцензією','Цитата з посиланням на джерело']},
+ {t:'Словник рідкісних слів',d:'Сайт, який повертає до життя забуті українські слова.',i:['Слова з поясненнями','Приклади речень','Ілюстрація','Посилання на словники']},
+ {t:'Стрічка часу події',d:'Сайт, де подію видно крок за кроком: що було до, під час і після.',i:['Дати по порядку','Що змінилося','Архівне зображення','Посилання на джерела']},
+ {t:'Порівняння джерел',d:'Сайт, що показує, як різні джерела розповідають про одну подію.',i:['Таблиця: хто, коли, що пише','Де джерела збігаються','Чому є розбіжності','Посилання на кожне джерело']},
+ {t:'Журнал спостережень',d:'Сайт із твоїми вимірами: погода, рослина, зірки або щось інше.',i:['Таблиця з даними','Як ти вимірював','Фото','Висновок']},
+ {t:'Калькулятор для формули',d:'Сайт, який рахує за формулою і пояснює, що вона означає.',i:['Формула і її величини','Поля для чисел','Приклад із життя','Де це використовують']},
+ {t:'Тренажер або гра',d:'Проста гра або тренажер, у який захочеться зіграти ще раз.',i:['Правила','Кнопка старту','Підрахунок очок','Найкращий результат']},
+ {t:'Каталог із пошуком',d:'Сайт, у якому легко знайти потрібне: книги, деталі, ігри чи фільми.',i:['Картки з описами','Поле пошуку','Скільки знайдено','Посилання на подробиці']},
+ {t:'Портфоліо',d:'Сайт із найкращими роботами або досягненнями.',i:['Хто ти і що вмієш','Галерея робіт','Опис кожної роботи','Як з тобою зв\'язатися без зайвих даних']},
+ {t:'Афіша події',d:'Сайт концерту, виставки чи змагань, який переконає прийти.',i:['Що, де й коли','Програма','Фото або плакат','Як потрапити']}
 ];
+/* приклади тем для кожного профілю з навчальної програми */
+const PTOP={lit:[5,16,17],soc:[2,18,19],sci:[20,21,10],stem:[22,23,14],art:[24,6,25]};
+/* тема сайту: з переліку або власна (prac[0].own) */
+function myTopic(){const s=prac[0]||{};if(s.own)return {t:s.own,d:'Сайт на власну тему.',i:[]};const n=pst(0).t;return n>=0?TOPICS[n]:null}
+const topicList=pick=>{const m=PTOP[prof]||[],bt=i=>'<button type="button" class="pt-btn'+(i===pick?' on':'')+'" data-p="'+i+'">'+esc(TOPICS[i].t)+'</button>';
+ return (m.length?'<h3 class="sub">Для твого профілю</h3><div class="plist">'+m.map(bt).join('')+'</div><details class="more"'+(pick>=0&&!m.includes(pick)?' open':'')+'><summary>Інші теми</summary>':'')+'<div class="plist">'+TOPICS.map((t,i)=>i).filter(i=>!m.includes(i)).map(bt).join('')+'</div>'+(m.length?'</details>':'')};
 const cnt=(doc,s)=>doc.querySelectorAll(s).length;
 const txtN=(doc,s)=>[...doc.querySelectorAll(s)].filter(e=>e.textContent.trim()).length;
 const liN=(doc,s)=>Math.max(0,...[...doc.querySelectorAll(s)].map(e=>e.querySelectorAll(':scope>li').length));
@@ -1177,15 +913,15 @@ function evalPractice(fromEdit){
 }
 const chkList=(lv,res)=>'<ul class="chk">'+PREQ[lv].map((r,i)=>'<li><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"'+(res&&res[i]?' checked':'')+'><span>'+esc(r[0])+'</span></label></li>').join('')+'</ul>';
 const DICE='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1"/><circle cx="15" cy="15" r="1.1"/><circle cx="15" cy="9" r="1.1"/><circle cx="9" cy="15" r="1.1"/></svg>';
-function topicCard(t){return '<p class="ptd">'+esc(t.d)+'</p><h3 class="sub">Ідеї для вмісту</h3><ul class="pid">'+t.i.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>'}
+function topicCard(t){return '<p class="ptd">'+esc(t.d)+'</p>'+(t.i.length?'<h3 class="sub">Ідеї для вмісту</h3><ul class="pid">'+t.i.map(v=>'<li>'+esc(v)+'</li>').join('')+'</ul>':'')}
 /* Практична робота: один екран — обрати тему, змінити, підтвердити; далі сайт створюємо в HTML Майстерні */
 let pEditing=false,pPick=-1;
 const workshopUrl=t=>'https://whyuxavier.github.io/html-maysternia/#proj='+encodeURIComponent(JSON.stringify({name:'Практична робота — '+t.t,html:'<h1>'+t.t+'</h1>\n  <p>'+t.d+'</p>\n  <!-- Створи сайт тут -->'}));
 function renderPractice(){
- const conf=pst(0).t,list=conf<0||pEditing;
+ const conf=pst(0).t,mine=myTopic(),list=!mine||pEditing;
  let h='<div class="lp" id="p-tk"><div class="card"><h2 class="t">Практична робота</h2>';
  if(!list){
-  const t=TOPICS[conf];
+  const t=mine;
   h+='<p class="pln">Тему підтверджено. Сайт створюємо в HTML Майстерні.</p></div>'+
    '<div class="card task"><span class="pk">Твоя тема</span><div class="ptopic">'+esc(t.t)+'</div>'+topicCard(t)+
    '<h2>Що має бути на сайті</h2><ul class="chk">'+PREQ[0].map(r=>'<li><span>'+esc(r[0])+'</span></li>').join('')+'</ul>'+
@@ -1193,9 +929,9 @@ function renderPractice(){
  }else{
   const sel=pPick>=0?TOPICS[pPick]:null;
   h+='<p class="pln">Обери тему свого сайту і підтверди її.</p></div>'+
-   '<div class="card"><div class="plist">'+TOPICS.map((t,i)=>'<button type="button" class="pt-btn'+(i===pPick?' on':'')+'" data-p="'+i+'">'+esc(t.t)+'</button>').join('')+'</div></div>';
+   '<div class="card">'+topicList(pPick)+'</div>';
   if(sel)h+='<div class="card task"><span class="pk">Обрано</span><div class="ptopic">'+esc(sel.t)+'</div>'+topicCard(sel)+
-   '<div class="prow2"><button class="btn pr" id="pConfirm">Підтвердити тему</button>'+(conf>=0?'<button class="btn" id="pKeep">Залишити «'+esc(TOPICS[conf].t)+'»</button>':'')+'</div></div>';
+   '<div class="prow2"><button class="btn pr" id="pConfirm">Підтвердити тему</button>'+(mine?'<button class="btn" id="pKeep">Залишити «'+esc(mine.t)+'»</button>':'')+'</div></div>';
  }
  h+='<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок">'+NB+'</button><span class="sp"></span><button class="btn pr ib" id="next" aria-label="На головну" title="На головну">'+NH+'</button></div></div>';
  $('#lesson').innerHTML=h;
@@ -1226,7 +962,7 @@ const SITE_=y=>y===2006?
 const NOTE={2006:'Ширина незмінна, літери дрібні, меню зі звичайного підкресленого тексту. На телефоні сторінка просто зменшується.',2026:'Макет підлаштовується під екран, текст великий, головна дія помітна одразу.'};
 function forecastCard(){const t=inText().trim();return t?'<div class="card fc"><h2>Твій прогноз з уроку 1</h2><p>'+esc(t)+'</p><p class="pln">Що вже змінилося, поки тривав курс?</p></div>':''}
 function renderIntro(){
- const l=LESSONS[0],n=FACTS.findIndex((f,i)=>inA[i]!==0&&inA[i]!==1);
+ const l=les(0),n=FACTS.findIndex((f,i)=>inA[i]!==0&&inA[i]!==1);
  if(!inS.includes(inY)){inS=inS.concat(inY);store.set('in:s',inS)}
  $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p></div>'+
  deckCard(0)+'<div class="card" id="inTN"></div>'+
@@ -1240,7 +976,7 @@ function renderIntro(){
 }
 function introDone(quiet){
  const ok=inOk().every(Boolean),s=$('#inTs');
- if(s)s.textContent=inOk()[2]?'Збережено. Повернешся до прогнозу в уроці '+N+'.':'Напиши щонайменше одне речення.';
+ if(s)s.textContent=inOk()[2]?'Збережено. Повернешся до прогнозу в уроці 35.':'Напиши щонайменше одне речення.';
  if(ok&&!done.includes(0)){done=done.concat(0);store.set('done',done);renderNav();if(!quiet)toast('Урок завершено!')}
 }
 function introSite(){
@@ -1262,46 +998,140 @@ function introFact(i,ans){
  if(on){$('#inN').onclick=()=>{introFact(i+1);const b=box.querySelector('button');if(b)b.focus()};$('#inN').focus({preventScroll:true})}
  else box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{inA[i]=+b.dataset.a;store.set('in:a',inA);introFact(i,inA[i]);introDone()});
 }
-/* сторінки зі слайдами: prezentatsii/<назва>.html */
-const SLIDES=['suchasni-trendy-vebu','persha-vebstorinka','semantychni-tehy-html','spysky-posylannia-zobrazhennia-html','tablytsi-formy-html','css-selektory','blokova-model-css','flexbox-css','css-animatsii-adaptyvnist','suchasnyi-css-grid','zminni-typy-danykh-javascript','podii-dom-javascript','umovy-javascript','masyvy-tsykly-javascript','poshuk-pomylok-javascript','hra-shvydkyi-klik-javascript'];
+/* сторінки зі слайдами: prezentatsii/<назва>.html; назва — поле sl в уроці */
 /* слайди всередині уроку; якщо не завантажились (немає інтернету) — картка ховається */
-const deckCard=i=>'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+SLIDES[i]+'.html?embed=1" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
+const deckCard=i=>!LESSONS[i].sl?'':'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+LESSONS[i].sl+'.html?embed=1" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
 function deckWatch(){
  const f=$('#bk-sl iframe');if(!f||location.protocol==='file:')return;
  f.onload=()=>{let ok=false;try{const d=f.contentDocument;ok=d.URL==='about:blank'||!!d.getElementById('pl')}catch(e){}$('#bk-sl')&&($('#bk-sl').hidden=!ok)};
 }
 function renderLesson(){
- document.body.classList.toggle('prk',cur===P);document.body.classList.toggle('intro',cur===0);document.body.classList.toggle('dm',cur===9);
+ document.body.classList.toggle('prk',cur===P);document.body.classList.toggle('intro',cur<N&&!isEd(cur));document.body.classList.toggle('dm',cur<N&&!!LESSONS[cur].dm);
  if(!shared)ta.readOnly=cur===P;
  if(cur===P){renderPractice();return}
- if(cur===0){renderIntro();return}
- const l=LESSONS[cur],d=done.includes(cur);
+ if(!isEd(cur)){({intro:renderIntro,plan:renderPlan,talk:renderTalk,self:renderSelf,res:renderReserve})[LESSONS[cur].kind]();return}
+ const l=les(cur),d=done.includes(cur),man=manOf(cur);
  $('#lesson').innerHTML=
  '<div class="lp book" id="p-th" role="dialog" aria-label="Теорія уроку" hidden>'+
  '<div class="bkh"><span>Теорія</span><b>'+esc(l.t)+'</b><button class="btn bkx" id="bkX" aria-label="Закрити теорію" title="Закрити (Esc)">✕</button></div>'+
  deckCard(cur)+
  '<div class="card" id="bk-th">'+l.th+'</div>'+
  '<div class="card" id="bk-cm"><h2>Команди та теги</h2>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+esc(c[1])+'</span></div>').join('')+'</div>'+
- '<div class="card" id="bk-ex"><div class="exh"><h2>Приклад коду</h2><button class="btn cpx" id="cpex">Копіювати</button></div><pre><code>'+esc(l.ex)+'</code></pre></div>'+
+ (l.ex?'<div class="card" id="bk-ex"><div class="exh"><h2>Приклад коду</h2><button class="btn cpx" id="cpex">Копіювати</button></div><pre><code>'+esc(l.ex)+'</code></pre></div>':'')+
  '<button class="btn pr tonext" id="toTask">Закрити теорію</button></div>'+
  '<div class="lp" id="p-tk" role="tabpanel" aria-labelledby="t-tk">'+
  '<div class="card task"><h2 class="t">'+esc(l.t)+'</h2><p><b>'+esc(l.task)+'</b></p><h3 class="sub">Вимоги</h3><ul class="chk">'+
-  l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' title="Перевіряється автоматично"':' title="Зараховується під час здачі роботи"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+esc(x)+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">після здачі</small>')+'</span></label></li>').join('')+'</ul>'+
- (cur===1?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
- '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a> · <a href="#" data-book="ex">Приклад коду</a></p></div>'+(cur===N-1?forecastCard()+'<div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO:'')+
+  l.ok.map((x,i)=>{const m=l.ru[i]==='m';return '<li'+(m?' class="mn" title="Познач, коли зробиш"':' title="Перевіряється автоматично"')+'><label><input type="checkbox" data-c="'+i+'"'+(m?' data-m'+(man.includes(i)?' checked':''):' disabled tabindex="-1"')+'><span>'+esc(x)+(m?'':AUTO_ICON)+'</span></label></li>'}).join('')+'</ul>'+
+ (l.bp?'<button class="btn pr" id="cpbp">Копіювати HTML-структуру</button>':'')+
+ '<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди та теги</a>'+(l.ex?' · <a href="#" data-book="ex">Приклад коду</a>':'')+'</p></div>'+(CARDS[l.bot]?CARDS[l.bot]():'')+(CARDS[l.top]?CARDS[l.top]():'')+
  '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок"'+(cur?'':' disabled')+'>'+NB+'</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?'Виконано':'Завершити')+'</button>'+
- '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'" title="'+(cur===N-1?'Практичне завдання':'Наступний урок')+'">'+NF+'</button></div></div>';
+ '<button class="btn pr ib" id="next" aria-label="Наступний урок" title="Наступний урок">'+NF+'</button></div></div>';
  setTab('tk',true);deckWatch();
  $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
  document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
  chkAll=false;setTimeout(()=>evalChecks(false),0);
- if(cur===1)$('#cpbp').onclick=()=>copyText(BP).then(()=>toast('Структуру скопійовано'),()=>toast('Не вдалося скопіювати'));
- $('#cpex').onclick=()=>copyText(l.ex).then(()=>toast('Приклад скопійовано'),()=>toast('Не вдалося скопіювати'));
+ document.querySelectorAll('#lesson [data-m]').forEach(b=>b.onchange=()=>{const i=+b.dataset.c,a=manOf(cur).filter(v=>v!==i);if(b.checked)a.push(i);store.set('man:'+cur,a);evalChecks(true)});
+ bindCards();
+ if(l.bp)$('#cpbp').onclick=()=>copyText(BP).then(()=>toast('Структуру скопійовано'),()=>toast('Не вдалося скопіювати'));
+ if(l.ex)$('#cpex').onclick=()=>copyText(l.ex).then(()=>toast('Приклад скопійовано'),()=>toast('Не вдалося скопіювати'));
 }
-function go(i){if(i<0||i>P)return;cur=i;store.set('cur',i);lang='h';renderNav();renderLesson();loadEditor();preview();closeMenu();window.scrollTo(0,0);syncHash()}
+/* ---------- картки уроків без готового правила: нотатки, тема, макет, захист ---------- */
+const field=(k,label,ph,rows)=>'<label class="fl" for="n-'+k+'">'+esc(label)+'</label><textarea class="fi" id="n-'+k+'" data-n="'+k+'" rows="'+(rows||2)+'" maxlength="600" placeholder="'+esc(ph||'')+'">'+esc(note(k))+'</textarea>';
+const LVL=['Бачу код уперше','Щось уже пробував','Робив сторінки'];
+const LVL_T=['Починай із готового коду й дивись у «Теорію»: там є приклад до кожного завдання.','Спробуй виконати вимоги без підказок, а «Теорію» відкривай лише для перевірки.','Виконуй бонуси й обери складніший проєкт: пошук, збереження даних, власна гра.'];
+const CARDS={
+ roles:()=>'<div class="card"><h2>Хто робить сайти</h2><div class="trs">'+[['Дизайнер макета','Вирішує, що де стоятиме. Спробуєш в уроці 29.'],['Розробник інтерфейсу','Пише код. Уроки 30–32.'],['Контент-редактор','Відповідає за тексти, зображення й ліцензії. Урок 30.'],['Тестувальник','Шукає помилки й перевіряє доступність. Урок 33.']].map(r=>'<div class="tr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div></div>'+
+  '<div class="card"><h2>Мій досвід</h2><div class="seg wr" id="lvl" role="group" aria-label="Мій досвід">'+LVL.map((t,i)=>'<button type="button" data-v="'+i+'" aria-pressed="'+(store.get('lvl',-1)===i)+'">'+t+'</button>').join('')+'</div><p class="pln" id="lvlT">'+(LVL_T[store.get('lvl',-1)]||'')+'</p></div>',
+ topic:()=>{const s=prac[0]||{};return '<div class="card" id="tpc"><h2>Тема мого сайту</h2>'+topicList(s.own?-1:pst(0).t)+'<label class="fl" for="own">Або своя тема</label><input class="fi" id="own" maxlength="60" value="'+esc(s.own||'').replace(/"/g,'&quot;')+'"></div>'+
+  '<div class="card"><h2>Чесна робота</h2><div class="trs"><div class="tr"><b>Можна</b><span>Довідник, MDN, свої роботи, обговорення ідей.</span></div><div class="tr"><b>Можна, якщо вказати</b><span>Чужий код, зображення, шрифт, допомога однокласника.</span></div><div class="tr"><b>Не можна</b><span>Здавати чуже як своє й користуватися ШІ.</span></div></div></div>'},
+ why:()=>'<div class="card"><h2>Поясни два своїх рішення</h2>'+field('why:a','Рішення 1','Я зробив(-ла) так, бо…')+field('why:b','Рішення 2','Я зробив(-ла) так, бо…')+'</div>',
+ peer:()=>'<div class="card"><h2>Відгук, який я отримав(-ла)</h2>'+field('peer:a','Мені було легко…')+field('peer:b','Мені завадило…')+field('peer:c','Раджу спробувати…')+'</div>'
+};
+/* відповіді, які йдуть учителю разом із кодом */
+const NOTES={'why:a':'Рішення 1','why:b':'Рішення 2','pl:who':'Для кого сайт','pl:need':'Що потрібно цій людині','peer:a':'Було легко','peer:b':'Завадило','peer:c':'Радять'};
+const notesFor=i=>{if(i>=P)return [];const l=LESSONS[i],ks=l.bot==='why'?['why:a','why:b']:l.pr?['pl:who','pl:need'].concat(l.bot==='peer'?['peer:a','peer:b','peer:c']:[]):[];
+ return ks.filter(k=>note(k).trim()).map(k=>[NOTES[k],note(k).trim()])};
+function bindCards(after){
+ document.querySelectorAll('#lesson [data-n]').forEach(t=>t.oninput=()=>{store.set('n:'+t.dataset.n,t.value);after?after():evalChecks(true)});
+ const lv=$('#lvl');if(lv)lv.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;store.set('lvl',v);lv.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#lvlT').textContent=LVL_T[v]};
+ const tp=$('#tpc');if(tp){
+  const set=o=>{prac[0]=o;store.set('prac',prac);tp.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',!o.own&&+b.dataset.p===o.t));evalChecks(true)};
+  tp.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('#own').value='';set({t:+b.dataset.p,r:0,seen:[]})});
+  $('#own').oninput=e=>{const v=e.target.value.trim();set(v.length>=3?{t:-1,own:v}:{t:-1})}}
+}
+const navRow=(mark)=>'<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок">'+NB+'</button><span class="sp"></span>'+
+ '<button class="btn'+(done.includes(cur)?' done':'')+'" id="mark" aria-pressed="'+done.includes(cur)+'">'+(done.includes(cur)?'Виконано':'Завершити')+'</button>'+
+ '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'На головну':'Наступний урок')+'" title="'+(cur===N-1?'На головну':'Наступний урок')+'">'+(cur===N-1?NH:NF)+'</button></div>';
+function wideLesson(html,after){
+ const l=les(cur);
+ $('#lesson').innerHTML='<div class="lp" id="p-tk"><div class="card"><h2 class="t">'+esc(l.t)+'</h2><p>'+esc(l.task)+'</p></div>'+html+navRow()+'</div>';
+ $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
+ $('#mark').onclick=()=>{if(done.includes(cur)){done=done.filter(x=>x!==cur);store.set('done',done);renderNav();const m=$('#mark');m.classList.remove('done');m.setAttribute('aria-pressed','false');m.textContent='Завершити';toast('Позначку знято')}else{setDone(cur);toast('Урок завершено')}};
+ bindCards(after);
+}
+const autoDone=ok=>{if(ok&&!done.includes(cur)){setDone(cur);toast('Урок завершено!')}};
+/* --- урок 29: задум і макет --- */
+const planB=()=>{const a=store.get('pl:b',[]);return Array.isArray(a)?a.filter(k=>BLOCKS.some(b=>b[0]===k)):[]};
+const blk=k=>BLOCKS.find(b=>b[0]===k);
+const planOk=()=>note('pl:who').trim().length>=10&&note('pl:need').trim().length>=10&&planB().length>=4&&!!store.get('pl:m',0);
+function renderPlan(){
+ const t=myTopic();
+ wideLesson('<div class="card"><h2>Картка проєкту</h2><p class="ptopic">'+esc(t?t.t:'Тему ще не обрано')+'</p><button class="btn" id="plT">'+(t?'Змінити тему':'Обрати тему')+'</button>'+
+  field('pl:who','Для кого цей сайт?','Наприклад: шестикласники, які вперше йдуть у гурток')+field('pl:need','Що цій людині потрібно на сайті?','Наприклад: швидко дізнатися, коли й куди приходити')+'</div>'+
+  '<div class="card" id="plM"></div>'+
+  '<div class="card"><h2>Обов\'язковий мінімум</h2><ul class="pid"><li>Щонайменше чотири змістові блоки й навігація</li><li>Зображення з описом</li><li>Адаптивність: телефон і комп\'ютер</li><li>Одна інтерактивна дія</li><li>Блок «Джерела»</li></ul><ul class="chk"><li class="mn"><label><input type="checkbox" id="plP"'+(store.get('pl:m',0)?' checked':'')+'><span>Макет для телефона й комп\'ютера намальовано на папері</span></label></li></ul></div>',()=>autoDone(planOk()));
+ $('#plT').onclick=()=>go(1);
+ $('#plP').onchange=e=>{store.set('pl:m',e.target.checked?1:0);autoDone(planOk())};
+ planMock();
+}
+const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',XI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function planMock(){
+ const a=planB(),t=myTopic(),row=(k,i)=>'<li><span>'+esc(blk(k)[1])+'</span><button type="button" class="btn ib" data-up="'+i+'" aria-label="Вище: '+esc(blk(k)[1])+'"'+(i?'':' disabled')+'>'+UP+'</button><button type="button" class="btn ib" data-rm="'+i+'" aria-label="Прибрати: '+esc(blk(k)[1])+'">'+XI+'</button></li>';
+ const wf=c=>'<div class="wf '+c+'" aria-hidden="true"><i class="wh">'+esc(t?t.t:'Мій сайт')+'</i><i>Меню</i><div>'+a.map(k=>'<i>'+esc(blk(k)[1])+'</i>').join('')+'</div><i>Джерела</i></div>';
+ $('#plM').innerHTML='<h2>Макет</h2><p class="pln">Обери щонайменше чотири блоки й постав головне вище.</p><div class="plist">'+BLOCKS.filter(b=>!a.includes(b[0])).map(b=>'<button type="button" class="pt-btn" data-add="'+b[0]+'">'+esc(b[1])+'</button>').join('')+'</div>'+
+  (a.length?'<ol class="plo">'+a.map(row).join('')+'</ol><div class="wfs">'+wf('m')+wf('d')+'</div>':'');
+ const put=n=>{store.set('pl:b',n);planMock();autoDone(planOk())};
+ $('#plM').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=planB(),d=b.dataset;
+  if(d.add)n.push(d.add);else if(d.rm!==undefined)n.splice(+d.rm,1);else if(d.up!==undefined&&+d.up>0)n.splice(+d.up-1,0,n.splice(+d.up,1)[0]);put(n)};
+}
+/* стартова розмітка проєкту — з картки й макета */
+function projectHtml(){
+ const t=myTopic(),n=t?t.t:'Мій сайт',a=planB().length?planB():['about','list','gallery','links'],safe=s=>esc(s).replace(/--/g,'—');
+ return D(safe(n),'    <!-- Для кого: '+safe(note('pl:who')||'допиши в уроці 29')+' -->\n    <header>\n        <h1>'+safe(n)+'</h1>\n        <nav>\n            <!-- <a href="#'+a[0]+'">'+blk(a[0])[1]+'</a> -->\n        </nav>\n    </header>\n\n    <main>\n'+
+  a.map(k=>'        <section id="'+k+'">\n            <h2>'+blk(k)[1]+'</h2>\n            <!-- '+blk(k)[2]+' -->\n        </section>\n').join('\n')+'\n        <section id="sources">\n            <h2>Джерела</h2>\n            <!-- Автори, ліцензії, хто допомагав -->\n        </section>\n    </main>\n\n    <footer>\n    </footer>');
+}
+/* --- урок 34: захист --- */
+let tmId=0,tmL=180;
+function renderTalk(){
+ clearInterval(tmId);tmId=0;tmL=180;
+ const ks=['tk:a','tk:b','tk:c','tk:d'];
+ wideLesson('<div class="card"><h2>План виступу</h2>'+field('tk:a','1. Для кого сайт і яку потребу розв\'язує',note('pl:who')||'')+field('tk:b','2. Що показати насамперед','Одна дія, заради якої варто відкрити сайт')+field('tk:c','3. Рішення, яким я пишаюся','Я зробив(-ла) так, бо…')+field('tk:d','4. Що б я покращив(-ла)')+'</div>'+
+  '<div class="card tm"><h2>Репетиція</h2><div class="big" id="tmV" role="timer">3:00</div><button class="btn pr" id="tmB">Почати</button><p class="pln">Після виступу буде одне запитання про будь-який фрагмент твого коду.</p></div>',()=>autoDone(ks.every(k=>note(k).trim().length>=10)));
+ const show=()=>{const v=$('#tmV');if(!v){clearInterval(tmId);tmId=0;return}v.textContent=Math.floor(tmL/60)+':'+String(tmL%60).padStart(2,'0')};
+ $('#tmB').onclick=()=>{const b=$('#tmB');if(tmId){clearInterval(tmId);tmId=0;tmL=180;show();b.textContent='Почати';return}
+  const end=Date.now()+180000;b.textContent='Спочатку';tmId=setInterval(()=>{tmL=Math.max(0,Math.round((end-Date.now())/1000));show();if(!tmL){clearInterval(tmId);tmId=0;tmL=180;const x=$('#tmB');if(x)x.textContent='Ще раз';toast('Три хвилини минули')}},250)};
+}
+/* --- урок 35: прогноз і самооцінювання --- */
+function renderSelf(){
+ const get=()=>{const a=store.get('rub',[]);return Array.isArray(a)?a:[]};
+ const chk=()=>autoDone(RUBRIC.every((r,i)=>[0,1,2].includes(get()[i]))&&note('ref').trim().length>=10);
+ wideLesson(forecastCard()+'<div class="card"><h2>Оціни свій сайт</h2><div id="rub"></div></div><div class="card"><h2>Підсумок року</h2>'+field('ref','Що мені сподобалося робити найбільше?','Малювати макет, писати код, шукати помилки…',3)+'</div>',chk);
+ const draw=()=>{const a=get(),all=RUBRIC.every((r,i)=>[0,1,2].includes(a[i])),sum=a.reduce((x,y)=>x+(y||0),0);
+  $('#rub').innerHTML=RUBRIC.map((r,i)=>'<fieldset class="rb"><legend>'+esc(r[0])+'</legend>'+[2,1,0].map(p=>'<label><input type="radio" name="r'+i+'" value="'+p+'"'+(a[i]===p?' checked':'')+'><b>'+p+'</b><span>'+esc(r[3-p])+'</span></label>').join('')+'</fieldset>').join('')+
+   '<p class="big" role="status">'+(all?'Моя оцінка: '+Math.max(1,sum)+' з 12':'')+'</p>'+(all?'<p class="pln">Якщо вчитель оцінив інакше на 2 бали чи більше, це привід поговорити.</p>':'')};
+ draw();
+ $('#rub').onchange=e=>{const i=+e.target.name.slice(1),p=+e.target.value,a=RUBRIC.map((r,k)=>get()[k]??null);a[i]=p;store.set('rub',a);draw();const f=$('#rub input[name=r'+i+'][value="'+p+'"]');if(f)f.focus({preventScroll:true});chk()};
+}
+/* --- урок 36: резерв --- */
+function renderReserve(){
+ const left=LESSONS.map((l,i)=>i).filter(i=>i!==cur&&!done.includes(i));
+ wideLesson('<div class="card"><h2>'+(left.length?'Ще не завершено':'Усі уроки завершено')+'</h2>'+(left.length?'<div class="stl rs">'+left.map(i=>'<button class="ml" data-go="'+i+'"><b>'+(i+1)+'</b><span>'+esc(LESSONS[i].sh)+'</span></button>').join('')+'</div>':'<p>Можна повторити будь-яку тему або зіграти.</p>')+'</div><div class="qs">'+QUESTS.map(q=>qcard(q)).join('')+'</div>'+PROMO);
+ document.querySelectorAll('#lesson [data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+}
+function go(i){if(i<0||i>P)return;flushSave();cur=i;store.set('cur',i);lang='h';pvW=null;pvErr=null;edited=false;renderNav();renderLesson();loadEditor();preview();closeMenu();window.scrollTo(0,0);syncHash()}
 $('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b||b.dataset.i===undefined)return;hideSide();go(+b.dataset.i)};
 
 /* ---------- «Завдання» + теорія-книжечка ---------- */
@@ -1329,28 +1159,28 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ltab==='th'&&!document.query
 /* ---------- головна сторінка ---------- */
 /* головна: як у курсі Python 7 — заголовок, три модулі з уроками і практика */
 const STI={
+ wb:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
  html:'<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
  css:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>',
  js:'<svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg>',
  pr:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10l3 2-3 2M13 14h3"/></svg>'
 };
-const MM_SHORT=['Тренди вебу','Перша сторінка','Семантичні блоки','Списки й посилання','Таблиці й форми','Селектори','Блокова модель','Flexbox','Анімації','Сучасний CSS','Змінні','Події й DOM','Умови','Масиви й цикли','Пошук помилок','Гра «Швидкий клік»'];
 function renderHome(){
  const started=done.length>0||cur>0;
  $('#startTx').textContent=!started?'Почати навчання':cur===P?'Продовжити практику':'Продовжити: урок '+(cur+1);
  const nx=LESSONS.findIndex((l,i)=>!done.includes(i));
- const lesson=i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(MM_SHORT[i])+'</span></button>';
- const range=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
+ const lesson=i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:(i+1))+'</b><span>'+esc(LESSONS[i].sh)+'</span></button>';
  const stage=(t,ic,ids)=>{const dn=ids.filter(i=>done.includes(i)).length;
   return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+STI[ic]+'</span><div class="stn"><b>'+esc(t)+'</b>'+
    '<div class="stb"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div></div><div class="stl">'+ids.map(lesson).join('')+'</div></div>'};
- const practice='<div class="card stg'+(done.includes(P)?' full':'')+'"><div class="sth"><span class="sti">'+STI.pr+'</span><div class="stn"><b>Практика і проєкт</b></div></div><div class="stl">'+
-   '<button class="ml mm-go'+(done.includes(P)?' d':'')+'" data-i="'+P+'"><b>'+(done.includes(P)?CHECK:'★')+'</b><span>Створи власний сайт</span></button></div></div>';
- $('#mods').innerHTML=stage('Вступ і HTML — структура та вміст','html',range(0,4))+stage(MODS[2],'css',range(5,9))+stage(MODS[3],'js',range(10,N-1))+practice;
+ const of=m=>LESSONS.map((l,i)=>i).filter(i=>LESSONS[i].m===m);
+ const extra='<button class="ml'+(done.includes(P)?' d':'')+'" data-i="'+P+'"><b>'+(done.includes(P)?CHECK:'★')+'</b><span>Практичне завдання</span></button>';
+ $('#mods').innerHTML=['wb','html','css','js','pr'].map((ic,m)=>stage(MODS[m],ic,of(m))).join('').replace(/<\/div><\/div>$/,extra+'</div></div>');
 }
-/* окреме посилання на кожен урок: …/learn-web/#urok-3 */
-const LH=i=>i===P?'#praktyka':'#urok-'+(i+1);
-const hashLesson=()=>{if(location.hash==='#praktyka')return P;const m=/^#urok-(\d+)$/.exec(location.hash);return m?+m[1]-1:-1};
+/* окреме посилання на кожен урок: …/learn-web/#urok/3
+   Давні посилання #urok-3 (коли уроків було 16) ведуть на ту саму тему в новій нумерації. */
+const LH=i=>i===P?'#praktyka':'#urok/'+(i+1);
+const hashLesson=()=>{if(location.hash==='#praktyka')return P;const m=/^#urok([-/])(\d+)$/.exec(location.hash);if(!m)return -1;if(m[1]==='/')return +m[2]-1;const o=O16[m[2]-1];return o&&+m[2]<=16?o[0]:-1};
 const isCourse=()=>location.hash==='#course'||hashLesson()>=0;
 let routed=false;
 function syncHash(){if(routed&&!shared&&isCourse()&&location.hash!==LH(cur))history.replaceState(null,'',location.pathname+location.search+LH(cur))}
@@ -1363,7 +1193,7 @@ function route(){
  const c=isCourse();
  document.body.classList.toggle('home',!c);
  /* після переходу з головної сторінки перегляд малюємо щойно панель стала видимою */
- if(c)requestAnimationFrame(()=>{if(isCourse())preview()});
+ if(c){requestAnimationFrame(()=>{if(isCourse())preview()});if(!prof)askProf()}
  snowSync();
  if(!c)renderHome();
  window.scrollTo(0,0);
@@ -1395,6 +1225,17 @@ function setFs(v){v=[1,1.15,1.3].includes(+v)?+v:1;document.documentElement.styl
  document.querySelectorAll('#fsz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))}
 $('#fsz').onclick=e=>{const b=e.target.closest('button');if(b)setFs(b.dataset.v)};
 setFs(store.get('fs',1));
+/* ---------- профіль ---------- */
+const prm=$('#prm');
+$('#profS').innerHTML=PROFILES.map(p=>'<option value="'+p[0]+'">'+esc(p[1])+'</option>').join('');
+$('#prl').innerHTML=PROFILES.map(p=>'<button type="button" class="btn" data-v="'+p[0]+'">'+esc(p[1])+'</button>').join('');
+function syncProf(){$('#profS').value=prof}
+function setProf(v){flushSave();prof=v;store.set('prof',v);syncProf();if(!shared){go(cur);if(!isCourse())renderHome()}}
+function askProf(){prm.hidden=false;$('#prl button').focus()}
+$('#prl').onclick=e=>{const b=e.target.closest('button');if(!b)return;prm.hidden=true;setProf(b.dataset.v)};
+prm.onkeydown=e=>{if(e.key!=='Tab')return;const a=[...prm.querySelectorAll('button')],f=e.shiftKey?a[0]:a[a.length-1];if(document.activeElement===f){e.preventDefault();(e.shiftKey?a[a.length-1]:a[0]).focus()}};
+$('#profS').onchange=e=>{setProf(e.target.value);toast('Профіль: '+PROFILES.find(p=>p[0]===prof)[1])};
+syncProf();
 const modal=$('#modal');
 function openInfo(){modal.hidden=false;$('#mclose').focus()}
 function closeInfo(){modal.hidden=true;$('#info').focus()}
@@ -1461,7 +1302,7 @@ async function unpack(s){
 }
 const shm=$('#shm');
 function openShare(){
- $('#shl').textContent=cur===P?'Практичне завдання · '+PLV[plv]+(pst(plv).t>=0?' · '+TOPICS[pst(plv).t].t:''):'Урок '+(cur+1)+'. '+LESSONS[cur].t.split('.')[0];
+ $('#shl').textContent=cur===P?'Практичне завдання · '+PLV[plv]+(pst(plv).t>=0?' · '+TOPICS[pst(plv).t].t:''):'Урок '+(cur+1)+'. '+LESSONS[cur].sh;
  $('#shn').value=store.get('name','');$('#shres').hidden=true;$('#shgo').style.display='';shm.hidden=false;$('#shn').focus();
 }
 function closeShare(){shm.hidden=true;$('#share').focus()}
@@ -1478,8 +1319,9 @@ $('#shgo').onclick=async()=>{
  const n=$('#shn').value.trim().replace(/\s+/g,' ');
  if(n.length<3){toast('Введи прізвище та ім\'я');$('#shn').focus();return}
  store.set('name',n);
- const o={v:2,n,l:cur,d:Date.now(),h:getCode(cur,'h'),c:getCode(cur,'c'),j:getCode(cur,'j')};
+ const o={v:3,n,l:cur,pr:prof,d:Date.now(),h:getCode(cur,'h'),c:getCode(cur,'c'),j:getCode(cur,'j')};
  if(cur===P){o.p=plv;o.t=pst(plv).t}
+ const nt=notesFor(cur);if(nt.length)o.nt=nt;
  const url=location.origin+location.pathname+'#s='+await pack(o);
  $('#shu').value=url;$('#shres').hidden=false;$('#shgo').style.display='none';$('#shcp').focus();
  if(cur!==P&&!store.get('sub:'+cur,0)){store.set('sub:'+cur,1);evalChecks(true)}
@@ -1488,23 +1330,25 @@ $('#shcp').onclick=()=>copyText($('#shu').value).then(()=>toast('Посилан�
 
 async function openShared(s){
  let o;
- try{o=await unpack(s);if(o.v!==2)o.l=OLD[o.l];if(!(Number.isInteger(o.l)&&o.l>0&&o.l<=P))throw 0;if(o.l===P&&!([0,1,2].includes(o.p)&&TOPICS[o.t]))throw 0}
+ try{o=await unpack(s);if(o.v!==2&&o.v!==3)o.l=OLD[o.l];if(o.v!==3)o.l=C16[o.l];if(!(Number.isInteger(o.l)&&o.l>0&&o.l<=P))throw 0;if(o.l===P&&!([0,1,2].includes(o.p)&&TOPICS[o.t])||o.l<P&&!isEd(o.l))throw 0}
  catch(e){toast(e&&e.message==='old'?'Онови браузер, щоб відкрити роботу':'Посилання пошкоджене');history.replaceState(null,'',location.pathname+location.search);route();return}
- shared={n:String(o.n||'Без імені').slice(0,60),l:o.l,p:o.p,t:o.t,d:o.d,h:String(o.h||''),c:String(o.c||''),j:String(o.j||'')};
+ shared={pr:PROFILES.some(p=>p[0]===o.pr)?o.pr:'',nt:Array.isArray(o.nt)?o.nt.slice(0,20).map(x=>[String((x||[])[0]||''),String((x||[])[1]||'')]):[],n:String(o.n||'Без імені').slice(0,60),l:o.l,p:o.p,t:o.t,d:o.d,h:String(o.h||''),c:String(o.c||''),j:String(o.j||'')};
  document.body.classList.remove('home');document.body.classList.add('sv');snowSync();closeMenu();
  ta.readOnly=true;lang='h';renderShared();loadEditor();preview();window.scrollTo(0,0);
 }
 function renderShared(){
  document.body.classList.remove('prk','intro');
  if(shared.l===P){renderSharedP();return}
- const l=LESSONS[shared.l],dt=shared.d?new Date(shared.d).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
- $('#lesson').innerHTML='<div class="card svh"><span class="meta">Робота учня</span><div class="who">'+esc(shared.n)+'</div><div class="meta">Урок '+(shared.l+1)+'. '+esc(l.t.split('.')[0])+(dt?' · '+dt:'')+'</div>'+
+ const l=les(shared.l,shared.pr),pn=(PROFILES.find(p=>p[0]===shared.pr)||[])[1],dt=shared.d?new Date(shared.d).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+ $('#lesson').innerHTML='<div class="card svh"><span class="meta">Робота учня</span><div class="who">'+esc(shared.n)+'</div><div class="meta">Урок '+(shared.l+1)+'. '+esc(l.sh)+(dt?' · '+dt:'')+(pn?'<br>Профіль: '+esc(pn):'')+'</div>'+
  '<div class="acts"><button class="btn pr" id="svEd">Відкрити в редакторі</button><button class="btn" id="svX">Закрити перегляд</button></div></div>'+
- '<div class="card task"><h2>Практичне завдання</h2><p><b>'+esc(l.task)+'</b></p><ul>'+l.ok.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+ '<div class="card task"><h2>Завдання</h2><p><b>'+esc(l.task)+'</b></p><ul>'+l.ok.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+ (shared.nt.length?'<div class="card"><h2>Відповіді учня</h2>'+shared.nt.map(x=>'<p><span class="pln">'+esc(x[0])+'</span><br>'+esc(x[1])+'</p>').join('')+'</div>':'');
  $('#lw').scrollTop=0;
  let armed=false;
  $('#svEd').onclick=e=>{
   if(!armed){armed=true;e.target.textContent='Замінити мій код уроку '+(shared.l+1)+'?';return}
+  if(shared.pr&&shared.pr!==prof){prof=shared.pr;store.set('prof',prof);syncProf()}
   ['h','c','j'].forEach(k=>store.set(codeKey(shared.l,k),shared[k]));
   cur=shared.l;store.set('cur',cur);location.hash='course';
  };

@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Блокова модель CSS і позиціювання — урок для школярів</title>
-<meta name="description" content="Блокова модель CSS і позиціювання: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.">
+<title>Блокова модель CSS — урок для школярів</title>
+<meta name="description" content="Блокова модель CSS: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="Блокова модель CSS і позиціювання — урок для школярів">
-<meta property="og:description" content="Блокова модель CSS і позиціювання: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.">
+<meta property="og:title" content="Блокова модель CSS — урок для школярів">
+<meta property="og:description" content="Блокова модель CSS: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -36,14 +36,14 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Блокова модель CSS і позиціювання","description":"Блокова модель CSS і позиціювання: пояснення українською, приклади коду і практичне завдання. Урок 7 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Блокова модель CSS і позиціювання","item":"https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Блокова модель CSS","description":"Блокова модель CSS: пояснення українською, приклади коду і практичне завдання. Урок 11 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"Блокова модель CSS","item":"https://whyuxavier.github.io/learn-web/uroky/blokova-model-css.html"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
 <main>
-<h1>Блокова модель CSS і позиціювання</h1>
-<p class="n">Урок 7. Блокова модель та позиціювання</p>
-<p>Кожен елемент сторінки — це прямокутна «коробка» (<b>блокова модель</b>): вміст, навколо нього внутрішній відступ, рамка та зовнішній відступ.</p><p><b>Блокові</b> елементи (div, p) займають весь рядок, <b>рядкові</b> (span, a) — лише власний вміст. <b>Позиціювання</b> визначає, де саме розміщується елемент.</p>
+<h1>Блокова модель CSS</h1>
+<p class="n">Урок 11. Блокова модель</p>
+<p>Кожен елемент сторінки — це прямокутна «коробка» (<b>блокова модель</b>): вміст, навколо нього внутрішній відступ, рамка та зовнішній відступ.</p><p><b>padding</b> — між текстом і рамкою, <b>margin</b> — між рамкою й сусідами. Щоб побачити їх, відкрий інструменти розробника (F12) і наведи курсор на елемент.</p><p><b>Блокові</b> елементи (div, p) займають весь рядок, <b>рядкові</b> (span, a) — лише власний вміст.</p>
 <h2>Теги й команди</h2>
 <div class="tw"><table><tbody><tr><td><code>width, height</code></td><td>Розміри вмісту.</td></tr>
 <tr><td><code>padding</code></td><td>Внутрішній відступ.</td></tr>
@@ -51,7 +51,6 @@ ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid v
 <tr><td><code>margin</code></td><td>Зовнішній відступ; auto центрує блок.</td></tr>
 <tr><td><code>box-sizing: border-box</code></td><td>Ширина включає padding і border.</td></tr>
 <tr><td><code>display: block / inline</code></td><td>Блоковий або рядковий елемент.</td></tr>
-<tr><td><code>position: relative / absolute</code></td><td>Спосіб позиціювання елемента.</td></tr>
 <tr><td><code>border-radius</code></td><td>Заокруглення кутів.</td></tr>
 <tr><td><code>box-shadow</code></td><td>Тінь елемента.</td></tr></tbody></table></div>
 <h2>Приклад коду</h2>
@@ -69,8 +68,8 @@ ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid v
 
 
 <p><a href="../prezentatsii/blokova-model-css.html">Презентація до уроку</a></p>
-<section class="go"><h2>Завдання</h2><p>Створи охайну картку товару або профілю.</p><a class="btn" href="../#urok-7">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="css-selektory.html" rel="prev" aria-label="Попередній урок: CSS-селектори та підключення стилів" title="CSS-селектори та підключення стилів"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="flexbox-css.html" rel="next" aria-label="Наступний урок: Flexbox у CSS: сучасне компонування" title="Flexbox у CSS: сучасне компонування"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
+<section class="go"><h2>Завдання</h2><p>Створи охайну картку.</p><a class="btn" href="../#urok/11">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="kolir-shryft-kontrast-css.html" rel="prev" aria-label="Попередній урок: Колір, шрифт і контраст у CSS" title="Колір, шрифт і контраст у CSS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="pozytsiiuvannia-css.html" rel="next" aria-label="Наступний урок: Позиціювання в CSS: relative, absolute, sticky" title="Позиціювання в CSS: relative, absolute, sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
 </main>
 </div></body>
 </html>

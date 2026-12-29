@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CSS-анімації, переходи та адаптивність — урок для школярів</title>
-<meta name="description" content="CSS-анімації, переходи та адаптивність: пояснення українською, приклади коду і практичне завдання. Урок 9 безкоштовного курсу веб-програмування для школярів.">
+<title>CSS-анімації та переходи — урок для школярів</title>
+<meta name="description" content="CSS-анімації та переходи: пояснення українською, приклади коду і практичне завдання. Урок 17 безкоштовного курсу веб-програмування для школярів.">
 <link rel="canonical" href="https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="CSS-анімації, переходи та адаптивність — урок для школярів">
-<meta property="og:description" content="CSS-анімації, переходи та адаптивність: пояснення українською, приклади коду і практичне завдання. Урок 9 безкоштовного курсу веб-програмування для школярів.">
+<meta property="og:title" content="CSS-анімації та переходи — урок для школярів">
+<meta property="og:description" content="CSS-анімації та переходи: пояснення українською, приклади коду і практичне завдання. Урок 17 безкоштовного курсу веб-програмування для школярів.">
 <meta property="og:url" content="https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-web/og.jpg">
@@ -36,21 +36,21 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a{display:inline-flex;align-items:center;justify-content:center;width:52px;height:46px;border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx)}.pn a:hover{border-color:var(--ac);color:var(--ac)}.pn a:last-child[rel=next]{margin-left:auto}.pn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"CSS-анімації, переходи та адаптивність","description":"CSS-анімації, переходи та адаптивність: пояснення українською, приклади коду і практичне завдання. Урок 9 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"CSS-анімації, переходи та адаптивність","item":"https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"CSS-анімації та переходи","description":"CSS-анімації та переходи: пояснення українською, приклади коду і практичне завдання. Урок 17 безкоштовного курсу веб-програмування для школярів.","url":"https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Веб-програмування","url":"https://whyuxavier.github.io/learn-web/","description":"Теорія всіх уроків курсу веб-програмування: HTML, CSS і JavaScript українською, з прикладами коду.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Веб-програмування","item":"https://whyuxavier.github.io/learn-web/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-web/uroky/"},{"@type":"ListItem","position":3,"name":"CSS-анімації та переходи","item":"https://whyuxavier.github.io/learn-web/uroky/css-animatsii-adaptyvnist.html"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Веб-програмування</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
 <main>
-<h1>CSS-анімації, переходи та адаптивність</h1>
-<p class="n">Урок 9. CSS-анімації, переходи та адаптивність</p>
-<p><b>Перехід</b> (transition) робить зміну стилю плавною. <b>Анімація</b> описує кілька кадрів. <b>Адаптивність</b> — здатність сторінки підлаштовуватись під розмір екрана; для цього використовують <b>медіазапити</b>.</p>
+<h1>CSS-анімації та переходи</h1>
+<p class="n">Урок 17. Переходи й анімації</p>
+<p><b>Перехід</b> (transition) робить зміну стилю плавною. <b>Анімація</b> описує кілька кадрів і може повторюватись.</p><p>Комусь від руху на екрані стає зле. У налаштуваннях пристрою є пункт <b>«зменшити рух»</b>, і сайт має його поважати: у медіазапиті prefers-reduced-motion анімацію вимикають.</p>
 <h2>Теги й команди</h2>
 <div class="tw"><table><tbody><tr><td><code>transition: transform .2s</code></td><td>Плавна зміна властивості за 0,2 с.</td></tr>
 <tr><td><code>transform: scale(1.1)</code></td><td>Зміна масштабу, також translate, rotate.</td></tr>
 <tr><td><code>:hover</code></td><td>Стан при наведенні курсора.</td></tr>
 <tr><td><code>@keyframes назва { }</code></td><td>Опис кадрів анімації.</td></tr>
 <tr><td><code>animation: назва 2s infinite</code></td><td>Запуск анімації.</td></tr>
-<tr><td><code>@media (max-width: 768px) { }</code></td><td>Стилі лише для екранів вужчих за 768 px.</td></tr></tbody></table></div>
+<tr><td><code>@media (prefers-reduced-motion: reduce)</code></td><td>Стилі для тих, хто просить менше руху.</td></tr></tbody></table></div>
 <h2>Приклад коду</h2>
 <pre><code>.btn {
     transition: transform .2s;
@@ -64,14 +64,14 @@ ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid v
     50% { opacity: .5; }
 }
 
-@media (max-width: 768px) {
-    .gallery { flex-direction: column; }
+@media (prefers-reduced-motion: reduce) {
+    .btn { animation: none; }
 }</code></pre>
 
 
 <p><a href="../prezentatsii/css-animatsii-adaptyvnist.html">Презентація до уроку</a></p>
-<section class="go"><h2>Завдання</h2><p>Створи анімовану кнопку заклику до дії та адаптуй галерею для мобільних екранів.</p><a class="btn" href="../#urok-9">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="flexbox-css.html" rel="prev" aria-label="Попередній урок: Flexbox у CSS: сучасне компонування" title="Flexbox у CSS: сучасне компонування"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="suchasnyi-css-grid.html" rel="next" aria-label="Наступний урок: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
+<section class="go"><h2>Завдання</h2><p>Створи анімовану кнопку й поважай налаштування «зменшити рух».</p><a class="btn" href="../#urok/17">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="adaptyvnist-css.html" rel="prev" aria-label="Попередній урок: Адаптивність сайту: спершу телефон" title="Адаптивність сайту: спершу телефон"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a href="suchasnyi-css-grid.html" rel="next" aria-label="Наступний урок: Змінні CSS, темна тема і Grid" title="Змінні CSS, темна тема і Grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></nav>
 </main>
 </div></body>
 </html>

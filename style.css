@@ -567,3 +567,29 @@ textarea.fi{height:auto;resize:vertical;font:inherit;line-height:1.5;padding:12p
 .fc p{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.frm{transition:none}}
 .nav .ib{width:52px;min-width:52px;min-height:46px;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}.nav .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- профілі, 36 уроків, проєкт ---------- */
+.pvw{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+#pvP[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:transparent}
+.ph3 .pvw{background:var(--bd)}.ph3 #pv{width:360px;flex:1 0 auto;margin:0 auto;box-shadow:0 0 0 1px var(--bd)}
+.prf .fi{width:auto;max-width:62%;min-height:38px;padding:6px 10px;background:var(--sf2);cursor:pointer}
+.prf option{background:var(--sf2);color:var(--tx)}
+.prl{display:grid;gap:8px;margin-top:14px}.mc .prl .btn{margin:0;min-height:46px;padding:10px 20px;text-align:left;font-size:15.5px}
+.mc .prl .btn:hover{border-color:var(--ac);color:var(--ac)}
+.chk .mn label,.chk .mn input{cursor:pointer}.chk .mn input:hover{border-color:var(--ac)}
+.seg.wr{flex-wrap:wrap}.seg.wr button{flex:1 1 auto;height:auto;min-height:38px;padding:8px 14px}
+#lvlT:empty{display:none}
+.plist+.sub,.plist+.fl{margin-top:16px}.card>.sub{font-size:13px;letter-spacing:.04em;color:var(--mu);font-weight:600;margin:12px 0 8px}
+#home .mods.cols{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stl.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 18px}
+.plo{list-style:none;counter-reset:p;padding:0;margin:14px 0}.plo li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}.plo li span{flex:1}
+.plo .btn{width:38px;min-height:38px;padding:0;display:grid;place-items:center}.plo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.plo .btn:disabled{opacity:.35}
+.wfs{display:flex;gap:18px;align-items:flex-start;justify-content:center}
+.wf{border:1px solid var(--sb);border-radius:14px;padding:8px;display:grid;gap:6px;background:var(--ed)}.wf i{font-style:normal;font-size:12px;line-height:1.3;text-align:center;padding:9px 6px;border-radius:7px;background:var(--bd);overflow:hidden;text-overflow:ellipsis}
+.wf div{display:grid;gap:6px}.wf.m{width:138px;flex:none}.wf.d{flex:1;max-width:420px}.wf.d div{grid-template-columns:1fr 1fr}.wf.d div i:first-child{grid-column:1/-1;padding:18px 6px}
+.wf .wh{font-weight:700;background:color-mix(in srgb,var(--ac) 20%,transparent)}
+.rb{border:0;border-top:1px solid var(--bd);margin:0;padding:12px 0}.rb legend{float:left;width:100%;font-weight:600;padding:0 0 4px}.rb label{clear:both;display:flex;gap:10px;align-items:baseline;padding:6px 0;cursor:pointer}.rb input{accent-color:var(--ac);width:18px;height:18px;flex:none;transform:translateY(3px)}.rb span{color:var(--mu)}.rb label:has(:checked) span{color:var(--tx)}
+.tm{text-align:center}.tm .big{font-size:46px;font-variant-numeric:tabular-nums;margin:0 0 10px}
+@media(max-width:520px){.wfs{gap:10px}.wf.m{width:112px}}
+@media(min-width:1001px){.cols .sth{min-height:56px}}
+@media(max-width:520px){.prf{flex-wrap:wrap}.prf .fi{width:100%;max-width:none}}

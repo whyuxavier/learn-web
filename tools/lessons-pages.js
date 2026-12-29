@@ -11,8 +11,7 @@ const WEB=!fs.existsSync(path.join(ROOT,'lessons.js'));
 /* ---------- матеріали курсу ---------- */
 function load(){
  const ctx=vm.createContext({});
- if(WEB){const s=read('script.js'),a=s.indexOf('const D='),b=s.indexOf('\n];',s.indexOf('const LESSONS=['))+3;
-  vm.runInContext(s.slice(a,b)+';this.O={LESSONS}',ctx);return ctx.O}
+ if(WEB){vm.runInContext(read('kurs.js')+';this.O={LESSONS}',ctx);ctx.O.LESSONS.forEach(l=>{if(l.tg||typeof l.task==='function')l.task=l.tg});return ctx.O}
  vm.runInContext(read('lessons.js')+';this.O={LESSONS,COURSE}',ctx);return ctx.O;
 }
 const O=load(),G=WEB?0:O.COURSE.g;
@@ -58,14 +57,19 @@ const MAP={
  15:['pygame-zero-hra','Гра на Pygame Zero: проєкт з модулями'],16:['try-except-python','try і except у Python: обробка помилок'],
  17:['faily-python','Робота з файлами в Python'],18:['shyfr-tsezaria-python','Шифр Цезаря на Python'],
  19:['grid-tkinter','grid у tkinter: розмітка вікна й перевірка введення']},
-0:{0:['suchasni-trendy-vebu','Сучасні тренди вебу: що змінює сайти'],1:['persha-vebstorinka','Перша вебсторінка на HTML: структура документа'],
- 2:['semantychni-tehy-html','Семантичні теги HTML: header, nav, main, footer'],3:['spysky-posylannia-zobrazhennia-html','Списки, посилання та зображення в HTML'],
- 4:['tablytsi-formy-html','Таблиці та форми в HTML'],5:['css-selektory','CSS-селектори та підключення стилів'],
- 6:['blokova-model-css','Блокова модель CSS і позиціювання'],7:['flexbox-css','Flexbox у CSS: сучасне компонування'],
- 8:['css-animatsii-adaptyvnist','CSS-анімації, переходи та адаптивність'],9:['suchasnyi-css-grid','Змінні CSS, темна тема і Grid'],
- 10:['zminni-typy-danykh-javascript','Змінні й типи даних у JavaScript'],11:['podii-dom-javascript','Події та DOM у JavaScript'],
- 12:['umovy-javascript','Умови та розгалуження в JavaScript'],13:['masyvy-tsykly-javascript','Масиви та цикли в JavaScript'],
- 14:['poshuk-pomylok-javascript','Пошук помилок у JavaScript і localStorage'],15:['hra-shvydkyi-klik-javascript','Гра «Швидкий клік» на JavaScript']}
+0:{0:['suchasni-trendy-vebu','Сучасні тренди вебу: що змінює сайти'],1:['profesii-u-vebi','Професії у вебі: хто створює сайти'],
+ 2:['persha-vebstorinka','Перша вебсторінка на HTML: структура документа'],3:['semantychni-tehy-html','Семантичні теги HTML: header, nav, main, footer'],
+ 4:['spysky-posylannia-zobrazhennia-html','Списки та посилання в HTML'],5:['zobrazhennia-html','Зображення в HTML: формати, alt і ліцензії'],
+ 6:['tablytsi-formy-html','Таблиці в HTML'],7:['formy-html','Форми в HTML: поля, валідація, приватність'],
+ 8:['css-selektory','CSS-селектори та підключення стилів'],9:['kolir-shryft-kontrast-css','Колір, шрифт і контраст у CSS'],
+ 10:['blokova-model-css','Блокова модель CSS'],11:['pozytsiiuvannia-css','Позиціювання в CSS: relative, absolute, sticky'],
+ 12:['flexbox-css','Flexbox у CSS: сучасне компонування'],13:['adaptyvnist-css','Адаптивність сайту: спершу телефон'],
+ 16:['css-animatsii-adaptyvnist','CSS-анімації та переходи'],17:['suchasnyi-css-grid','Змінні CSS, темна тема і Grid'],
+ 18:['zminni-typy-danykh-javascript','Змінні й типи даних у JavaScript'],19:['dom-javascript','DOM у JavaScript: читаємо й змінюємо сторінку'],
+ 20:['funktsii-podii-javascript','Функції та події в JavaScript'],21:['podii-dom-javascript','Перемикач темної теми на JavaScript'],
+ 22:['umovy-javascript','Умови та розгалуження в JavaScript'],23:['hra-vhadai-chyslo-javascript','Гра «Вгадай число» на JavaScript'],
+ 24:['masyvy-tsykly-javascript','Масиви та цикли в JavaScript'],25:['spysok-sprav-javascript','Список справ на JavaScript'],
+ 26:['poshuk-pomylok-javascript','Пошук помилок у JavaScript і localStorage'],27:['hra-shvydkyi-klik-javascript','Гра «Швидкий клік» на JavaScript']}
 }[G];
 
 /* ---------- розмітка ---------- */
@@ -147,7 +151,7 @@ ${l.cm&&l.cm.length?'<h2>'+(WEB?l.ex?'Теги й команди':'Що змін
 ${exs.length?'<h2>'+(exs.length>1?'Приклади коду':'Приклад коду')+'</h2>\n'+exs.map(e=>(e.t?'<h3>'+esc(e.t)+'</h3>':'')+(e.d?'<p>'+e.d+'</p>':'')+code(e.c)).join('\n'):''}
 ${l.how&&l.how.length?'<h2>Розбір прикладів</h2>\n'+table(l.how,true):''}
 ${l.err&&l.err.length?'<h2>Часті помилки</h2>\n<ul>'+l.err.map(x=>'<li>'+x+'</li>').join('\n')+'</ul>':''}
-${slides(MAP[i][0])?'<p><a href="../prezentatsii/'+MAP[i][0]+'.html">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok-${num(i)}">Відкрити завдання</a></section>
+${slides(l.sl||MAP[i][0])?'<p><a href="../prezentatsii/'+(l.sl||MAP[i][0])+'.html">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok${WEB?'/':'-'}${num(i)}">Відкрити завдання</a></section>
 <nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}.html" rel="prev" aria-label="Попередній урок: ${esc(MAP[p][1])}" title="${esc(MAP[p][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`}${n===undefined?'':`<a href="${MAP[n][0]}.html" rel="next" aria-label="Наступний урок: ${esc(MAP[n][1])}" title="${esc(MAP[n][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}</nav>`;
  fs.writeFileSync(path.join(OUT,MAP[i][0]+'.html'),page({title,desc,url:url(i),body,ld:{'@context':'https://schema.org','@graph':[
   {'@type':'LearningResource',name:h,description:desc,url:url(i),inLanguage:'uk',isAccessibleForFree:true,learningResourceType:'Урок',author:me,isPartOf:{'@type':'Course',name:C.name,url:BASE,description:C.desc,provider:me}},
@@ -160,5 +164,5 @@ fs.writeFileSync(path.join(OUT,'index.html'),page({list:1,title:C.list+' — т�
  ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:C.list,itemListElement:ids.map((i,k)=>({'@type':'ListItem',position:k+1,name:MAP[i][1],url:url(i)}))},crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'])]}}));
 const day=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
- [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...ids.map(i=>MAP[i][0]).filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+ [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...[...new Set(ids.map(i=>O.LESSONS[i].sl||MAP[i][0]))].filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 console.log(C.repo+': '+ids.length+' уроків; без сторінки: '+(O.LESSONS.map((l,i)=>i).filter(i=>!MAP[i]).join(', ')||'немає'));
