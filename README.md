@@ -2,7 +2,7 @@
 
 Інтерактивний курс HTML, CSS і JavaScript для 10 класу за навчальною програмою «Основи вебпрограмування: від ідеї до власного сайту» (36 годин): теорія, завдання, редактор коду й живий перегляд.
 
-**[Відкрити](https://whyuxavier.github.io/learn-web/)** · [Презентації до уроків](https://whyuxavier.github.io/learn-web/prezentatsii/)
+**[Відкрити](https://whyuxavier.github.io/learn-web/)** · [Презентації до уроків](https://whyuxavier.github.io/learn-web/slides/)
 
 <p>
   <img src="screenshots/desktop.png" alt="Комп'ютер" width="72%">

@@ -998,9 +998,9 @@ function introFact(i,ans){
  if(on){$('#inN').onclick=()=>{introFact(i+1);const b=box.querySelector('button');if(b)b.focus()};$('#inN').focus({preventScroll:true})}
  else box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{inA[i]=+b.dataset.a;store.set('in:a',inA);introFact(i,inA[i]);introDone()});
 }
-/* сторінки зі слайдами: prezentatsii/<назва>.html; назва — поле sl в уроці, ss — з якого слайда відкрити */
+/* сторінки зі слайдами: slides/<назва>.html; назва — поле sl в уроці, ss — з якого слайда відкрити */
 /* слайди всередині уроку; якщо не завантажились (немає інтернету) — картка ховається */
-const deckCard=i=>!LESSONS[i].sl?'':'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="prezentatsii/'+LESSONS[i].sl+'.html?embed=1'+(LESSONS[i].ss?'#'+LESSONS[i].ss:'')+'" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
+const deckCard=i=>!LESSONS[i].sl?'':'<div class="card deck" id="bk-sl"><h2>Презентація</h2><div class="dkf"><iframe src="slides/'+LESSONS[i].sl+'?embed=1'+(LESSONS[i].ss?'#'+LESSONS[i].ss:'')+'" title="Презентація до уроку" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div></div>';
 function deckWatch(){
  const f=$('#bk-sl iframe');if(!f||location.protocol==='file:')return;
  f.onload=()=>{let ok=false;try{const d=f.contentDocument;ok=d.URL==='about:blank'||!!d.getElementById('pl')}catch(e){}$('#bk-sl')&&($('#bk-sl').hidden=!ok)};
@@ -1179,10 +1179,10 @@ function renderHome(){
  const extra='<button class="ml'+(done.includes(P)?' d':'')+'" data-i="'+P+'"><b>'+(done.includes(P)?CHECK:'★')+'</b><span>Практичне завдання</span></button>';
  $('#mods').innerHTML=['wb','html','css','js','pr'].map((ic,m)=>stage(MODS[m],ic,of(m))).join('').replace(/<\/div><\/div>$/,extra+'</div></div>');
 }
-/* окреме посилання на кожен урок: …/learn-web/#urok/3
+/* окреме посилання на кожен урок: …/learn-web/#lesson-3-first-web-page (назви — SLUGS у kurs.js); старі #urok/3 теж працюють.
    Давні посилання #urok-3 (коли уроків було 16) ведуть на ту саму тему в новій нумерації. */
-const LH=i=>i===P?'#praktyka':'#urok/'+(i+1);
-const hashLesson=()=>{if(location.hash==='#praktyka')return P;const m=/^#urok([-/])(\d+)$/.exec(location.hash);if(!m)return -1;if(m[1]==='/')return +m[2]-1;const o=O16[m[2]-1];return o&&+m[2]<=16?o[0]:-1};
+const LH=i=>i===P?'#practice':'#lesson-'+(i+1)+(SLUGS[i]?'-'+SLUGS[i]:'');
+const hashLesson=()=>{if(location.hash==='#practice'||location.hash==='#praktyka')return P;const w=/^#lesson-(\d+)(?:-[a-z0-9-]*)?$/.exec(location.hash);if(w)return +w[1]-1;const m=/^#urok([-/])(\d+)$/.exec(location.hash);if(!m)return -1;if(m[1]==='/')return +m[2]-1;const o=O16[m[2]-1];return o&&+m[2]<=16?o[0]:-1};
 const isCourse=()=>location.hash==='#course'||hashLesson()>=0;
 let routed=false;
 function syncHash(){if(routed&&!shared&&isCourse()&&location.hash!==LH(cur))history.replaceState(null,'',location.pathname+location.search+LH(cur))}
@@ -1367,7 +1367,7 @@ function renderSharedP(){
   if(!armed){armed=true;e.target.textContent='Замінити мій сайт рівня «'+PLV[shared.p]+'»?';return}
   const sv=shared;plv=sv.p;store.set('plv',plv);prac[plv]=Object.assign(pst(plv),{t:sv.t});store.set('prac',prac);
   ['h','c','j'].forEach(k=>store.set(codeKey(P,k),sv[k]));
-  cur=P;store.set('cur',cur);location.hash='praktyka';
+  cur=P;store.set('cur',cur);location.hash='practice';
  };
  $('#svX').onclick=()=>{history.pushState(null,'',location.pathname+location.search);route()};
 }

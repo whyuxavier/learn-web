@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Сторінку не знайдено</title>
+<script>
+/* старі адреси уроків (uroky/…) → нові (lesson/…) */
+(function(){
+  var DIR={"uroky": "lesson", "prezentatsii": "slides"},MOVED={"lesson": {"suchasni-trendy-vebu": "1-web-trends", "profesii-u-vebi": "2-web-careers", "persha-vebstorinka": "3-first-web-page", "semantychni-tehy-html": "4-semantic-html", "spysky-posylannia-zobrazhennia-html": "5-lists-and-links", "zobrazhennia-html": "6-images", "tablytsi-formy-html": "7-tables", "formy-html": "8-forms", "css-selektory": "9-css-selectors", "kolir-shryft-kontrast-css": "10-color-font-contrast", "blokova-model-css": "11-box-model", "pozytsiiuvannia-css": "12-positioning", "flexbox-css": "13-flexbox", "adaptyvnist-css": "14-responsive-design", "css-animatsii-adaptyvnist": "17-transitions-and-animations", "suchasnyi-css-grid": "18-modern-css-and-grid", "zminni-typy-danykh-javascript": "19-variables-and-data-types", "dom-javascript": "20-dom", "funktsii-podii-javascript": "21-functions-and-events", "podii-dom-javascript": "22-dark-theme-toggle", "umovy-javascript": "23-conditions", "hra-vhadai-chyslo-javascript": "24-guess-the-number", "masyvy-tsykly-javascript": "25-arrays-and-loops", "spysok-sprav-javascript": "26-to-do-list", "poshuk-pomylok-javascript": "27-debugging", "hra-shvydkyi-klik-javascript": "28-quick-click-game"}, "slides": {"zminni-typy-danykh-javascript": "19-variables-and-data-types", "flexbox-css": "13-flexbox", "pozytsiiuvannia-css": "12-positioning", "poshuk-pomylok-javascript": "27-debugging", "semantychni-tehy-html": "4-semantic-html", "css-selektory": "9-css-selectors", "dom-javascript": "20-dom", "funktsii-podii-javascript": "21-functions-and-events", "zobrazhennia-html": "6-images", "suchasnyi-css-grid": "18-modern-css-and-grid", "tablytsi-formy-html": "7-tables", "kolir-shryft-kontrast-css": "10-color-font-contrast", "podii-dom-javascript": "22-dark-theme-toggle", "adaptyvnist-css": "14-responsive-design", "persha-vebstorinka": "3-first-web-page", "formy-html": "8-forms", "spysok-sprav-javascript": "26-to-do-list", "spysky-posylannia-zobrazhennia-html": "5-lists-and-links", "hra-shvydkyi-klik-javascript": "28-quick-click-game", "hra-vhadai-chyslo-javascript": "24-guess-the-number", "masyvy-tsykly-javascript": "25-arrays-and-loops", "blokova-model-css": "11-box-model", "css-animatsii-adaptyvnist": "17-transitions-and-animations", "suchasni-trendy-vebu": "1-web-trends", "proiekt-mii-sait": "29-my-website", "profesii-u-vebi": "2-web-careers", "afisha": "15-poster", "umovy-javascript": "23-conditions"}};
+  var p=/^\/learn-web\/([a-z]+)(?:\/([a-z0-9-]*)(?:\.html)?)?$/i.exec(location.pathname),d=p&&DIR[p[1]];
+  if(d)location.replace('/learn-web/'+d+'/'+(!p[2]||p[2]==='index'?'':MOVED[d][p[2]]||'')+location.search+location.hash);
+})();
+</script>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:18px;padding:20px;text-align:center;font:18px/1.5 system-ui,sans-serif;background:#f4f5fa;color:#23242e}h1{margin:0;font-size:30px;line-height:1.2}a{justify-self:center;padding:12px 24px;border-radius:12px;background:#b04f38;color:#fff;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#1b1d23;color:#e6e7ef}}</style>
+</head>
+<body><h1>Такої сторінки немає</h1><a href="/learn-web/lesson/">Усі уроки</a></body>
+</html>

@@ -1,4 +1,4 @@
-/* Сторінки уроків для пошуку Google: збирає uroky/*.html і sitemap.xml з матеріалів курсу.
+/* Сторінки уроків для пошуку Google: збирає lesson/*.html і sitemap.xml з матеріалів курсу.
    Після зміни уроків запусти в теці репозиторію:  node tools/lessons-pages.js
    Розв'язки й підказки на ці сторінки навмисно не потрапляють. */
 'use strict';
@@ -11,8 +11,8 @@ const WEB=!fs.existsSync(path.join(ROOT,'lessons.js'));
 /* ---------- матеріали курсу ---------- */
 function load(){
  const ctx=vm.createContext({});
- if(WEB){vm.runInContext(read('kurs.js')+';this.O={LESSONS}',ctx);ctx.O.LESSONS.forEach(l=>{if(l.tg||typeof l.task==='function')l.task=l.tg});return ctx.O}
- vm.runInContext(read('lessons.js')+';this.O={LESSONS,COURSE}',ctx);return ctx.O;
+ if(WEB){vm.runInContext(read('kurs.js')+';this.O={LESSONS,SLUGS}',ctx);ctx.O.LESSONS.forEach(l=>{if(l.tg||typeof l.task==='function')l.task=l.tg});return ctx.O}
+ vm.runInContext(read('lessons.js')+';this.O={LESSONS,COURSE,SLUGS}',ctx);return ctx.O;
 }
 const O=load(),G=WEB?0:O.COURSE.g;
 const C=WEB?{repo:'learn-web',name:'Веб-програмування',tail:'HTML, CSS, JavaScript',course:'курсу веб-програмування для школярів',
@@ -23,54 +23,22 @@ const C=WEB?{repo:'learn-web',name:'Веб-програмування',tail:'HTM
   desc:'Теорія всіх уроків Python для '+G+' класу українською: пояснення, приклади коду й часті помилки.'};
 const BASE=SITE+C.repo+'/';
 
-/* номер уроку → [адреса, заголовок для пошуку]; уроку немає в списку — сторінки немає */
-const MAP={
-7:{0:['shcho-take-prohrama','Що таке програма, мова програмування і транслятор'],1:['idle-python','Середовище IDLE для Python: оболонка і редактор коду'],
- 2:['print-u-python','Команда print() у Python: виведення даних і коментарі'],3:['zminni-u-python','Змінні в Python і присвоєння'],
- 4:['typy-danykh-python','Типи даних у Python: int, float, str, bool'],5:['input-u-python','Команда input() у Python: введення даних'],
- 6:['f-riadky-python','f-рядки, sep і end у Python: форматоване виведення'],7:['aryfmetychni-operatsii-python','Арифметичні операції в Python: // і %'],
- 8:['true-false-python','Порівняння в Python: True і False'],9:['if-else-python','Розгалуження в Python: if та if…else'],
- 10:['elif-python','if…elif…else у Python і вкладені умови'],11:['pidprohramy-python','Підпрограми в Python: def і виклик'],
- 12:['parametry-return-python','Параметри й return у Python: підпрограми з параметрами'],13:['proiekt-z-pidprohramamy','Практична робота з Python: проєкт з підпрограмами'],
- 14:['vikno-tkinter','Перше вікно на tkinter: написи Label'],15:['knopky-polia-tkinter','Кнопки й поля введення tkinter: Button і Entry'],
- 16:['podii-tkinter','Події та обробники подій у tkinter'],17:['messagebox-python','Вікна повідомлень у Python: messagebox'],
- 18:['praktychna-tkinter','Практична робота: проєкт з вікнами tkinter'],19:['canvas-tkinter','Полотно Canvas у tkinter: малюємо фігури'],
- 20:['pidsumkovyi-proiekt-python','Підсумковий проєкт з Python: малюнок, підпрограми й події']},
-8:{1:['etapy-rozviazuvannia-zadach',"Етапи розв'язування задач з програмування"],2:['print-u-python','print у Python: виведення даних і коментарі'],
- 3:['input-u-python','input у Python: введення даних і змінні'],4:['chysla-python','Числа й обчислення в Python'],
- 5:['proiekt-chek-bufetu','Проєкт на Python: чек шкільного буфету'],6:['label-button-tkinter','tkinter: вікно, напис і кнопка'],
- 7:['entry-tkinter','Поле для введення даних tkinter: Entry'],8:['kupy-slona-python','«Купи слона» на Python: практична робота з tkinter'],
- 9:['lohichni-vyrazy-python','Логічні вирази в Python: and, or, not'],10:['if-elif-else-python','Розгалуження в Python: if, elif, else'],
- 11:['skladni-umovy-python','Складні умови в Python'],12:['checkbutton-radiobutton-tkinter','Прапорці та перемикачі tkinter: Checkbutton і Radiobutton'],
- 13:['viktoryna-python','Вікторина на Python: проєкт з tkinter'],14:['tsykl-for-python','Цикл for у Python: range і лічильник'],
- 15:['tsykl-while-python','Цикл while у Python'],16:['turtle-python','turtle у Python: малюємо циклами'],
- 17:['taimer-tkinter','Лічильник і таймер на Python: цикли у вікні tkinter'],18:['hra-vhadai-chyslo-python','Гра «Вгадай число» на Python'],
- 19:['podii-myshi-klaviatury-tkinter','Події миші й клавіатури в tkinter'],20:['canvas-diahrama-tkinter','Canvas у tkinter: малюємо діаграму'],
- 21:['ping-pong-python-1','Пінг-понг на Python, частина 1: поле і керування'],22:['ping-pong-python-2',"Пінг-понг на Python, частина 2: м'яч і рахунок"]},
-9:{1:['random-python','Випадкові числа в Python: модуль random'],2:['break-continue-python','break і continue в Python'],
- 3:['spysky-python','Списки в Python: створення, індекси, заміна'],4:['vvedennia-spyskiv-python','Введення й виведення списків у Python'],
- 5:['metody-spyskiv-python','Методи списків у Python'],6:['suma-minimum-maksymum-spysku','Сума, середнє, мінімум і максимум списку в Python'],
- 7:['zhurnal-otsinok-python','Практична робота зі списками: журнал оцінок на Python'],8:['sortuvannia-spysku-python','Сортування списків у Python'],
- 9:['poshuk-u-spysku-python','Пошук у списку за умовою в Python'],10:['funktsii-turtle-python','Власні функції в Python і бібліотека turtle'],
- 11:['riadky-python','Рядки в Python: символи, методи, зрізи'],12:['slovnyky-python','Словники в Python'],
- 13:['math-datetime-python','Модулі math і datetime у Python'],14:['vlasni-moduli-python','Власні модулі в Python і тестування програм'],
- 15:['pygame-zero-hra','Гра на Pygame Zero: проєкт з модулями'],16:['try-except-python','try і except у Python: обробка помилок'],
- 17:['faily-python','Робота з файлами в Python'],18:['shyfr-tsezaria-python','Шифр Цезаря на Python'],
- 19:['grid-tkinter','grid у tkinter: розмітка вікна й перевірка введення']},
-0:{0:['suchasni-trendy-vebu','Сучасні тренди вебу: що змінює сайти'],1:['profesii-u-vebi','Професії у вебі: хто створює сайти'],
- 2:['persha-vebstorinka','Перша вебсторінка на HTML: структура документа'],3:['semantychni-tehy-html','Семантичні теги HTML: header, nav, main, footer'],
- 4:['spysky-posylannia-zobrazhennia-html','Списки та посилання в HTML'],5:['zobrazhennia-html','Зображення в HTML: формати, alt і ліцензії'],
- 6:['tablytsi-formy-html','Таблиці в HTML'],7:['formy-html','Форми в HTML: поля, валідація, приватність'],
- 8:['css-selektory','CSS-селектори та підключення стилів'],9:['kolir-shryft-kontrast-css','Колір, шрифт і контраст у CSS'],
- 10:['blokova-model-css','Блокова модель CSS'],11:['pozytsiiuvannia-css','Позиціювання в CSS: relative, absolute, sticky'],
- 12:['flexbox-css','Flexbox у CSS: сучасне компонування'],13:['adaptyvnist-css','Адаптивність сайту: спершу телефон'],
- 16:['css-animatsii-adaptyvnist','CSS-анімації та переходи'],17:['suchasnyi-css-grid','Змінні CSS, темна тема і Grid'],
- 18:['zminni-typy-danykh-javascript','Змінні й типи даних у JavaScript'],19:['dom-javascript','DOM у JavaScript: читаємо й змінюємо сторінку'],
- 20:['funktsii-podii-javascript','Функції та події в JavaScript'],21:['podii-dom-javascript','Перемикач темної теми на JavaScript'],
- 22:['umovy-javascript','Умови та розгалуження в JavaScript'],23:['hra-vhadai-chyslo-javascript','Гра «Вгадай число» на JavaScript'],
- 24:['masyvy-tsykly-javascript','Масиви та цикли в JavaScript'],25:['spysok-sprav-javascript','Список справ на JavaScript'],
- 26:['poshuk-pomylok-javascript','Пошук помилок у JavaScript і localStorage'],27:['hra-shvydkyi-klik-javascript','Гра «Швидкий клік» на JavaScript']}
-}[G];
+/* номер уроку → заголовок для пошуку; уроку немає в списку — сторінки немає.
+   Назва в адресі береться зі SLUGS у kurs.js */
+const TITLES={0:'Сучасні тренди вебу: що змінює сайти',1:'Професії у вебі: хто створює сайти',
+ 2:'Перша вебсторінка на HTML: структура документа',3:'Семантичні теги HTML: header, nav, main, footer',
+ 4:'Списки та посилання в HTML',5:'Зображення в HTML: формати, alt і ліцензії',
+ 6:'Таблиці в HTML',7:'Форми в HTML: поля, валідація, приватність',
+ 8:'CSS-селектори та підключення стилів',9:'Колір, шрифт і контраст у CSS',
+ 10:'Блокова модель CSS',11:'Позиціювання в CSS: relative, absolute, sticky',
+ 12:'Flexbox у CSS: сучасне компонування',13:'Адаптивність сайту: спершу телефон',
+ 16:'CSS-анімації та переходи',17:'Змінні CSS, темна тема і Grid',
+ 18:'Змінні й типи даних у JavaScript',19:'DOM у JavaScript: читаємо й змінюємо сторінку',
+ 20:'Функції та події в JavaScript',21:'Перемикач темної теми на JavaScript',
+ 22:'Умови та розгалуження в JavaScript',23:'Гра «Вгадай число» на JavaScript',
+ 24:'Масиви та цикли в JavaScript',25:'Список справ на JavaScript',
+ 26:'Пошук помилок у JavaScript і localStorage',27:'Гра «Швидкий клік» на JavaScript'};
+const MAP=Object.fromEntries(Object.entries(TITLES).map(([i,t])=>[i,[(+i+1)+'-'+O.SLUGS[i],t]]));
 
 /* ---------- розмітка ---------- */
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -131,13 +99,13 @@ ${o.body}
 const crumbs=(...a)=>({'@type':'BreadcrumbList',itemListElement:a.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
 const table=(a,raw,plain)=>'<div class="tw"><table><tbody>'+a.map(c=>'<tr><td>'+(plain?'<b>'+esc(c[0])+'</b>':'<code>'+esc(c[0])+'</code>')+'</td><td>'+(raw?c[1]:esc(c[1]))+'</td></tr>').join('\n')+'</tbody></table></div>';
 
-/* слайди до уроків (якщо є тека prezentatsii) */
-const SD=path.join(ROOT,'prezentatsii'),SLP=fs.existsSync(SD)?fs.readdirSync(SD).filter(f=>f.endsWith('.html')&&f!=='index.html'):[];
+/* слайди до уроків (якщо є тека slides) */
+const SD=path.join(ROOT,'slides'),SLP=fs.existsSync(SD)?fs.readdirSync(SD).filter(f=>f.endsWith('.html')&&f!=='index.html'):[];
 const slides=s=>SLP.includes(s+'.html');
-const OUT=path.join(ROOT,'uroky');fs.mkdirSync(OUT,{recursive:true});
+const OUT=path.join(ROOT,'lesson');fs.mkdirSync(OUT,{recursive:true});
 for(const f of fs.readdirSync(OUT))if(f.endsWith('.html'))fs.unlinkSync(path.join(OUT,f));
 const ids=Object.keys(MAP).map(Number).filter(i=>O.LESSONS[i]);
-const url=i=>BASE+'uroky/'+MAP[i][0]+'.html';
+const url=i=>BASE+'lesson/'+MAP[i][0];
 ids.forEach((i,k)=>{
  const l=O.LESSONS[i],[,h]=MAP[i],title=h+(WEB?' — урок для школярів':' — '+C.tail);
  const th=l.th.split('<h3>Як працювати з курсом')[0];
@@ -151,18 +119,18 @@ ${l.cm&&l.cm.length?'<h2>'+(WEB?l.ex?'Теги й команди':'Що змін
 ${exs.length?'<h2>'+(exs.length>1?'Приклади коду':'Приклад коду')+'</h2>\n'+exs.map(e=>(e.t?'<h3>'+esc(e.t)+'</h3>':'')+(e.d?'<p>'+e.d+'</p>':'')+code(e.c)).join('\n'):''}
 ${l.how&&l.how.length?'<h2>Розбір прикладів</h2>\n'+table(l.how,true):''}
 ${l.err&&l.err.length?'<h2>Часті помилки</h2>\n<ul>'+l.err.map(x=>'<li>'+x+'</li>').join('\n')+'</ul>':''}
-${slides(l.sl||MAP[i][0])?'<p><a href="../prezentatsii/'+(l.sl||MAP[i][0])+'.html">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#urok${WEB?'/':'-'}${num(i)}">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}.html" rel="prev" aria-label="Попередній урок: ${esc(MAP[p][1])}" title="${esc(MAP[p][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`}${n===undefined?'':`<a href="${MAP[n][0]}.html" rel="next" aria-label="Наступний урок: ${esc(MAP[n][1])}" title="${esc(MAP[n][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}</nav>`;
+${slides(l.sl||MAP[i][0])?'<p><a href="../slides/'+(l.sl||MAP[i][0])+'">Презентація до уроку</a></p>\n':''}<section class="go"><h2>Завдання</h2><p>${WEB?esc(l.task):l.sit||esc(l.t)}</p><a class="btn" href="../#lesson-${MAP[i][0]}">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки">${p===undefined?'':`<a href="${MAP[p][0]}" rel="prev" aria-label="Попередній урок: ${esc(MAP[p][1])}" title="${esc(MAP[p][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>`}${n===undefined?'':`<a href="${MAP[n][0]}" rel="next" aria-label="Наступний урок: ${esc(MAP[n][1])}" title="${esc(MAP[n][1])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>`}</nav>`;
  fs.writeFileSync(path.join(OUT,MAP[i][0]+'.html'),page({title,desc,url:url(i),body,ld:{'@context':'https://schema.org','@graph':[
   {'@type':'LearningResource',name:h,description:desc,url:url(i),inLanguage:'uk',isAccessibleForFree:true,learningResourceType:'Урок',author:me,isPartOf:{'@type':'Course',name:C.name,url:BASE,description:C.desc,provider:me}},
-  crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'],[h,url(i)])]}}));
+  crumbs([C.name,BASE],['Усі уроки',BASE+'lesson/'],[h,url(i)])]}}));
 });
-fs.writeFileSync(path.join(OUT,'index.html'),page({list:1,title:C.list+' — теорія й приклади',desc:C.desc,url:BASE+'uroky/',
+fs.writeFileSync(path.join(OUT,'index.html'),page({list:1,title:C.list+' — теорія й приклади',desc:C.desc,url:BASE+'lesson/',
  body:`<h1>${esc(C.list)}</h1>
 <p class="n">Теорія й приклади до кожного уроку.</p>
-<ol class="l">${ids.map(i=>`<li><a href="${MAP[i][0]}.html"><b>${num(i)}</b><span>${esc(MAP[i][1])}</span></a></li>`).join('\n')}</ol>`,
- ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:C.list,itemListElement:ids.map((i,k)=>({'@type':'ListItem',position:k+1,name:MAP[i][1],url:url(i)}))},crumbs([C.name,BASE],['Усі уроки',BASE+'uroky/'])]}}));
+<ol class="l">${ids.map(i=>`<li><a href="${MAP[i][0]}"><b>${num(i)}</b><span>${esc(MAP[i][1])}</span></a></li>`).join('\n')}</ol>`,
+ ld:{'@context':'https://schema.org','@graph':[{'@type':'ItemList',name:C.list,itemListElement:ids.map((i,k)=>({'@type':'ListItem',position:k+1,name:MAP[i][1],url:url(i)}))},crumbs([C.name,BASE],['Усі уроки',BASE+'lesson/'])]}}));
 const day=new Date().toISOString().slice(0,10);
 fs.writeFileSync(path.join(ROOT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
- [BASE,BASE+'uroky/',...ids.map(url),...(SLP.length?[BASE+'prezentatsii/',...[...new Set(O.LESSONS.map((l,i)=>l.sl||(MAP[i]||[])[0]))].filter(slides).map(s=>BASE+'prezentatsii/'+s+'.html')]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
+ [BASE,BASE+'lesson/',...ids.map(url),...(SLP.length?[BASE+'slides/',...[...new Set(O.LESSONS.map((l,i)=>l.sl||(MAP[i]||[])[0]))].filter(slides).map(s=>BASE+'slides/'+s)]:[])].map(u=>`  <url><loc>${u}</loc><lastmod>${day}</lastmod></url>`).join('\n')+'\n</urlset>\n');
 console.log(C.repo+': '+ids.length+' уроків; без сторінки: '+(O.LESSONS.map((l,i)=>i).filter(i=>!MAP[i]).join(', ')||'немає'));
